@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_header_footer">
+    <sp_header_footer action="DELETE">
+        <category>standard</category>
+        <client_script><![CDATA[api.controller = function($location) {
+  var c = this;
+
+  c.hasNotifications = true; // set to false to hide the orange dot
+
+  c.isActive = function(pageId) {
+    var currentPage = $location.search().id || 'index';
+    return currentPage === pageId;
+  };
+
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.ac-navbar {&#13;
+  height: 64px;&#13;
+  background: #000088;&#13;
+  border-bottom: none;&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: space-between;&#13;
+  padding: 0 32px;&#13;
+  position: sticky;&#13;
+  top: 0;&#13;
+  z-index: 1000;&#13;
+  box-shadow: 0 2px 8px rgba(0,0,136,0.35);&#13;
+  margin-bottom: 0;&#13;
+}&#13;
+&#13;
+/* Nav Links */&#13;
+.ac-nav-links {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 4px;&#13;
+}&#13;
+.ac-nav-link {&#13;
+  padding: 7px 14px;&#13;
+  border-radius: 6px;&#13;
+  font-size: 14px; font-weight: 500;&#13;
+  color: rgba(255,255,255,0.75);&#13;
+  text-decoration: none;&#13;
+  transition: all 0.18s;&#13;
+}&#13;
+.ac-nav-link:hover {&#13;
+  background: rgba(255,255,255,0.12);&#13;
+  color: #ffffff;&#13;
+  text-decoration: none;&#13;
+}&#13;
+.ac-nav-link.active {&#13;
+  background: rgba(255,255,255,0.18);&#13;
+  color: #ffffff;&#13;
+  font-weight: 600;&#13;
+}&#13;
+&#13;
+/* Right side */&#13;
+.ac-nav-right {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 12px;&#13;
+}&#13;
+.ac-bell {&#13;
+  width: 36px; height: 36px;&#13;
+  border-radius: 50%;&#13;
+  background: rgba(255,255,255,0.1);&#13;
+  display: flex; align-items: center; justify-content: center;&#13;
+  font-size: 16px; cursor: pointer;&#13;
+  position: relative;&#13;
+  transition: background 0.18s;&#13;
+}&#13;
+.ac-bell:hover { background: rgba(255,255,255,0.2); }&#13;
+.ac-bell-dot {&#13;
+  width: 8px; height: 8px;&#13;
+  background: #e8693a;&#13;
+  border: 2px solid #000088;&#13;
+  border-radius: 50%;&#13;
+  position: absolute; top: 5px; right: 5px;&#13;
+}&#13;
+.ac-avatar {&#13;
+  width: 36px; height: 36px;&#13;
+  background: rgba(255,255,255,0.2);&#13;
+  border: 2px solid rgba(255,255,255,0.4);&#13;
+  border-radius: 50%;&#13;
+  display: flex; align-items: center; justify-content: center;&#13;
+  color: #fff; font-size: 13px; font-weight: 700;&#13;
+  cursor: pointer;&#13;
+}&#13;
+&#13;
+.ac-brand {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+}&#13;
+.ac-logo-img {&#13;
+  height: 40px;&#13;
+  width: auto;&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>ac_alphacare_header</id>
+        <internal>false</internal>
+        <link/>
+        <name>Alphacare Header</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function() {
+
+  data.userName     = gs.getUserDisplayName();
+  data.userInitials = '';
+
+  // Generate initials from display name (e.g. "Falade Babatunde" → "FB")
+  var nameParts = data.userName.split(' ');
+  if (nameParts.length >= 2) {
+    data.userInitials = nameParts[0].charAt(0).toUpperCase() +
+                        nameParts[1].charAt(0).toUpperCase();
+  } else {
+    data.userInitials = nameParts[0].charAt(0).toUpperCase();
+  }
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <static>false</static>
+        <sys_class_name>sp_header_footer</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-21 14:36:31</sys_created_on>
+        <sys_id>8efc7d413bff3e50a707b7d643e45a9c</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>Alphacare Header</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_header_footer_8efc7d413bff3e50a707b7d643e45a9c</sys_update_name>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-21 14:54:39</sys_updated_on>
+        <template><![CDATA[<nav class="ac-navbar">
+
+ <!-- LEFT: Logo (keep your existing portal logo image) -->
+<div class="ac-brand">
+  <img src="https://dev364933.service-now.com/87c241eb3be77650a707b7d643e45a7f.iix" class="ac-logo-img" alt="AlphaCare" />
+</div>>
+
+  <!-- CENTRE: Nav Links -->
+  <div class="ac-nav-links">
+    <a class="ac-nav-link"
+       ng-class="{'active': c.isActive('index')}"
+       href="?id=index">Home</a>
+
+    <a class="ac-nav-link"
+       ng-class="{'active': c.isActive('book_appointment')}"
+       href="?id=book_appointment">Book Appointment</a>
+
+    <a class="ac-nav-link"
+       ng-class="{'active': c.isActive('my_appointments')}"
+       href="?id=my_appointments">My Appointments</a>
+
+    <a class="ac-nav-link"
+       ng-class="{'active': c.isActive('my_bills')}"
+       href="?id=my_bills">My Bills</a>
+
+    <a class="ac-nav-link"
+       ng-class="{'active': c.isActive('consent')}"
+       href="?id=consent">Consent Form</a>
+
+    <a class="ac-nav-link"
+       ng-class="{'active': c.isActive('profile')}"
+       href="?id=profile">My Profile</a>
+  </div>
+
+  <!-- RIGHT: Bell + Avatar -->
+  <div class="ac-nav-right">
+    <div class="ac-bell" title="Notifications">
+      ]]>🔔
+<![CDATA[      <span class="ac-bell-dot" ng-show="c.hasNotifications"></span>
+    </div>
+    <div class="ac-avatar" title="{{data.userName}}">
+      {{data.userInitials}}
+    </div>
+  </div>
+
+</nav>]]></template>
+    </sp_header_footer>
+    <sys_es_latest_script action="DELETE">
+        <id>8efc7d413bff3e50a707b7d643e45a9c</id>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-21 14:36:58</sys_created_on>
+        <sys_id>e01d31813bff3e50a707b7d643e45ae4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-21 14:36:58</sys_updated_on>
+        <table>sp_header_footer</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sp_header_footer_8efc7d413bff3e50a707b7d643e45a9c</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sp_header_footer"&gt;&lt;sp_header_footer action="INSERT_OR_UPDATE"&gt;&lt;category&gt;standard&lt;/category&gt;&lt;client_script&gt;&lt;![CDATA[api.controller = function($location) {
+  var c = this;
+
+  c.hasNotifications = true; // set to false to hide the orange dot
+
+  c.isActive = function(pageId) {
+    var currentPage = $location.search().id || 'index';
+    return currentPage === pageId;
+  };
+
+};]]&gt;&lt;/client_script&gt;&lt;controller_as&gt;c&lt;/controller_as&gt;&lt;css&gt;.ac-navbar {&amp;#13;
+  height: 64px;&amp;#13;
+  background: #000088;&amp;#13;
+  border-bottom: none;&amp;#13;
+  display: flex;&amp;#13;
+  align-items: center;&amp;#13;
+  justify-content: space-between;&amp;#13;
+  padding: 0 32px;&amp;#13;
+  position: sticky;&amp;#13;
+  top: 0;&amp;#13;
+  z-index: 1000;&amp;#13;
+  box-shadow: 0 2px 8px rgba(0,0,136,0.35);&amp;#13;
+  margin-bottom: 0;&amp;#13;
+}&amp;#13;
+&amp;#13;
+/* Nav Links */&amp;#13;
+.ac-nav-links {&amp;#13;
+  display: flex;&amp;#13;
+  align-items: center;&amp;#13;
+  gap: 4px;&amp;#13;
+}&amp;#13;
+.ac-nav-link {&amp;#13;
+  padding: 7px 14px;&amp;#13;
+  border-radius: 6px;&amp;#13;
+  font-size: 14px; font-weight: 500;&amp;#13;
+  color: rgba(255,255,255,0.75);&amp;#13;
+  text-decoration: none;&amp;#13;
+  transition: all 0.18s;&amp;#13;
+}&amp;#13;
+.ac-nav-link:hover {&amp;#13;
+  background: rgba(255,255,255,0.12);&amp;#13;
+  color: #ffffff;&amp;#13;
+  text-decoration: none;&amp;#13;
+}&amp;#13;
+.ac-nav-link.active {&amp;#13;
+  background: rgba(255,255,255,0.18);&amp;#13;
+  color: #ffffff;&amp;#13;
+  font-weight: 600;&amp;#13;
+}&amp;#13;
+&amp;#13;
+/* Right side */&amp;#13;
+.ac-nav-right {&amp;#13;
+  display: flex;&amp;#13;
+  align-items: center;&amp;#13;
+  gap: 12px;&amp;#13;
+}&amp;#13;
+.ac-bell {&amp;#13;
+  width: 36px; height: 36px;&amp;#13;
+  border-radius: 50%;&amp;#13;
+  background: rgba(255,255,255,0.1);&amp;#13;
+  display: flex; align-items: center; justify-content: center;&amp;#13;
+  font-size: 16px; cursor: pointer;&amp;#13;
+  position: relative;&amp;#13;
+  transition: background 0.18s;&amp;#13;
+}&amp;#13;
+.ac-bell:hover { background: rgba(255,255,255,0.2); }&amp;#13;
+.ac-bell-dot {&amp;#13;
+  width: 8px; height: 8px;&amp;#13;
+  background: #e8693a;&amp;#13;
+  border: 2px solid #000088;&amp;#13;
+  border-radius: 50%;&amp;#13;
+  position: absolute; top: 5px; right: 5px;&amp;#13;
+}&amp;#13;
+.ac-avatar {&amp;#13;
+  width: 36px; height: 36px;&amp;#13;
+  background: rgba(255,255,255,0.2);&amp;#13;
+  border: 2px solid rgba(255,255,255,0.4);&amp;#13;
+  border-radius: 50%;&amp;#13;
+  display: flex; align-items: center; justify-content: center;&amp;#13;
+  color: #fff; font-size: 13px; font-weight: 700;&amp;#13;
+  cursor: pointer;&amp;#13;
+}&amp;#13;
+&amp;#13;
+.ac-brand {&amp;#13;
+  display: flex;&amp;#13;
+  align-items: center;&amp;#13;
+}&amp;#13;
+.ac-logo-img {&amp;#13;
+  height: 40px;&amp;#13;
+  width: auto;&amp;#13;
+}&lt;/css&gt;&lt;data_table&gt;sp_instance&lt;/data_table&gt;&lt;demo_data/&gt;&lt;description/&gt;&lt;docs/&gt;&lt;field_list/&gt;&lt;has_preview&gt;false&lt;/has_preview&gt;&lt;id&gt;ac_alphacare_header&lt;/id&gt;&lt;internal&gt;false&lt;/internal&gt;&lt;link/&gt;&lt;name&gt;Alphacare Header&lt;/name&gt;&lt;option_schema/&gt;&lt;public&gt;true&lt;/public&gt;&lt;roles/&gt;&lt;script&gt;&lt;![CDATA[(function() {
+
+  data.userName     = gs.getUserDisplayName();
+  data.userInitials = '';
+
+  // Generate initials from display name (e.g. "Falade Babatunde" → "FB")
+  var nameParts = data.userName.split(' ');
+  if (nameParts.length &gt;= 2) {
+    data.userInitials = nameParts[0].charAt(0).toUpperCase() +
+                        nameParts[1].charAt(0).toUpperCase();
+  } else {
+    data.userInitials = nameParts[0].charAt(0).toUpperCase();
+  }
+
+})();]]&gt;&lt;/script&gt;&lt;servicenow&gt;false&lt;/servicenow&gt;&lt;static&gt;false&lt;/static&gt;&lt;sys_class_name&gt;sp_header_footer&lt;/sys_class_name&gt;&lt;sys_created_by&gt;fbabatunde&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-03-21 14:36:31&lt;/sys_created_on&gt;&lt;sys_id&gt;8efc7d413bff3e50a707b7d643e45a9c&lt;/sys_id&gt;&lt;sys_mod_count&gt;4&lt;/sys_mod_count&gt;&lt;sys_name&gt;Alphacare Header&lt;/sys_name&gt;&lt;sys_package display_value="AlphaCare 360" source="x_1942659_ac360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="AlphaCare 360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_scope&gt;&lt;sys_update_name&gt;sp_header_footer_8efc7d413bff3e50a707b7d643e45a9c&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;fbabatunde&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-03-21 14:54:39&lt;/sys_updated_on&gt;&lt;template&gt;&lt;![CDATA[&lt;nav class="ac-navbar"&gt;
+
+ &lt;!-- LEFT: Logo (keep your existing portal logo image) --&gt;
+&lt;div class="ac-brand"&gt;
+  &lt;img src="https://dev364933.service-now.com/87c241eb3be77650a707b7d643e45a7f.iix" class="ac-logo-img" alt="AlphaCare" /&gt;
+&lt;/div&gt;&gt;
+
+  &lt;!-- CENTRE: Nav Links --&gt;
+  &lt;div class="ac-nav-links"&gt;
+    &lt;a class="ac-nav-link"
+       ng-class="{'active': c.isActive('index')}"
+       href="?id=index"&gt;Home&lt;/a&gt;
+
+    &lt;a class="ac-nav-link"
+       ng-class="{'active': c.isActive('book_appointment')}"
+       href="?id=book_appointment"&gt;Book Appointment&lt;/a&gt;
+
+    &lt;a class="ac-nav-link"
+       ng-class="{'active': c.isActive('my_appointments')}"
+       href="?id=my_appointments"&gt;My Appointments&lt;/a&gt;
+
+    &lt;a class="ac-nav-link"
+       ng-class="{'active': c.isActive('my_bills')}"
+       href="?id=my_bills"&gt;My Bills&lt;/a&gt;
+
+    &lt;a class="ac-nav-link"
+       ng-class="{'active': c.isActive('consent')}"
+       href="?id=consent"&gt;Consent Form&lt;/a&gt;
+
+    &lt;a class="ac-nav-link"
+       ng-class="{'active': c.isActive('profile')}"
+       href="?id=profile"&gt;My Profile&lt;/a&gt;
+  &lt;/div&gt;
+
+  &lt;!-- RIGHT: Bell + Avatar --&gt;
+  &lt;div class="ac-nav-right"&gt;
+    &lt;div class="ac-bell" title="Notifications"&gt;
+      ]]&gt;🔔
+&lt;![CDATA[      &lt;span class="ac-bell-dot" ng-show="c.hasNotifications"&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="ac-avatar" title="{{data.userName}}"&gt;
+      {{data.userInitials}}
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+&lt;/nav&gt;]]&gt;&lt;/template&gt;&lt;/sp_header_footer&gt;&lt;sys_es_latest_script action="INSERT_OR_UPDATE"&gt;&lt;id&gt;8efc7d413bff3e50a707b7d643e45a9c&lt;/id&gt;&lt;sys_created_by&gt;fbabatunde&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-03-21 14:36:58&lt;/sys_created_on&gt;&lt;sys_id&gt;e01d31813bff3e50a707b7d643e45ae4&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_updated_by&gt;fbabatunde&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-03-21 14:36:58&lt;/sys_updated_on&gt;&lt;table&gt;sp_header_footer&lt;/table&gt;&lt;use_es_latest&gt;true&lt;/use_es_latest&gt;&lt;/sys_es_latest_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>2091129080</payload_hash>
+        <record_name>Alphacare Header</record_name>
+        <reverted_from/>
+        <source>e5ec4cdd3babba10a707b7d643e45a8a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-21 14:54:39</sys_created_on>
+        <sys_id>af1186453bff3e50a707b7d643e45a2f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d10e420da0000001</sys_recorded_at>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-21 14:54:39</sys_updated_on>
+        <type>Header | Footer</type>
+        <update_guid>6711864575ff3e50d3c4e0ed9eaa462f</update_guid>
+        <update_guid_history>6711864575ff3e50d3c4e0ed9eaa462f:2091129080,b16f7dc1beff3e503b0510d38ffe78db:1390656029,e9edbd4d4abf3e5089858132645a60ed:-1345562808,41cdbd4121ff3e50fa52689890621f98:-1273907535,c2fc7d41adff3e50fa25a0b97e10669f:-911480271</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="Alphacare Header">1932182e3b3bf290a707b7d643e45a25</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-25 22:40:57</sys_created_on>
+        <sys_db_object display_value="" name="sp_header_footer">sp_header_footer</sys_db_object>
+        <sys_id>22ab8743fc8a4332aff606226514f164</sys_id>
+        <sys_metadata>8efc7d413bff3e50a707b7d643e45a9c</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Alphacare Header</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sp_header_footer_8efc7d413bff3e50a707b7d643e45a9c</sys_update_name>
+        <sys_update_version display_value="sp_header_footer_8efc7d413bff3e50a707b7d643e45a9c">af1186453bff3e50a707b7d643e45a2f</sys_update_version>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-25 22:40:57</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

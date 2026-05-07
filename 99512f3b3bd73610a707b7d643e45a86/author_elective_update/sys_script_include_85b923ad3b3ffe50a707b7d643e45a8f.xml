@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="DELETE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_1942659_ac360.AcBookingAjax</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>AcBookingAjax</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var AcBookingAjax = Class.create();
+AcBookingAjax.prototype = Object.extendsObject(AbstractAjaxProcessor, {
+
+  createAppointment: function() {
+
+    var userSysId       = this.getParameter('userSysId')       || '';
+    var providerSysId   = this.getParameter('providerSysId')   || '';
+    var providerName    = this.getParameter('providerName')     || '';
+    var speciality      = this.getParameter('speciality')      || '';
+    var visitType       = this.getParameter('visitType')       || '';
+    var appointmentDate = this.getParameter('appointmentDate') || '';
+    var appointmentTime = this.getParameter('appointmentTime') || '';
+    var notes           = this.getParameter('notes')           || '';
+    var patientName     = this.getParameter('patientName')     || '';
+    var patientEmail    = this.getParameter('patientEmail')    || '';
+
+    // Check slot availability
+    var conflictGr = new GlideRecord('x_1942659_ac360_appointment');
+    conflictGr.addQuery('assigned_to',        providerSysId);
+    conflictGr.addQuery('appointment_date',   appointmentDate);
+    conflictGr.addQuery('appointment_time',   appointmentTime);
+    conflictGr.addQuery('appointment_status', '!=', 'Cancelled');
+    conflictGr.query();
+    if (conflictGr.next()) {
+      return '{"success":false,"errorMsg":"This time slot was just taken. Please go back and choose another."}';
+    }
+
+    // Create appointment
+    var appt = new GlideRecord('x_1942659_ac360_appointment');
+    appt.initialize();
+    appt.setValue('patient',            userSysId);
+    appt.setValue('assigned_to',        providerSysId);
+    appt.setValue('visit_type',         visitType);
+    appt.setValue('appointment_date',   appointmentDate);
+    appt.setValue('appointment_time',   appointmentTime);
+    appt.setValue('consultation_notes', notes);
+    appt.setValue('appointment_status', 'Scheduled');
+
+    var newSysId = appt.insert();
+
+    if (!newSysId) {
+      return '{"success":false,"errorMsg":"Could not save: ' + appt.getLastErrorMessage() + '"}';
+    }
+
+    var apptNumber = appt.getValue('number');
+
+    // Email to patient
+    if (patientEmail) {
+      var patMail = new GlideEmailOutbound();
+      patMail.setTo(patientEmail);
+      patMail.setSubject('Appointment Booked - ' + apptNumber);
+      patMail.setBody(
+        'Dear ' + patientName + ',\n\n' +
+        'Your appointment has been successfully booked.\n\n' +
+        'Reference:   ' + apptNumber      + '\n' +
+        'Doctor:      Dr. ' + providerName + '\n' +
+        'Date:        ' + appointmentDate  + '\n' +
+        'Time:        ' + appointmentTime  + '\n' +
+        'Visit Type:  ' + visitType        + '\n\n' +
+        'Please arrive 10 minutes early.\n\n' +
+        'Amazon Hospital\ncare@amazonhospital.ng\n+234 801 234 5678'
+      );
+      patMail.send();
+    }
+
+    // Email to doctor
+    var docGr = new GlideRecord('x_1942659_ac360_provider');
+    if (docGr.get(providerSysId)) {
+      var doctorEmail = docGr.getValue('email') || '';
+      if (doctorEmail) {
+        var docMail = new GlideEmailOutbound();
+        docMail.setTo(doctorEmail);
+        docMail.setSubject('New Appointment - ' + apptNumber);
+        docMail.setBody(
+          'Dear Dr. ' + providerName + ',\n\n' +
+          'A new appointment has been scheduled for you.\n\n' +
+          'Reference:   ' + apptNumber      + '\n' +
+          'Patient:     ' + patientName     + '\n' +
+          'Date:        ' + appointmentDate  + '\n' +
+          'Time:        ' + appointmentTime  + '\n' +
+          'Visit Type:  ' + visitType        + '\n\n' +
+          'Amazon Hospital'
+        );
+        docMail.send();
+      }
+    }
+
+    // Email to admin
+    var adminEmail = gs.getProperty('admin.email') || '';
+    if (adminEmail) {
+      var adminMail = new GlideEmailOutbound();
+      adminMail.setTo(adminEmail);
+      adminMail.setSubject('New Appointment Created - ' + apptNumber);
+      adminMail.setBody(
+        'New appointment on the portal.\n\n' +
+        'Reference:   ' + apptNumber      + '\n' +
+        'Patient:     ' + patientName     + '\n' +
+        'Doctor:      Dr. ' + providerName + '\n' +
+        'Date:        ' + appointmentDate  + '\n' +
+        'Time:        ' + appointmentTime  + '\n' +
+        'Visit Type:  ' + visitType        + '\n\n' +
+        'Amazon Hospital Portal'
+      );
+      adminMail.send();
+    }
+
+    return '{"success":true,"apptNumber":"' + apptNumber + '"}';
+  },
+
+  type: 'AcBookingAjax'
+});]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-23 11:53:49</sys_created_on>
+        <sys_id>85b923ad3b3ffe50a707b7d643e45a8f</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>AcBookingAjax</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sys_script_include_85b923ad3b3ffe50a707b7d643e45a8f</sys_update_name>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-23 12:00:57</sys_updated_on>
+    </sys_script_include>
+    <sys_es_latest_script action="DELETE">
+        <id>85b923ad3b3ffe50a707b7d643e45a8f</id>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-23 11:53:48</sys_created_on>
+        <sys_id>c2eae36d3b3ffe50a707b7d643e45a38</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-23 11:53:48</sys_updated_on>
+        <table>sys_script_include</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sys_script_include_85b923ad3b3ffe50a707b7d643e45a8f</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_script_include"&gt;&lt;sys_script_include action="INSERT_OR_UPDATE"&gt;&lt;access&gt;public&lt;/access&gt;&lt;active&gt;true&lt;/active&gt;&lt;api_name&gt;x_1942659_ac360.AcBookingAjax&lt;/api_name&gt;&lt;caller_access/&gt;&lt;client_callable&gt;true&lt;/client_callable&gt;&lt;description/&gt;&lt;mobile_callable&gt;false&lt;/mobile_callable&gt;&lt;name&gt;AcBookingAjax&lt;/name&gt;&lt;sandbox_callable&gt;false&lt;/sandbox_callable&gt;&lt;script&gt;&lt;![CDATA[var AcBookingAjax = Class.create();
+AcBookingAjax.prototype = Object.extendsObject(AbstractAjaxProcessor, {
+
+  createAppointment: function() {
+
+    var userSysId       = this.getParameter('userSysId')       || '';
+    var providerSysId   = this.getParameter('providerSysId')   || '';
+    var providerName    = this.getParameter('providerName')     || '';
+    var speciality      = this.getParameter('speciality')      || '';
+    var visitType       = this.getParameter('visitType')       || '';
+    var appointmentDate = this.getParameter('appointmentDate') || '';
+    var appointmentTime = this.getParameter('appointmentTime') || '';
+    var notes           = this.getParameter('notes')           || '';
+    var patientName     = this.getParameter('patientName')     || '';
+    var patientEmail    = this.getParameter('patientEmail')    || '';
+
+    // Check slot availability
+    var conflictGr = new GlideRecord('x_1942659_ac360_appointment');
+    conflictGr.addQuery('assigned_to',        providerSysId);
+    conflictGr.addQuery('appointment_date',   appointmentDate);
+    conflictGr.addQuery('appointment_time',   appointmentTime);
+    conflictGr.addQuery('appointment_status', '!=', 'Cancelled');
+    conflictGr.query();
+    if (conflictGr.next()) {
+      return '{"success":false,"errorMsg":"This time slot was just taken. Please go back and choose another."}';
+    }
+
+    // Create appointment
+    var appt = new GlideRecord('x_1942659_ac360_appointment');
+    appt.initialize();
+    appt.setValue('patient',            userSysId);
+    appt.setValue('assigned_to',        providerSysId);
+    appt.setValue('visit_type',         visitType);
+    appt.setValue('appointment_date',   appointmentDate);
+    appt.setValue('appointment_time',   appointmentTime);
+    appt.setValue('consultation_notes', notes);
+    appt.setValue('appointment_status', 'Scheduled');
+
+    var newSysId = appt.insert();
+
+    if (!newSysId) {
+      return '{"success":false,"errorMsg":"Could not save: ' + appt.getLastErrorMessage() + '"}';
+    }
+
+    var apptNumber = appt.getValue('number');
+
+    // Email to patient
+    if (patientEmail) {
+      var patMail = new GlideEmailOutbound();
+      patMail.setTo(patientEmail);
+      patMail.setSubject('Appointment Booked - ' + apptNumber);
+      patMail.setBody(
+        'Dear ' + patientName + ',\n\n' +
+        'Your appointment has been successfully booked.\n\n' +
+        'Reference:   ' + apptNumber      + '\n' +
+        'Doctor:      Dr. ' + providerName + '\n' +
+        'Date:        ' + appointmentDate  + '\n' +
+        'Time:        ' + appointmentTime  + '\n' +
+        'Visit Type:  ' + visitType        + '\n\n' +
+        'Please arrive 10 minutes early.\n\n' +
+        'Amazon Hospital\ncare@amazonhospital.ng\n+234 801 234 5678'
+      );
+      patMail.send();
+    }
+
+    // Email to doctor
+    var docGr = new GlideRecord('x_1942659_ac360_provider');
+    if (docGr.get(providerSysId)) {
+      var doctorEmail = docGr.getValue('email') || '';
+      if (doctorEmail) {
+        var docMail = new GlideEmailOutbound();
+        docMail.setTo(doctorEmail);
+        docMail.setSubject('New Appointment - ' + apptNumber);
+        docMail.setBody(
+          'Dear Dr. ' + providerName + ',\n\n' +
+          'A new appointment has been scheduled for you.\n\n' +
+          'Reference:   ' + apptNumber      + '\n' +
+          'Patient:     ' + patientName     + '\n' +
+          'Date:        ' + appointmentDate  + '\n' +
+          'Time:        ' + appointmentTime  + '\n' +
+          'Visit Type:  ' + visitType        + '\n\n' +
+          'Amazon Hospital'
+        );
+        docMail.send();
+      }
+    }
+
+    // Email to admin
+    var adminEmail = gs.getProperty('admin.email') || '';
+    if (adminEmail) {
+      var adminMail = new GlideEmailOutbound();
+      adminMail.setTo(adminEmail);
+      adminMail.setSubject('New Appointment Created - ' + apptNumber);
+      adminMail.setBody(
+        'New appointment on the portal.\n\n' +
+        'Reference:   ' + apptNumber      + '\n' +
+        'Patient:     ' + patientName     + '\n' +
+        'Doctor:      Dr. ' + providerName + '\n' +
+        'Date:        ' + appointmentDate  + '\n' +
+        'Time:        ' + appointmentTime  + '\n' +
+        'Visit Type:  ' + visitType        + '\n\n' +
+        'Amazon Hospital Portal'
+      );
+      adminMail.send();
+    }
+
+    return '{"success":true,"apptNumber":"' + apptNumber + '"}';
+  },
+
+  type: 'AcBookingAjax'
+});]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script_include&lt;/sys_class_name&gt;&lt;sys_created_by&gt;fbabatunde&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-03-23 11:53:49&lt;/sys_created_on&gt;&lt;sys_id&gt;85b923ad3b3ffe50a707b7d643e45a8f&lt;/sys_id&gt;&lt;sys_mod_count&gt;2&lt;/sys_mod_count&gt;&lt;sys_name&gt;AcBookingAjax&lt;/sys_name&gt;&lt;sys_package display_value="AlphaCare 360" source="x_1942659_ac360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_package&gt;&lt;sys_policy&gt;read&lt;/sys_policy&gt;&lt;sys_scope display_value="AlphaCare 360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_include_85b923ad3b3ffe50a707b7d643e45a8f&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;fbabatunde&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-03-23 12:00:57&lt;/sys_updated_on&gt;&lt;/sys_script_include&gt;&lt;sys_es_latest_script action="INSERT_OR_UPDATE"&gt;&lt;id&gt;85b923ad3b3ffe50a707b7d643e45a8f&lt;/id&gt;&lt;sys_created_by&gt;fbabatunde&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-03-23 11:53:48&lt;/sys_created_on&gt;&lt;sys_id&gt;c2eae36d3b3ffe50a707b7d643e45a38&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_updated_by&gt;fbabatunde&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-03-23 11:53:48&lt;/sys_updated_on&gt;&lt;table&gt;sys_script_include&lt;/table&gt;&lt;use_es_latest&gt;true&lt;/use_es_latest&gt;&lt;/sys_es_latest_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>-1717639580</payload_hash>
+        <record_name>AcBookingAjax</record_name>
+        <reverted_from/>
+        <source>e5ec4cdd3babba10a707b7d643e45a8a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-23 12:00:57</sys_created_on>
+        <sys_id>ba8cafed3b3ffe50a707b7d643e45a6c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d1a91d4480000001</sys_recorded_at>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-23 12:00:57</sys_updated_on>
+        <type>Script Include</type>
+        <update_guid>728cafedfb3ffe5067e457219b7a146c</update_guid>
+        <update_guid_history>728cafedfb3ffe5067e457219b7a146c:-1717639580,d90babed993ffe500ad453bb8966d6b4:-384755845,eaea2bedeb3ffe50279208e167ab1a69:996795960</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-23 15:41:24</sys_created_on>
+        <sys_db_object display_value="" name="sys_script_include">sys_script_include</sys_db_object>
+        <sys_id>18d395a7f34c4ec89e76455350519790</sys_id>
+        <sys_metadata>85b923ad3b3ffe50a707b7d643e45a8f</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>AcBookingAjax</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent/>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sys_script_include_85b923ad3b3ffe50a707b7d643e45a8f</sys_update_name>
+        <sys_update_version display_value="sys_script_include_85b923ad3b3ffe50a707b7d643e45a8f">ba8cafed3b3ffe50a707b7d643e45a6c</sys_update_version>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-23 15:41:24</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

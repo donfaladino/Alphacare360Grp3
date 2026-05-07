@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="question_choice">
+    <question_choice action="INSERT_OR_UPDATE">
+        <inactive>false</inactive>
+        <order>100</order>
+        <published_ref/>
+        <question display_value="Gender">991076f83bfffa50a707b7d643e45ab1</question>
+        <sys_class_name>question_choice</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-20 23:44:40</sys_created_on>
+        <sys_id>8ec0b63c3bfffa50a707b7d643e45a2c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Male</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>question_choice_8ec0b63c3bfffa50a707b7d643e45a2c</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-20 23:44:40</sys_updated_on>
+        <text>Male</text>
+        <value>male</value>
+    </question_choice>
+    <fx_price action="delete_multiple" query="id=8ec0b63c3bfffa50a707b7d643e45a2c"/>
+    <fx_price action="INSERT_OR_UPDATE">
+        <amount>0</amount>
+        <currency display_value="USD">USD</currency>
+        <field>misc</field>
+        <id>8ec0b63c3bfffa50a707b7d643e45a2c</id>
+        <parent/>
+        <reference_amount>0</reference_amount>
+        <reference_currency display_value="USD">USD</reference_currency>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-20 23:44:40</sys_created_on>
+        <sys_id>31d0363c3bfffa50a707b7d643e45ace</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-20 23:44:40</sys_updated_on>
+        <table>question_choice</table>
+        <type>calculated</type>
+    </fx_price>
+    <fx_price action="INSERT_OR_UPDATE">
+        <amount>0</amount>
+        <currency display_value="USD">USD</currency>
+        <field>rec_misc</field>
+        <id>8ec0b63c3bfffa50a707b7d643e45a2c</id>
+        <parent/>
+        <reference_amount>0</reference_amount>
+        <reference_currency display_value="USD">USD</reference_currency>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-20 23:44:40</sys_created_on>
+        <sys_id>f5d0363c3bfffa50a707b7d643e45acd</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-20 23:44:40</sys_updated_on>
+        <table>question_choice</table>
+        <type>calculated</type>
+    </fx_price>
+</record_update>

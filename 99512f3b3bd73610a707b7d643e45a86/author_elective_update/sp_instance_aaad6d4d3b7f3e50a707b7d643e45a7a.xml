@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_instance">
+    <sp_instance action="DELETE">
+        <active>true</active>
+        <class_name/>
+        <color>default</color>
+        <css/>
+        <glyph/>
+        <id/>
+        <order>1</order>
+        <roles/>
+        <short_description/>
+        <size>md</size>
+        <sp_column display_value="1">ab9d69cd3b7f3e50a707b7d643e45a9e</sp_column>
+        <sp_widget display_value="AC - Provider Selector">dfa8edc53b7f3e50a707b7d643e45a58</sp_widget>
+        <sys_class_name>sp_instance</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-21 13:29:39</sys_created_on>
+        <sys_id>aaad6d4d3b7f3e50a707b7d643e45a7a</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_instance_aaad6d4d3b7f3e50a707b7d643e45a7a</sys_update_name>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-23 08:47:11</sys_updated_on>
+        <title/>
+        <url/>
+        <widget_parameters/>
+    </sp_instance>
+    <sys_translated_text action="DELETE" query="documentkey=aaad6d4d3b7f3e50a707b7d643e45a7a"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sp_instance_aaad6d4d3b7f3e50a707b7d643e45a7a</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_instance"><sp_instance action="INSERT_OR_UPDATE"><active>true</active><class_name/><color>default</color><css/><glyph/><id/><order>1</order><roles/><short_description/><size>md</size><sp_column display_value="1">ab9d69cd3b7f3e50a707b7d643e45a9e</sp_column><sp_widget display_value="AC - Provider Selector">dfa8edc53b7f3e50a707b7d643e45a58</sp_widget><sys_class_name>sp_instance</sys_class_name><sys_created_by>fbabatunde</sys_created_by><sys_created_on>2026-03-21 13:29:39</sys_created_on><sys_id>aaad6d4d3b7f3e50a707b7d643e45a7a</sys_id><sys_mod_count>6</sys_mod_count><sys_name/><sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package><sys_policy/><sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope><sys_update_name>sp_instance_aaad6d4d3b7f3e50a707b7d643e45a7a</sys_update_name><sys_updated_by>fbabatunde</sys_updated_by><sys_updated_on>2026-03-23 08:47:11</sys_updated_on><title/><url/><widget_parameters/></sp_instance><sys_translated_text action="delete_multiple" query="documentkey=aaad6d4d3b7f3e50a707b7d643e45a7a"/></record_update>]]></payload>
+        <payload_hash>-2076916948</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>e5ec4cdd3babba10a707b7d643e45a8a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-23 08:47:11</sys_created_on>
+        <sys_id>6c30c7e93b7bfe50a707b7d643e45a66</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d19e06dd90000001</sys_recorded_at>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-23 08:47:11</sys_updated_on>
+        <type>Instance</type>
+        <update_guid>2430c7e9f47bfe506762be6740104966</update_guid>
+        <update_guid_history>2430c7e9f47bfe506762be6740104966:-2076916948,612087e9af7bfe505d7ebd30a2918dc4:264146315,5c2087e9327bfe50475d2b494e22255a:-2076916948,8d1007e9dd7bfe503ea826fe4c005bf8:264146315,510ffe69157bfe50ebdc0e5f58f183e3:-2076916948,1bfefe69ba7bfe500da1edcc67b43a55:264146315,22ada9cd677f3e50b5f6d7ce0f82e658:-2076916948</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="">193043a93b7bfe50a707b7d643e45a16</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-23 08:47:15</sys_created_on>
+        <sys_db_object display_value="" name="sp_instance">sp_instance</sys_db_object>
+        <sys_id>6e1e103d72ac4fc4890289ab44eb0ec4</sys_id>
+        <sys_metadata>aaad6d4d3b7f3e50a707b7d643e45a7a</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sp_instance_aaad6d4d3b7f3e50a707b7d643e45a7a</sys_update_name>
+        <sys_update_version display_value="sp_instance_aaad6d4d3b7f3e50a707b7d643e45a7a">6c30c7e93b7bfe50a707b7d643e45a66</sys_update_version>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-23 08:47:15</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

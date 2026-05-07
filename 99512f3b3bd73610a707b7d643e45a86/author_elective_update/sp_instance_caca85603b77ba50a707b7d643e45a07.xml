@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_instance">
+    <sp_instance action="DELETE">
+        <active>true</active>
+        <class_name/>
+        <color>default</color>
+        <css/>
+        <glyph/>
+        <id/>
+        <order>3</order>
+        <roles/>
+        <short_description/>
+        <size>md</size>
+        <sp_column display_value="1">4d22dab73b63f650a707b7d643e45a57</sp_column>
+        <sp_widget display_value="SC Catalog Item">3c29786e87133200e0ef0cf888cb0bdf</sp_widget>
+        <sys_class_name>sp_instance</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-19 21:40:17</sys_created_on>
+        <sys_id>caca85603b77ba50a707b7d643e45a07</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_instance_caca85603b77ba50a707b7d643e45a07</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-19 21:42:20</sys_updated_on>
+        <title/>
+        <url/>
+        <widget_parameters><![CDATA[{
+	"show_add_cart_button": {
+		"value": "",
+		"displayValue": ""
+	},
+	"show_field_validation_messages": {
+		"value": "true",
+		"displayValue": "true"
+	},
+	"show_add_to_wishlist_button": {
+		"value": "false",
+		"displayValue": "false"
+	},
+	"display_cart_on_right": {
+		"value": "true",
+		"displayValue": "true"
+	},
+	"show_less_description": {
+		"value": "true",
+		"displayValue": "true"
+	},
+	"hide_save_as_draft_button": {
+		"value": "false",
+		"displayValue": "false"
+	},
+	"hide_delivery_time": {
+		"value": "false",
+		"displayValue": "false"
+	},
+	"is_preview": {
+		"value": "false",
+		"displayValue": "false"
+	}
+}]]></widget_parameters>
+    </sp_instance>
+    <sys_translated_text action="DELETE" query="documentkey=caca85603b77ba50a707b7d643e45a07"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sp_instance_caca85603b77ba50a707b7d643e45a07</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sp_instance"&gt;&lt;sp_instance action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;class_name/&gt;&lt;color&gt;default&lt;/color&gt;&lt;css/&gt;&lt;glyph/&gt;&lt;id/&gt;&lt;order&gt;3&lt;/order&gt;&lt;roles/&gt;&lt;short_description/&gt;&lt;size&gt;md&lt;/size&gt;&lt;sp_column display_value="1"&gt;4d22dab73b63f650a707b7d643e45a57&lt;/sp_column&gt;&lt;sp_widget display_value="SC Catalog Item"&gt;3c29786e87133200e0ef0cf888cb0bdf&lt;/sp_widget&gt;&lt;sys_class_name&gt;sp_instance&lt;/sys_class_name&gt;&lt;sys_created_by&gt;pedet&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-03-19 21:40:17&lt;/sys_created_on&gt;&lt;sys_id&gt;caca85603b77ba50a707b7d643e45a07&lt;/sys_id&gt;&lt;sys_mod_count&gt;3&lt;/sys_mod_count&gt;&lt;sys_name/&gt;&lt;sys_package display_value="AlphaCare 360" source="x_1942659_ac360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="AlphaCare 360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_scope&gt;&lt;sys_update_name&gt;sp_instance_caca85603b77ba50a707b7d643e45a07&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;pedet&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-03-19 21:42:20&lt;/sys_updated_on&gt;&lt;title/&gt;&lt;url/&gt;&lt;widget_parameters&gt;&lt;![CDATA[{
+	"show_add_cart_button": {
+		"value": "",
+		"displayValue": ""
+	},
+	"show_field_validation_messages": {
+		"value": "true",
+		"displayValue": "true"
+	},
+	"show_add_to_wishlist_button": {
+		"value": "false",
+		"displayValue": "false"
+	},
+	"display_cart_on_right": {
+		"value": "true",
+		"displayValue": "true"
+	},
+	"show_less_description": {
+		"value": "true",
+		"displayValue": "true"
+	},
+	"hide_save_as_draft_button": {
+		"value": "false",
+		"displayValue": "false"
+	},
+	"hide_delivery_time": {
+		"value": "false",
+		"displayValue": "false"
+	},
+	"is_preview": {
+		"value": "false",
+		"displayValue": "false"
+	}
+}]]&gt;&lt;/widget_parameters&gt;&lt;/sp_instance&gt;&lt;sys_translated_text action="delete_multiple" query="documentkey=caca85603b77ba50a707b7d643e45a07"/&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>1706390325</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>49e4f42f3ba77650a707b7d643e45a8a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-19 21:42:20</sys_created_on>
+        <sys_id>c04b8d603b77ba50a707b7d643e45a92</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d080ca9250000001</sys_recorded_at>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-19 21:42:20</sys_updated_on>
+        <type>Instance</type>
+        <update_guid>884b8d607977ba50b36b0e66f2293991</update_guid>
+        <update_guid_history>884b8d607977ba50b36b0e66f2293991:1706390325,dd0bc1e0fc77ba500e40eb6b08abc8af:-2065499414,3dea41e01277ba508c06518607703641:-96689931,c2ca85609e77ba50465e0ab7e0389609:-1357111734</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="">95fdc1e03b77ba50a707b7d643e45ac2</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-19 21:54:10</sys_created_on>
+        <sys_db_object display_value="" name="sp_instance">sp_instance</sys_db_object>
+        <sys_id>b8b695b48e5042c0989503c46b8e1100</sys_id>
+        <sys_metadata>caca85603b77ba50a707b7d643e45a07</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sp_instance_caca85603b77ba50a707b7d643e45a07</sys_update_name>
+        <sys_update_version display_value="sp_instance_caca85603b77ba50a707b7d643e45a07">c04b8d603b77ba50a707b7d643e45a92</sys_update_version>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-19 21:54:10</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

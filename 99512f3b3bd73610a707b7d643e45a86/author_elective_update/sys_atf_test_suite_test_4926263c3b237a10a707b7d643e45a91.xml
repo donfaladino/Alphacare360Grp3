@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_test_suite_test">
+    <sys_atf_test_suite_test action="DELETE">
+        <abort_on_failure>false</abort_on_failure>
+        <order/>
+        <sys_class_name>sys_atf_test_suite_test</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-08 12:42:13</sys_created_on>
+        <sys_id>4926263c3b237a10a707b7d643e45a91</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>4c8a66d273900010c2e7660c4cf6a78c</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sys_atf_test_suite_test_4926263c3b237a10a707b7d643e45a91</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-08 12:42:13</sys_updated_on>
+        <test display_value="On-Call: Hide or show shifts">4c8a66d273900010c2e7660c4cf6a78c</test>
+        <test_suite display_value="AC360_Sprint1_TestSuite">c806623c3b237a10a707b7d643e45a8f</test_suite>
+    </sys_atf_test_suite_test>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sys_atf_test_suite_test_4926263c3b237a10a707b7d643e45a91</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_test_suite_test"><sys_atf_test_suite_test action="INSERT_OR_UPDATE"><abort_on_failure>false</abort_on_failure><order/><sys_class_name>sys_atf_test_suite_test</sys_class_name><sys_created_by>pedet</sys_created_by><sys_created_on>2026-03-08 12:42:13</sys_created_on><sys_id>4926263c3b237a10a707b7d643e45a91</sys_id><sys_mod_count>0</sys_mod_count><sys_name>4c8a66d273900010c2e7660c4cf6a78c</sys_name><sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package><sys_policy/><sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope><sys_update_name>sys_atf_test_suite_test_4926263c3b237a10a707b7d643e45a91</sys_update_name><sys_updated_by>pedet</sys_updated_by><sys_updated_on>2026-03-08 12:42:13</sys_updated_on><test display_value="On-Call: Hide or show shifts">4c8a66d273900010c2e7660c4cf6a78c</test><test_suite display_value="AC360_Sprint1_TestSuite">c806623c3b237a10a707b7d643e45a8f</test_suite></sys_atf_test_suite_test></record_update>]]></payload>
+        <payload_hash>1373074918</payload_hash>
+        <record_name>4c8a66d273900010c2e7660c4cf6a78c</record_name>
+        <reverted_from/>
+        <source/>
+        <source_table>sys_upgrade_history</source_table>
+        <state>previous</state>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-10 18:35:40</sys_created_on>
+        <sys_id>0a3a8e2d3ba73e10a707b7d643e45a88</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19cd908880a0000001</sys_recorded_at>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-10 18:35:40</sys_updated_on>
+        <type>Test Suite Test</type>
+        <update_guid>c63a8e2d69a73e106a739767b058d288</update_guid>
+        <update_guid_history>c63a8e2d69a73e106a739767b058d288:1373074918</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-10 18:35:40</sys_created_on>
+        <sys_db_object display_value="" name="sys_atf_test_suite_test">sys_atf_test_suite_test</sys_db_object>
+        <sys_id>6dd1bf0918ff4ae5bb908e3482fc41a1</sys_id>
+        <sys_metadata>4926263c3b237a10a707b7d643e45a91</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>4c8a66d273900010c2e7660c4cf6a78c</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sys_atf_test_suite_test_4926263c3b237a10a707b7d643e45a91</sys_update_name>
+        <sys_update_version display_value="sys_atf_test_suite_test_4926263c3b237a10a707b7d643e45a91">0a3a8e2d3ba73e10a707b7d643e45a88</sys_update_version>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-10 18:35:40</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

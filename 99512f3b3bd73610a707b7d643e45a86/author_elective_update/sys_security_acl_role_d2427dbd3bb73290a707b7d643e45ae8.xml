@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="DELETE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-23 21:47:03</sys_created_on>
+        <sys_id>d2427dbd3bb73290a707b7d643e45ae8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>.x_1942659_ac360.admin</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_security_acl display_value="">ac4271713bf73290a707b7d643e45a9c</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_d2427dbd3bb73290a707b7d643e45ae8</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-23 21:47:03</sys_updated_on>
+        <sys_user_role display_value="x_1942659_ac360.admin" name="x_1942659_ac360.admin">7d9336053bf37e50a707b7d643e45a73</sys_user_role>
+    </sys_security_acl_role>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sys_security_acl_role_d2427dbd3bb73290a707b7d643e45ae8</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role"><sys_security_acl_role action="INSERT_OR_UPDATE"><sys_class_name>sys_security_acl_role</sys_class_name><sys_created_by>pedet</sys_created_by><sys_created_on>2026-03-23 21:47:03</sys_created_on><sys_id>d2427dbd3bb73290a707b7d643e45ae8</sys_id><sys_mod_count>0</sys_mod_count><sys_name>.x_1942659_ac360.admin</sys_name><sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package><sys_policy/><sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope><sys_security_acl display_value="">ac4271713bf73290a707b7d643e45a9c</sys_security_acl><sys_update_name>sys_security_acl_role_d2427dbd3bb73290a707b7d643e45ae8</sys_update_name><sys_updated_by>pedet</sys_updated_by><sys_updated_on>2026-03-23 21:47:03</sys_updated_on><sys_user_role display_value="x_1942659_ac360.admin" name="x_1942659_ac360.admin">7d9336053bf37e50a707b7d643e45a73</sys_user_role></sys_security_acl_role></record_update>]]></payload>
+        <payload_hash>-1320033960</payload_hash>
+        <record_name>.x_1942659_ac360.admin</record_name>
+        <reverted_from/>
+        <source>707881413bfb3e50a707b7d643e45a69</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-23 21:47:03</sys_created_on>
+        <sys_id>0cb279713bf73290a707b7d643e45a85</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d1caa68b90000001</sys_recorded_at>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-23 21:47:03</sys_updated_on>
+        <type>Access Roles</type>
+        <update_guid>00b2797122f732902b79b11a4e128485</update_guid>
+        <update_guid_history>00b2797122f732902b79b11a4e128485:-1320033960</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value=".x_1942659_ac360.admin">4fe052753b7b3290a707b7d643e45af3</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-23 23:59:08</sys_created_on>
+        <sys_db_object display_value="" name="sys_security_acl_role">sys_security_acl_role</sys_db_object>
+        <sys_id>0d4dbef738d9432880d219d821520784</sys_id>
+        <sys_metadata>d2427dbd3bb73290a707b7d643e45ae8</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>.x_1942659_ac360.admin</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent display_value="x_1942659_ac360_patient">ac4271713bf73290a707b7d643e45a9c</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sys_security_acl_role_d2427dbd3bb73290a707b7d643e45ae8</sys_update_name>
+        <sys_update_version display_value="sys_security_acl_role_d2427dbd3bb73290a707b7d643e45ae8">0cb279713bf73290a707b7d643e45a85</sys_update_version>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-23 23:59:08</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

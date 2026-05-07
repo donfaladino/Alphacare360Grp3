@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope, $interval) {
+  var c = this;
+  c.currentSlide = 0;
+
+  c.goToSlide = function(index) {
+    c.currentSlide = index;
+  };
+
+  var timer = $interval(function() {
+    c.currentSlide = (c.currentSlide + 1) % 3;
+  }, 4000);
+
+  $scope.$on('$destroy', function() {
+    $interval.cancel(timer);
+  });
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>:host {&#13;
+  display: block;&#13;
+  padding: 0 !important;&#13;
+  margin: 0 !important;&#13;
+}&#13;
+.hero-wrap {&#13;
+  position: relative;&#13;
+  width: 100vw;&#13;
+  left: 50%;&#13;
+  right: 50%;&#13;
+  margin-left: -50vw;&#13;
+  margin-right: -50vw;&#13;
+  margin-top: 0 !important;&#13;
+  height: 320px;&#13;
+  overflow: hidden;&#13;
+}&#13;
+.slide {&#13;
+  position: absolute;&#13;
+  top: 0;&#13;
+  left: 0;&#13;
+  width: 100%;&#13;
+  height: 100%;&#13;
+  background-size: cover;&#13;
+  background-position: center;&#13;
+  opacity: 0;&#13;
+  transition: opacity 1.2s ease-in-out;&#13;
+}&#13;
+.slide.active {&#13;
+  opacity: 1;&#13;
+}&#13;
+.slide::after {&#13;
+  content: '';&#13;
+  position: absolute;&#13;
+  top: 0;&#13;
+  left: 0;&#13;
+  width: 100%;&#13;
+  height: 100%;&#13;
+  background: rgba(0, 0, 100, 0.55);&#13;
+}&#13;
+.slide-1 {&#13;
+  background-color: #000066;&#13;
+  background-image: url('https://images.unsplash.com/photo-1538108149393-fbbd81895907?w=1400&amp;q=80');&#13;
+}&#13;
+.slide-2 {&#13;
+  background-color: #000077;&#13;
+  background-image: url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1400&amp;q=80');&#13;
+}&#13;
+.slide-3 {&#13;
+  background-color: #000088;&#13;
+  background-image: url('https://images.unsplash.com/photo-1551076805-e1869033e561?w=1400&amp;q=80');&#13;
+}&#13;
+.slide-dots {&#13;
+  position: absolute;&#13;
+  bottom: 16px;&#13;
+  left: 50%;&#13;
+  transform: translateX(-50%);&#13;
+  display: flex;&#13;
+  gap: 8px;&#13;
+  z-index: 10;&#13;
+}&#13;
+.dot {&#13;
+  width: 10px;&#13;
+  height: 10px;&#13;
+  border-radius: 50%;&#13;
+  background: rgba(255,255,255,0.45);&#13;
+  cursor: pointer;&#13;
+  transition: background 0.3s;&#13;
+}&#13;
+.dot.active {&#13;
+  background: #ffffff;&#13;
+}&#13;
+.hero-content {&#13;
+  position: absolute;&#13;
+  top: 0;&#13;
+  left: 0;&#13;
+  width: 100%;&#13;
+  height: 100%;&#13;
+  z-index: 5;&#13;
+  padding: 40px 60px;&#13;
+  display: flex;&#13;
+  flex-direction: column;&#13;
+  justify-content: center;&#13;
+}&#13;
+.greeting {&#13;
+  color: #ffffff;&#13;
+  font-size: 30px;&#13;
+  font-weight: 700;&#13;
+  margin-bottom: 6px;&#13;
+}&#13;
+.subtitle {&#13;
+  color: rgba(255,255,255,0.85);&#13;
+  font-size: 15px;&#13;
+  margin-bottom: 30px;&#13;
+}&#13;
+.stat-cards {&#13;
+  display: flex;&#13;
+  gap: 16px;&#13;
+  flex-wrap: wrap;&#13;
+}&#13;
+.stat-card {&#13;
+  background: rgba(255,255,255,0.15);&#13;
+  border: 1px solid rgba(255,255,255,0.25);&#13;
+  border-radius: 12px;&#13;
+  padding: 16px 24px;&#13;
+  min-width: 150px;&#13;
+  flex: 1;&#13;
+}&#13;
+.stat-value {&#13;
+  color: #ffffff;&#13;
+  font-size: 28px;&#13;
+  font-weight: 700;&#13;
+  margin-bottom: 4px;&#13;
+}&#13;
+.stat-label {&#13;
+  color: rgba(255,255,255,0.80);&#13;
+  font-size: 12px;&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>ac_hero_banner</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>AC Hero Banner</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function() {
+
+  var now = new GlideDateTime();
+  var hour = parseInt(now.getLocalTime().getByFormat('HH'));
+
+  if (hour < 12) {
+    data.timeOfDay = 'morning';
+  } else if (hour < 17) {
+    data.timeOfDay = 'afternoon';
+  } else {
+    data.timeOfDay = 'evening';
+  }
+
+  var sysUser = new GlideRecord('sys_user');
+  sysUser.get(gs.getUserID());
+  data.firstName = sysUser.getValue('first_name') || 'Patient';
+
+  data.upcomingCount = 0;
+  data.outstandingBalance = '₦0.00';
+  data.totalVisits = 0;
+
+  var pt = new GlideRecord('x_1942659_ac360_patient');
+  pt.addQuery('email_address', gs.getUser().getEmail());
+  pt.query();
+
+  if (pt.next()) {
+    var pid = pt.getUniqueValue();
+
+    // Upcoming — Scheduled OR In Progress OR On-Hold
+    var appt = new GlideRecord('x_1942659_ac360_appointment');
+    appt.addQuery('patient', pid);
+    appt.addEncodedQuery('appointment_status=Scheduled^ORappointment_status=In Progress^ORappointment_status=On-Hold');
+    appt.query();
+    data.upcomingCount = appt.getRowCount();
+
+    // Outstanding balance — Pending payment status
+    var bill = new GlideRecord('x_1942659_ac360_billing');
+    bill.addQuery('patient', pid);
+    bill.addEncodedQuery('payment_status=Unpaid^ORpayment_status=Pending');
+    bill.query();
+    var total = 0;
+    while (bill.next()) {
+      total += parseFloat(bill.getValue('amount')) || 0;
+    }
+    data.outstandingBalance = '₦' + total.toFixed(2);
+
+    // Total visits — Completed only
+    var visits = new GlideRecord('x_1942659_ac360_appointment');
+    visits.addQuery('patient', pid);
+    visits.addQuery('appointment_status', 'Completed');
+    visits.query();
+    data.totalVisits = visits.getRowCount();
+  }
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-18 02:49:58</sys_created_on>
+        <sys_id>6a5d3f3f3b6bf650a707b7d643e45a10</sys_id>
+        <sys_mod_count>13</sys_mod_count>
+        <sys_name>AC Hero Banner</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_widget_6a5d3f3f3b6bf650a707b7d643e45a10</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-04-02 18:13:21</sys_updated_on>
+        <template><![CDATA[<div class="hero-wrap">
+  <div class="slides">
+    <div class="slide slide-1" ng-class="{active: c.currentSlide === 0}"></div>
+    <div class="slide slide-2" ng-class="{active: c.currentSlide === 1}"></div>
+    <div class="slide slide-3" ng-class="{active: c.currentSlide === 2}"></div>
+  </div>
+
+  <div class="slide-dots">
+    <span class="dot" ng-class="{active: c.currentSlide === 0}" ng-click="c.goToSlide(0)"></span>
+    <span class="dot" ng-class="{active: c.currentSlide === 1}" ng-click="c.goToSlide(1)"></span>
+    <span class="dot" ng-class="{active: c.currentSlide === 2}" ng-click="c.goToSlide(2)"></span>
+  </div>
+
+  <div class="hero-content">
+    <h1 class="greeting">Good {{data.timeOfDay}}, {{data.firstName}} ]]>👋<![CDATA[</h1>
+    <p class="subtitle">Welcome to your Amazon Patient Portal — here's your health summary.</p>
+    <div class="stat-cards">
+      <div class="stat-card">
+        <div class="stat-value">{{data.upcomingCount}}</div>
+        <div class="stat-label">Upcoming Appointments</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{data.outstandingBalance}}</div>
+        <div class="stat-label">Outstanding Balance</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{data.totalVisits}}</div>
+        <div class="stat-label">Total Visits</div>
+      </div>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>6a5d3f3f3b6bf650a707b7d643e45a10</id>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-18 02:46:39</sys_created_on>
+        <sys_id>12bdfbbf3b6bf650a707b7d643e45af6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-18 02:46:39</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_page">
+    <sp_page action="DELETE">
+        <category>custom</category>
+        <css/>
+        <draft>false</draft>
+        <dynamic_title_structure/>
+        <human_readable_url_structure/>
+        <id>billing_widgets_test</id>
+        <internal>false</internal>
+        <omit_watcher>false</omit_watcher>
+        <public>true</public>
+        <roles>snc_external</roles>
+        <seo_script/>
+        <short_description>Patients use this page to schedule a visit with a doctor</short_description>
+        <sys_class_name>sp_page</sys_class_name>
+        <sys_created_by>aakanni</sys_created_by>
+        <sys_created_on>2026-03-27 14:48:28</sys_created_on>
+        <sys_id>2b39f84f3b33b690a707b7d643e45aef</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>billing_widgets_test</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_page_2b39f84f3b33b690a707b7d643e45aef</sys_update_name>
+        <sys_updated_by>aakanni</sys_updated_by>
+        <sys_updated_on>2026-03-27 14:50:25</sys_updated_on>
+        <title>Billing Widgets test</title>
+        <use_seo_script>false</use_seo_script>
+    </sp_page>
+    <sys_translated_text action="DELETE" query="documentkey=2b39f84f3b33b690a707b7d643e45aef"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sp_page_2b39f84f3b33b690a707b7d643e45aef</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_page"><sp_page action="INSERT_OR_UPDATE"><category>custom</category><css/><draft>false</draft><dynamic_title_structure/><human_readable_url_structure/><id>billing_widgets_test</id><internal>false</internal><omit_watcher>false</omit_watcher><public>true</public><roles>snc_external</roles><seo_script/><short_description>Patients use this page to schedule a visit with a doctor</short_description><sys_class_name>sp_page</sys_class_name><sys_created_by>aakanni</sys_created_by><sys_created_on>2026-03-27 14:48:28</sys_created_on><sys_id>2b39f84f3b33b690a707b7d643e45aef</sys_id><sys_mod_count>2</sys_mod_count><sys_name>billing_widgets_test</sys_name><sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package><sys_policy/><sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope><sys_update_name>sp_page_2b39f84f3b33b690a707b7d643e45aef</sys_update_name><sys_updated_by>aakanni</sys_updated_by><sys_updated_on>2026-03-27 14:50:25</sys_updated_on><title>Billing Widgets test</title><use_seo_script>false</use_seo_script></sp_page><sys_translated_text action="delete_multiple" query="documentkey=2b39f84f3b33b690a707b7d643e45aef"/></record_update>]]></payload>
+        <payload_hash>654874547</payload_hash>
+        <record_name>billing_widgets_test</record_name>
+        <reverted_from/>
+        <source>7fe167f73b9b3610a707b7d643e45a24</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>aakanni</sys_created_by>
+        <sys_created_on>2026-03-27 14:50:25</sys_created_on>
+        <sys_id>ccb93c473b73b690a707b7d643e45a2a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d2fc668b50000001</sys_recorded_at>
+        <sys_updated_by>aakanni</sys_updated_by>
+        <sys_updated_on>2026-03-27 14:50:25</sys_updated_on>
+        <type>Page</type>
+        <update_guid>84b93c479a73b6904b8b49c2de68a72a</update_guid>
+        <update_guid_history>84b93c479a73b6904b8b49c2de68a72a:654874547,b789f8474c73b6904867852439fc1098:-1847416813,e739f84fc633b6903731024a528006f3:-1979265775</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="billing_widgets_test">34fd74473b73b690a707b7d643e45a85</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>aakanni</sys_created_by>
+        <sys_created_on>2026-03-27 15:09:03</sys_created_on>
+        <sys_db_object display_value="" name="sp_page">sp_page</sys_db_object>
+        <sys_id>143f0f7910d84e7c8277efbeaf5a8f24</sys_id>
+        <sys_metadata>2b39f84f3b33b690a707b7d643e45aef</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>billing_widgets_test</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sp_page_2b39f84f3b33b690a707b7d643e45aef</sys_update_name>
+        <sys_update_version display_value="sp_page_2b39f84f3b33b690a707b7d643e45aef">ccb93c473b73b690a707b7d643e45a2a</sys_update_version>
+        <sys_updated_by>aakanni</sys_updated_by>
+        <sys_updated_on>2026-03-27 15:09:03</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

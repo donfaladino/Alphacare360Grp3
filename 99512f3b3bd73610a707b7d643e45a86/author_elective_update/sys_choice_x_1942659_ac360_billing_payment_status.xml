@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_choice action="INSERT_OR_UPDATE" field="payment_status" table="x_1942659_ac360_billing" version="3">
+        <sys_choice_set action="INSERT_OR_UPDATE">
+            <element>payment_status</element>
+            <name>x_1942659_ac360_billing</name>
+            <sys_class_name>sys_choice_set</sys_class_name>
+            <sys_created_by>fbabatunde</sys_created_by>
+            <sys_created_on>2026-03-13 07:27:16</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>payment_status</sys_name>
+            <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+            <sys_update_name>sys_choice_x_1942659_ac360_billing_payment_status</sys_update_name>
+            <sys_updated_by>fbabatunde</sys_updated_by>
+            <sys_updated_on>2026-03-13 07:27:16</sys_updated_on>
+        </sys_choice_set>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>payment_status</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Pending</label>
+            <language>en</language>
+            <name>x_1942659_ac360_billing</name>
+            <sequence>0</sequence>
+            <synonyms/>
+            <sys_created_by>fbabatunde</sys_created_by>
+            <sys_created_on>2026-03-13 07:27:16</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>fbabatunde</sys_updated_by>
+            <sys_updated_on>2026-03-13 07:27:16</sys_updated_on>
+            <value>Pending</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>payment_status</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Paid</label>
+            <language>en</language>
+            <name>x_1942659_ac360_billing</name>
+            <sequence>1</sequence>
+            <synonyms/>
+            <sys_created_by>fbabatunde</sys_created_by>
+            <sys_created_on>2026-03-13 07:27:16</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>fbabatunde</sys_updated_by>
+            <sys_updated_on>2026-03-13 07:27:16</sys_updated_on>
+            <value>Paid</value>
+        </sys_choice>
+    </sys_choice>
+</record_update>

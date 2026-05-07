@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_container">
+    <sp_container action="DELETE">
+        <background_color/>
+        <background_image/>
+        <background_style>default</background_style>
+        <bootstrap_alt>false</bootstrap_alt>
+        <class_name/>
+        <container_class_name/>
+        <name>Billing page - Container 2</name>
+        <order>2</order>
+        <semantic_tag/>
+        <sp_page display_value="billing_page">5ac756413b737e50a707b7d643e45abe</sp_page>
+        <subheader>false</subheader>
+        <sys_class_name>sp_container</sys_class_name>
+        <sys_created_by>aakanni</sys_created_by>
+        <sys_created_on>2026-03-21 16:40:51</sys_created_on>
+        <sys_id>d7695a413b737e50a707b7d643e45a9e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Billing page - Container 2</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_container_d7695a413b737e50a707b7d643e45a9e</sys_update_name>
+        <sys_updated_by>aakanni</sys_updated_by>
+        <sys_updated_on>2026-03-21 16:40:51</sys_updated_on>
+        <title/>
+        <width>container</width>
+    </sp_container>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sp_container_d7695a413b737e50a707b7d643e45a9e</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_container"><sp_container action="INSERT_OR_UPDATE"><background_color/><background_image/><background_style>default</background_style><bootstrap_alt>false</bootstrap_alt><class_name/><container_class_name/><name>Billing page - Container 2</name><order>2</order><semantic_tag/><sp_page display_value="billing_page">5ac756413b737e50a707b7d643e45abe</sp_page><subheader>false</subheader><sys_class_name>sp_container</sys_class_name><sys_created_by>aakanni</sys_created_by><sys_created_on>2026-03-21 16:40:51</sys_created_on><sys_id>d7695a413b737e50a707b7d643e45a9e</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Billing page - Container 2</sys_name><sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package><sys_policy/><sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope><sys_update_name>sp_container_d7695a413b737e50a707b7d643e45a9e</sys_update_name><sys_updated_by>aakanni</sys_updated_by><sys_updated_on>2026-03-21 16:40:51</sys_updated_on><title/><width>container</width></sp_container></record_update>]]></payload>
+        <payload_hash>-1277056831</payload_hash>
+        <record_name>Billing page - Container 2</record_name>
+        <reverted_from/>
+        <source>7fe167f73b9b3610a707b7d643e45a24</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>aakanni</sys_created_by>
+        <sys_created_on>2026-03-21 16:40:51</sys_created_on>
+        <sys_id>97695a413b737e50a707b7d643e45aa0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d11455b700000001</sys_recorded_at>
+        <sys_updated_by>aakanni</sys_updated_by>
+        <sys_updated_on>2026-03-21 16:40:51</sys_updated_on>
+        <type>Container</type>
+        <update_guid>9b695a415d737e507b81793f64b6d09f</update_guid>
+        <update_guid_history>9b695a415d737e507b81793f64b6d09f:-1277056831</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="Billing page - Container 2">b17996813b737e50a707b7d643e45a33</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>aakanni</sys_created_by>
+        <sys_created_on>2026-03-21 16:41:01</sys_created_on>
+        <sys_db_object display_value="" name="sp_container">sp_container</sys_db_object>
+        <sys_id>30e99dd4f4b0442c9a888c76031d4c90</sys_id>
+        <sys_metadata>d7695a413b737e50a707b7d643e45a9e</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Billing page - Container 2</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sp_container_d7695a413b737e50a707b7d643e45a9e</sys_update_name>
+        <sys_update_version display_value="sp_container_d7695a413b737e50a707b7d643e45a9e">97695a413b737e50a707b7d643e45aa0</sys_update_version>
+        <sys_updated_by>aakanni</sys_updated_by>
+        <sys_updated_on>2026-03-21 16:41:01</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

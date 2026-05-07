@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="bb7947ce3b23fe10a707b7d643e45a9d" label="Provider" max_length="40" name="x_1942659_ac360_provider" type="collection">
+        <element label="License Number" mandatory="true" max_length="40" name="license_number" type="string"/>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Provider ID" max_length="40" name="number" read_only="true" type="string"/>
+        <element display="true" label="Provider Name" mandatory="true" max_length="40" name="provider_name" reference="sys_user" type="reference"/>
+        <element choice="1" label="Speciality" mandatory="true" max_length="40" name="speciality" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Cosmetic Dermatologist" sequence="4" value="Cosmetic Dermatologist"/>
+                <element inactive_on_update="false" label="Cardiology" sequence="2" value="Cardiology"/>
+                <element inactive_on_update="false" label="Pediatrics" sequence="1" value="Pediatrics"/>
+                <element inactive_on_update="false" label="Emergency Ultrasound" sequence="3" value="Emergency Ultrasound"/>
+                <element inactive_on_update="false" label="General Practice" sequence="0" value="General Practice"/>
+            </choice>
+        </element>
+        <element label="Email" max_length="100" name="email" type="email"/>
+        <element label="Phone Number" max_length="40" name="phone_number" type="phone_number"/>
+        <element choice="1" label="Status" mandatory="true" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Retired" sequence="2" value="Retired"/>
+                <element inactive_on_update="false" label="Active" sequence="0" value="Active"/>
+                <element inactive_on_update="false" label="On Leave" sequence="1" value="On Leave"/>
+            </choice>
+        </element>
+        <element default="javascript:current.getTableName();" label="Class" max_length="80" name="sys_class_name" type="sys_class_name"/>
+        <element label="Department" mandatory="true" max_length="40" name="department" reference="x_1942659_ac360_department" type="reference"/>
+        <index name="index">
+            <element name="sys_class_name"/>
+        </index>
+    </element>
+</database>

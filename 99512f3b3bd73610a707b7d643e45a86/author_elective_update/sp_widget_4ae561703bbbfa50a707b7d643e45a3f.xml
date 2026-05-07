@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="DELETE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($window, $timeout) {
+  var c = this;
+
+  $timeout(function() {
+    if (c.data.redirectToLogin) {
+      $window.location.href = '?id=alphacare_login';
+      return;
+    }
+    if (c.data.redirectToConsent) {
+      $window.location.href = '?id=alphacare_consent';
+    }
+  }, 100);
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.redirect-overlay {&#13;
+  position: fixed;&#13;
+  top: 0;&#13;
+  left: 0;&#13;
+  width: 100vw;&#13;
+  height: 100vh;&#13;
+  background: #ffffff;&#13;
+  z-index: 99999;&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+}&#13;
+.redirect-box {&#13;
+  text-align: center;&#13;
+  padding: 40px;&#13;
+}&#13;
+.redirect-spinner {&#13;
+  width: 50px;&#13;
+  height: 50px;&#13;
+  border: 5px solid #f0f0ff;&#13;
+  border-top: 5px solid #000088;&#13;
+  border-radius: 50%;&#13;
+  animation: spin 0.8s linear infinite;&#13;
+  margin: 0 auto 20px;&#13;
+}&#13;
+@keyframes spin {&#13;
+  to { transform: rotate(360deg); }&#13;
+}&#13;
+.redirect-text {&#13;
+  color: #000088;&#13;
+  font-size: 16px;&#13;
+  font-weight: 600;&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>ac_login_redirect</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>AC Login Redirect Check</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  data.redirectToConsent = false;
+  data.redirectToLogin = false;
+
+  // Check if user is a guest/not authenticated
+  var userID = gs.getUserID();
+  var userName = gs.getUserName();
+
+  if (!userID || userName == 'guest' || userName == '') {
+    data.redirectToLogin = true;
+    return;
+  }
+
+  // Skip redirect for admin users
+  if (gs.hasRole('admin')) {
+    return;
+  }
+
+  // Get current logged in user email
+  var sysUser = new GlideRecord('sys_user');
+  sysUser.get(userID);
+  var userEmail = sysUser.getValue('email');
+
+  // Check if patient record exists
+  var pt = new GlideRecord('x_1942659_ac360_patient');
+  pt.addQuery('email_address', userEmail);
+  pt.query();
+
+  if (!pt.hasNext()) {
+    data.redirectToConsent = true;
+  }
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-20 18:18:18</sys_created_on>
+        <sys_id>4ae561703bbbfa50a707b7d643e45a3f</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>AC Login Redirect Check</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_widget_4ae561703bbbfa50a707b7d643e45a3f</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-20 18:23:02</sys_updated_on>
+        <template><![CDATA[<div ng-if="data.redirectToLogin || data.redirectToConsent" 
+     class="redirect-overlay">
+  <div class="redirect-box">
+    <div class="redirect-spinner"></div>
+    <p class="redirect-text">Please wait...</p>
+  </div>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="DELETE">
+        <id>4ae561703bbbfa50a707b7d643e45a3f</id>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-20 18:18:17</sys_created_on>
+        <sys_id>7c262db03bbbfa50a707b7d643e45a2c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-20 18:18:17</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sp_widget_4ae561703bbbfa50a707b7d643e45a3f</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sp_widget"&gt;&lt;sp_widget action="INSERT_OR_UPDATE"&gt;&lt;category&gt;custom&lt;/category&gt;&lt;client_script&gt;&lt;![CDATA[api.controller = function($window, $timeout) {
+  var c = this;
+
+  $timeout(function() {
+    if (c.data.redirectToLogin) {
+      $window.location.href = '?id=alphacare_login';
+      return;
+    }
+    if (c.data.redirectToConsent) {
+      $window.location.href = '?id=alphacare_consent';
+    }
+  }, 100);
+};]]&gt;&lt;/client_script&gt;&lt;controller_as&gt;c&lt;/controller_as&gt;&lt;css&gt;.redirect-overlay {&amp;#13;
+  position: fixed;&amp;#13;
+  top: 0;&amp;#13;
+  left: 0;&amp;#13;
+  width: 100vw;&amp;#13;
+  height: 100vh;&amp;#13;
+  background: #ffffff;&amp;#13;
+  z-index: 99999;&amp;#13;
+  display: flex;&amp;#13;
+  align-items: center;&amp;#13;
+  justify-content: center;&amp;#13;
+}&amp;#13;
+.redirect-box {&amp;#13;
+  text-align: center;&amp;#13;
+  padding: 40px;&amp;#13;
+}&amp;#13;
+.redirect-spinner {&amp;#13;
+  width: 50px;&amp;#13;
+  height: 50px;&amp;#13;
+  border: 5px solid #f0f0ff;&amp;#13;
+  border-top: 5px solid #000088;&amp;#13;
+  border-radius: 50%;&amp;#13;
+  animation: spin 0.8s linear infinite;&amp;#13;
+  margin: 0 auto 20px;&amp;#13;
+}&amp;#13;
+@keyframes spin {&amp;#13;
+  to { transform: rotate(360deg); }&amp;#13;
+}&amp;#13;
+.redirect-text {&amp;#13;
+  color: #000088;&amp;#13;
+  font-size: 16px;&amp;#13;
+  font-weight: 600;&amp;#13;
+}&lt;/css&gt;&lt;data_table&gt;sp_instance&lt;/data_table&gt;&lt;demo_data/&gt;&lt;description/&gt;&lt;docs/&gt;&lt;field_list/&gt;&lt;has_preview&gt;false&lt;/has_preview&gt;&lt;id&gt;ac_login_redirect&lt;/id&gt;&lt;internal&gt;false&lt;/internal&gt;&lt;link&gt;&lt;![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]&gt;&lt;/link&gt;&lt;name&gt;AC Login Redirect Check&lt;/name&gt;&lt;option_schema/&gt;&lt;public&gt;false&lt;/public&gt;&lt;roles/&gt;&lt;script&gt;&lt;![CDATA[(function() {
+  data.redirectToConsent = false;
+  data.redirectToLogin = false;
+
+  // Check if user is a guest/not authenticated
+  var userID = gs.getUserID();
+  var userName = gs.getUserName();
+
+  if (!userID || userName == 'guest' || userName == '') {
+    data.redirectToLogin = true;
+    return;
+  }
+
+  // Skip redirect for admin users
+  if (gs.hasRole('admin')) {
+    return;
+  }
+
+  // Get current logged in user email
+  var sysUser = new GlideRecord('sys_user');
+  sysUser.get(userID);
+  var userEmail = sysUser.getValue('email');
+
+  // Check if patient record exists
+  var pt = new GlideRecord('x_1942659_ac360_patient');
+  pt.addQuery('email_address', userEmail);
+  pt.query();
+
+  if (!pt.hasNext()) {
+    data.redirectToConsent = true;
+  }
+
+})();]]&gt;&lt;/script&gt;&lt;servicenow&gt;false&lt;/servicenow&gt;&lt;sys_class_name&gt;sp_widget&lt;/sys_class_name&gt;&lt;sys_created_by&gt;pedet&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-03-20 18:18:18&lt;/sys_created_on&gt;&lt;sys_id&gt;4ae561703bbbfa50a707b7d643e45a3f&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_name&gt;AC Login Redirect Check&lt;/sys_name&gt;&lt;sys_package display_value="AlphaCare 360" source="x_1942659_ac360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="AlphaCare 360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_scope&gt;&lt;sys_update_name&gt;sp_widget_4ae561703bbbfa50a707b7d643e45a3f&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;pedet&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-03-20 18:23:02&lt;/sys_updated_on&gt;&lt;template&gt;&lt;![CDATA[&lt;div ng-if="data.redirectToLogin || data.redirectToConsent" 
+     class="redirect-overlay"&gt;
+  &lt;div class="redirect-box"&gt;
+    &lt;div class="redirect-spinner"&gt;&lt;/div&gt;
+    &lt;p class="redirect-text"&gt;Please wait...&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;]]&gt;&lt;/template&gt;&lt;/sp_widget&gt;&lt;sys_es_latest_script action="INSERT_OR_UPDATE"&gt;&lt;id&gt;4ae561703bbbfa50a707b7d643e45a3f&lt;/id&gt;&lt;sys_created_by&gt;pedet&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-03-20 18:18:17&lt;/sys_created_on&gt;&lt;sys_id&gt;7c262db03bbbfa50a707b7d643e45a2c&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_updated_by&gt;pedet&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-03-20 18:18:17&lt;/sys_updated_on&gt;&lt;table&gt;sp_widget&lt;/table&gt;&lt;use_es_latest&gt;true&lt;/use_es_latest&gt;&lt;/sys_es_latest_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>-1335128643</payload_hash>
+        <record_name>AC Login Redirect Check</record_name>
+        <reverted_from/>
+        <source>49e4f42f3ba77650a707b7d643e45a8a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-20 18:23:02</sys_created_on>
+        <sys_id>9637a9f03bbbfa50a707b7d643e45a0a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d0c7c8c420000001</sys_recorded_at>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-20 18:23:02</sys_updated_on>
+        <type>Widget</type>
+        <update_guid>5e37a9f0ecbbfa50833b7397c601d009</update_guid>
+        <update_guid_history>5e37a9f0ecbbfa50833b7397c601d009:-1335128643,412661706bbbfa505f51bd40f0bcdf47:968918871</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="AC Login Redirect Check">60eed6b43bbffa50a707b7d643e45a4e</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-20 22:26:12</sys_created_on>
+        <sys_db_object display_value="" name="sp_widget">sp_widget</sys_db_object>
+        <sys_id>9c4d4f042c894f888cca141539274e40</sys_id>
+        <sys_metadata>4ae561703bbbfa50a707b7d643e45a3f</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>AC Login Redirect Check</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sp_widget_4ae561703bbbfa50a707b7d643e45a3f</sys_update_name>
+        <sys_update_version display_value="sp_widget_4ae561703bbbfa50a707b7d643e45a3f">9637a9f03bbbfa50a707b7d643e45a0a</sys_update_version>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-20 22:26:12</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

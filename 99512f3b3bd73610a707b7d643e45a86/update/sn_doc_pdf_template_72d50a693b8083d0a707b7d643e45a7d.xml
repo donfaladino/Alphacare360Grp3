@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_doc_pdf_template">
+    <sn_doc_pdf_template action="INSERT_OR_UPDATE">
+        <acknowledgement_text/>
+        <active>true</active>
+        <category/>
+        <document/>
+        <end_date/>
+        <language>en</language>
+        <name>sample</name>
+        <set_signing_order>true</set_signing_order>
+        <signing_type>servicenow_sign</signing_type>
+        <source_template/>
+        <start_date/>
+        <state>draft</state>
+        <sys_class_name>sn_doc_pdf_template</sys_class_name>
+        <sys_created_by>aakanni</sys_created_by>
+        <sys_created_on>2026-04-04 14:50:16</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>72d50a693b8083d0a707b7d643e45a7d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>sample</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sn_doc_pdf_template_72d50a693b8083d0a707b7d643e45a7d</sys_update_name>
+        <sys_updated_by>aakanni</sys_updated_by>
+        <sys_updated_on>2026-04-04 14:50:16</sys_updated_on>
+        <table>incident_task</table>
+        <template_date_format/>
+        <user_criteria/>
+    </sn_doc_pdf_template>
+</record_update>

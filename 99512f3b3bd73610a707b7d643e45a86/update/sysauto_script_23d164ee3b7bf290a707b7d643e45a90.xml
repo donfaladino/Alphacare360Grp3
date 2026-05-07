@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysauto_script">
+    <sysauto_script action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <business_calendar/>
+        <condition/>
+        <conditional>false</conditional>
+        <entered_time>1970-01-01 00:00:00</entered_time>
+        <max_drift/>
+        <name>AC360 - 24hr Appointment Reminder</name>
+        <offset/>
+        <offset_type>0</offset_type>
+        <run_as display_value="Falade Babatunde">55349dc33bd73210a707b7d643e45a08</run_as>
+        <run_as_tz/>
+        <run_dayofmonth>1</run_dayofmonth>
+        <run_dayofweek>1</run_dayofweek>
+        <run_period/>
+        <run_start>2026-03-25 23:49:22</run_start>
+        <run_time>1970-01-01 06:00:00</run_time>
+        <run_type>daily</run_type>
+        <script><![CDATA[var gr = new GlideRecord('x_1942659_ac360_appointment');
+// Query for appointments happening tomorrow
+var tomorrow = new GlideDateTime();
+tomorrow.addDaysLocalTime(1);
+var dateOnly = tomorrow.getDate();
+
+gr.addQuery('appointment_date', dateOnly);
+gr.addQuery('appointment_status', 'Scheduled');
+gr.query();
+
+while (gr.next()) {
+    // This triggers a ServiceNow Event that starts the email
+    gs.eventQueue('x_1942659_ac360.appointment.reminder', gr, gr.patient.email_address, '');
+}]]></script>
+        <sys_class_name>sysauto_script</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-25 23:49:59</sys_created_on>
+        <sys_id>23d164ee3b7bf290a707b7d643e45a90</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>AC360 - 24hr Appointment Reminder</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sysauto_script_23d164ee3b7bf290a707b7d643e45a90</sys_update_name>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-25 23:49:59</sys_updated_on>
+        <time_zone/>
+        <upgrade_safe>false</upgrade_safe>
+    </sysauto_script>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>23d164ee3b7bf290a707b7d643e45a90</id>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-25 23:49:58</sys_created_on>
+        <sys_id>900224ee3b7bf290a707b7d643e45ab2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-25 23:49:58</sys_updated_on>
+        <table>sysauto_script</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

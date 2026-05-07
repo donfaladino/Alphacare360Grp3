@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($window, $timeout) {
+  var c = this;
+  
+  c.signConsent = function() {
+    c.server.update().then(function() {
+      c.success = true;
+      
+      // Wait 2 seconds so they see the success message, then go home
+      $timeout(function() {
+        $window.location.href = '/alphacare?id=alphacare_index';
+      }, 2000);
+    });
+  };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.btn-orange {&#13;
+  background-color: #FF8C00;&#13;
+  color: white;&#13;
+  border: none;&#13;
+  padding: 12px 30px;&#13;
+  border-radius: 4px;&#13;
+  font-weight: bold;&#13;
+}&#13;
+.btn-orange:hover {&#13;
+  background-color: #E67E22;&#13;
+  color: white;&#13;
+}&#13;
+.mt-10 { margin-top: 10px; }&#13;
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>alphacare_consent_button</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>AlphaCare Consent Button</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  if (input) {
+    var patientGR = new GlideRecord('x_1942659_ac360_patient'); // Use your actual table name
+    patientGR.addQuery('patient_name', gs.getUserID()); // Finds the logged-in patient
+    patientGR.query();
+    
+    if (patientGR.next()) {
+      patientGR.u_pii_consent = true; // Updates your checkbox field
+      patientGR.u_consent_date = new GlideDateTime();
+      patientGR.update();
+    } else {
+      // If no record exists yet, create one
+      patientGR.initialize();
+      patientGR.patient_name = gs.getUserID();
+      patientGR.u_pii_consent = true;
+      patientGR.insert();
+    }
+  }
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-18 02:19:14</sys_created_on>
+        <sys_id>1c9633b73b6bf650a707b7d643e45a03</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>AlphaCare Consent Button</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_widget_1c9633b73b6bf650a707b7d643e45a03</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-18 02:19:14</sys_updated_on>
+        <template><![CDATA[<div class="text-center">
+  <button type="button" class="btn btn-orange btn-lg" ng-click="c.signConsent()">
+    ✓ Submit & Sign Consent
+  </button>
+  <div ng-if="c.success" class="alert alert-success mt-10">
+    Thank you! Your consent has been recorded. Redirecting...
+  </div>
+</div>
+]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>1c9633b73b6bf650a707b7d643e45a03</id>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-18 02:18:14</sys_created_on>
+        <sys_id>42377b773b6bf650a707b7d643e45a2a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-18 02:18:14</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

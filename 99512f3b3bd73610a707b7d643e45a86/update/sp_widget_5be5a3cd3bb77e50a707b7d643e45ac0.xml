@@ -1,0 +1,687 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function($scope, $rootScope, spModal) {
+  /* widget controller */
+var c = this;
+// ===================== MODAL STATE =====================
+c.showModal = false;
+c.step = 1;
+c.selectedInvoice = {};
+c.payment = {};
+
+// ===================== OPEN MODAL =====================
+c.openPayment = function(invoice) {
+    c.selectedInvoice = invoice;
+    c.payment = {};
+    c.step = 1;
+    c.showModal = true;
+};
+
+// ===================== CLOSE MODAL =====================
+c.closeModal = function() {
+    c.showModal = false;
+};
+
+// ===================== NAVIGATION =====================
+c.nextStep = function() {
+    if (c.step == 1 && !c.payment.method) {
+        alert("Please select a payment method");
+        return;
+    }
+    c.step++;
+};
+
+c.prevStep = function() {
+    c.step--;
+};
+
+// ===================== SUBMIT PAYMENT =====================
+c.submitPayment = function() {
+
+    c.server.get({
+        action: 'pay',
+        invoice_number: c.selectedInvoice.number,
+        payment: c.payment
+    }).then(function(response) {
+
+        alert("Payment successful");
+
+        c.showModal = false;
+
+		// Use the data returned directly from the server rather than a second update
+        if (response.data.invoices) {
+            c.data.invoices = response.data.invoices;
+        } else {
+            // If the server didn't send back the list, do one clean refresh
+            location.reload(); 
+        }
+
+    });
+};
+
+// ===================== PRINT INVOICE (OPTIONAL) =====================
+c.printInvoice = function(number) {
+    // 1. Ask the server for the attachment URL
+        c.server.get({
+            action: 'getAttachmentURL',
+            invoice_number: number
+        }).then(function(response) {
+            var url = response.data.attachmentURL;
+            if (url) {
+				
+                // 2. Open the Modal with the iframe
+                spModal.open({
+                    title: 'Invoice Preview',
+					widget: 'invoice_iframe',
+					shared: {
+						pdfURL: 'https://dev364933.service-now.com/' + url + '',
+						pdfbase64: response.data.base64,
+					},
+					// message: 'https://dev364933.service-now.com/' + url,
+					// backdrop: 'static',
+                    buttons: [{label: 'Close', cancel: true}],
+                    size: 'lg'
+                });
+            } else {
+                spModal.alert("Invoice file not found.");
+            }
+        });
+};
+
+// ===================== LISTEN FOR FILTERS =====================
+// This watches for the event sent by the Filter widget
+$rootScope.$on('billing.filters.applied', function(event, data) {
+	// Send the filters to the Table widget's server script
+	c.server.get({
+		action: 'get_invoices',
+		filters: data.filters
+	}).then(function(response) {
+		// Update the table's local data with the filtered results
+		c.data.invoices = response.data.invoices;
+	});
+});
+
+
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* ===================== TABLE ===================== */&#13;
+.data-table {&#13;
+  width: 100%;&#13;
+  border-collapse: collapse;&#13;
+}&#13;
+&#13;
+.data-table th {&#13;
+  font-size: 11px;&#13;
+  font-weight: 600;&#13;
+  text-transform: uppercase;&#13;
+  color: #64748b;&#13;
+  padding: 12px 20px;&#13;
+  background: #f8fafc;&#13;
+  border-bottom: 1px solid #cbd5e1;&#13;
+}&#13;
+&#13;
+.data-table td {&#13;
+  padding: 14px 20px;&#13;
+  font-size: 13px;&#13;
+  color: #334155;&#13;
+  border-bottom: 1px solid #e2e8f0;&#13;
+}&#13;
+&#13;
+.data-table tr:hover td {&#13;
+  background: #eff6ff; /* light blue hover */&#13;
+}&#13;
+&#13;
+/* ===================== INVOICE STYLES ===================== */&#13;
+.invoice-list-widget .inv-number {&#13;
+  font-size: 12px;&#13;
+  font-weight: 600;&#13;
+  color: #2563eb;&#13;
+  font-family: monospace;&#13;
+}&#13;
+&#13;
+.invoice-list-widget .inv-amount {&#13;
+  font-weight: 600;&#13;
+  color: #0b3c5d;&#13;
+}&#13;
+&#13;
+.invoice-list-widget .inv-appointment {&#13;
+  font-size: 12px;&#13;
+  font-family: monospace;&#13;
+  color: #64748b;&#13;
+}&#13;
+&#13;
+/* ===================== BADGES ===================== */&#13;
+.badge {&#13;
+  padding: 4px 10px;&#13;
+  border-radius: 20px;&#13;
+  font-size: 11px;&#13;
+  font-weight: 600;&#13;
+}&#13;
+&#13;
+.badge.paid {&#13;
+  background: #dcfce7;&#13;
+  color: #166534;&#13;
+}&#13;
+&#13;
+.badge.pending {&#13;
+  background: #fee2e2;&#13;
+  color: #991b1b;&#13;
+}&#13;
+&#13;
+.badge.partial {&#13;
+  background: #fef9c3;&#13;
+  color: #854d0e;&#13;
+}&#13;
+&#13;
+/* ===================== AVATAR ===================== */&#13;
+.avatar.sm {&#13;
+  width: 26px;&#13;
+  height: 26px;&#13;
+  font-size: 10px;&#13;
+  border-radius: 50%;&#13;
+  background: linear-gradient(135deg, #60a5fa, #2563eb);&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  color: white;&#13;
+  font-weight: 600;&#13;
+}&#13;
+&#13;
+/* ===================== BUTTONS ===================== */&#13;
+.btn {&#13;
+  border-radius: 6px;&#13;
+  padding: 6px 12px;&#13;
+  font-size: 12px;&#13;
+  cursor: pointer;&#13;
+  border: none;&#13;
+  transition: 0.2s ease;&#13;
+}&#13;
+&#13;
+/* Primary (Blue) */&#13;
+.btn-primary {&#13;
+  background: #2563eb;&#13;
+  color: white;&#13;
+}&#13;
+&#13;
+.btn-primary:hover {&#13;
+  background: #1d4ed8;&#13;
+}&#13;
+&#13;
+/* Danger (Red) */&#13;
+.btn-danger {&#13;
+  background: #fee2e2;&#13;
+  color: #e05252;&#13;
+}&#13;
+&#13;
+.btn-danger:hover {&#13;
+  background: #e05252;&#13;
+  color: white;&#13;
+}&#13;
+&#13;
+/* Outline */&#13;
+.btn-outline {&#13;
+  background: white;&#13;
+  border: 1px solid #cbd5e1;&#13;
+}&#13;
+&#13;
+.btn-outline:hover {&#13;
+  border-color: #3b82f6;&#13;
+  color: #2563eb;&#13;
+}&#13;
+&#13;
+/* ===================== MODAL ===================== */&#13;
+.modal-overlay {&#13;
+  position: fixed;&#13;
+  top: 0;&#13;
+  left: 0;&#13;
+  width: 100vw;   /* Changed to viewport width */&#13;
+  height: 100vh;  /* Changed to viewport height */&#13;
+  background: rgba(0, 0, 0, 0.5); /* Dimmer background */&#13;
+  display: none; &#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  z-index: 9999;  /* Bumped up significantly */&#13;
+  pointer-events: none; /* Prevents blocking clicks when hidden */&#13;
+}&#13;
+&#13;
+.modal-overlay.open {&#13;
+  display: flex !important; /* Force display flex */&#13;
+  pointer-events: auto;     /* Re-enable clicks when open */&#13;
+}&#13;
+&#13;
+/* Modal Box */&#13;
+.modal {&#13;
+  background: #ffffff;&#13;
+  border-radius: 12px;&#13;
+  width: 500px;&#13;
+  max-width: 90%;&#13;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);&#13;
+  z-index: 10001; /* Must be higher than overlay */&#13;
+  overflow: hidden; /* Keeps header/footer corners rounded */&#13;
+  display: block;   /* Ensure box is visible */&#13;
+}&#13;
+&#13;
+/* Header */&#13;
+.modal-header {&#13;
+  padding: 18px 22px;&#13;
+  border-bottom: 1px solid #e2e8f0;&#13;
+  display: flex;&#13;
+  justify-content: space-between;&#13;
+}&#13;
+&#13;
+.modal-title {&#13;
+  font-size: 18px;&#13;
+  font-weight: 600;&#13;
+  color: #0b3c5d;&#13;
+}&#13;
+&#13;
+.modal-subtitle {&#13;
+  font-size: 12px;&#13;
+  color: #64748b;&#13;
+}&#13;
+&#13;
+.modal-close {&#13;
+  background: #e2e8f0;&#13;
+  border: none;&#13;
+  width: 28px;&#13;
+  height: 28px;&#13;
+  border-radius: 50%;&#13;
+  cursor: pointer;&#13;
+}&#13;
+&#13;
+.modal-close:hover {&#13;
+  background: #e05252;&#13;
+  color: white;&#13;
+}&#13;
+&#13;
+/* Body */&#13;
+.modal-body {&#13;
+  padding: 20px 22px;&#13;
+}&#13;
+&#13;
+/* Footer */&#13;
+.modal-footer {&#13;
+  padding: 16px 22px;&#13;
+  display: flex;&#13;
+  justify-content: flex-end;&#13;
+  gap: 10px;&#13;
+  border-top: 1px solid #e2e8f0;&#13;
+}&#13;
+&#13;
+/* ===================== FORM ===================== */&#13;
+.form-group {&#13;
+  display: flex;&#13;
+  flex-direction: column;&#13;
+}&#13;
+&#13;
+.form-control {&#13;
+  border: 1px solid #cbd5e1;&#13;
+  border-radius: 6px;&#13;
+  padding: 8px 10px;&#13;
+  font-size: 13px;&#13;
+}&#13;
+&#13;
+.form-control:focus {&#13;
+  border-color: #3b82f6;&#13;
+  outline: none;&#13;
+  box-shadow: 0 0 0 2px rgba(59,130,246,0.2);&#13;
+}&#13;
+&#13;
+/* ===================== UTILITIES ===================== */&#13;
+.flex {&#13;
+  display: flex;&#13;
+}&#13;
+&#13;
+.flex-center {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+}&#13;
+&#13;
+.gap-8 {&#13;
+  gap: 8px;&#13;
+}&#13;
+&#13;
+.text-sm {&#13;
+  font-size: 13px;&#13;
+}&#13;
+&#13;
+.text-muted {&#13;
+  color: #64748b;&#13;
+}&#13;
+&#13;
+.fw-500 {&#13;
+  font-weight: 500;&#13;
+}&#13;
+&#13;
+.mt-8 {&#13;
+  margin-top: 8px;&#13;
+}&#13;
+&#13;
+.mt-16 {&#13;
+  margin-top: 16px;&#13;
+}&#13;
+&#13;
+/* ===================== ANIMATION ===================== */&#13;
+@keyframes fadeIn {&#13;
+  from { opacity: 0; transform: translateY(10px); }&#13;
+  to   { opacity: 1; transform: translateY(0); }&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>billing_list</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Billing List</name>
+        <option_schema/>
+        <public>false</public>
+        <roles>snc_external</roles>
+        <script><![CDATA[(function() {
+    var userSysId = gs.getUserID();
+    var patientSysId = '';
+    data.invoices = [];
+
+    // STEP 1: Get the Patient Link
+    var patientGR = new GlideRecord('x_1942659_ac360_patient');
+    patientGR.addQuery('patient_name', userSysId); 
+    patientGR.query();
+
+    if (patientGR.next()) {
+        patientSysId = patientGR.getUniqueValue();		
+    }
+
+    // ===================== HANDLE PAYMENT =====================
+	if (input && input.action == 'pay' && input.invoice_number) {
+		var grPay = new GlideRecord('x_1942659_ac360_billing');
+		grPay.addQuery('number', input.invoice_number);
+		// Remove the patient check temporarily for debugging to see if that's the blocker,
+		// or ensure patientSysId is definitely populated at this point in the script.
+		grPay.query();
+
+		if (grPay.next()) {
+			// IMPORTANT: Ensure 'Paid' is the VALUE of the choice, not just the Label
+			grPay.payment_status = 'Paid'; 
+			
+			// Add additional payment details from the modal
+			if (input.payment) {
+				grPay.payment_method = input.payment.method;
+				// Add any other fields like insurance_provider if they exist
+			}
+
+			var updateCheck = grPay.update();
+			
+			if (updateCheck) {
+				gs.info("Successfully updated invoice " + input.invoice_number + " to Paid.");
+			} else {
+				gs.error("Failed to update invoice " + input.invoice_number);
+			}
+		} else {
+			gs.error("Could not find invoice record for number: " + input.invoice_number);
+		}
+	}
+
+	// ================ FETCH INVOICE ATTACHMENT (PDF) =======================
+	if (input && input.action == 'getAttachmentURL' && input.invoice_number) {
+		// 1. Find the Billing Record SysID first
+		var billingGR = new GlideRecord('x_1942659_ac360_billing');
+		billingGR.addQuery('number', input.invoice_number);
+		billingGR.query();
+		while (billingGR.next()) {
+			if (billingGR.get('number', input.invoice_number)) {
+			
+			// 2. Look for the attachment
+				var attGR = new GlideRecord('sys_attachment');
+				attGR.addQuery('table_name', 'x_1942659_ac360_billing');
+				attGR.addQuery('table_sys_id', billingGR.getUniqueValue());
+				attGR.orderByDesc('sys_created_on');
+				attGR.setLimit(1);
+				attGR.query();
+
+				if (attGR.next()) {
+					data.attachmentURL = 'sys_attachment_doc_viewer.do?sys_id=' + attGR.getUniqueValue();
+					
+					//converting the pdf attachment to base64 to be called as an object in HTMl
+					var sa = new GlideSysAttachment();
+					sa.getContent(attGR);
+					var base64 = sa.getContentBase64(attGR);
+					data.base64 = base64;
+				}
+			}
+		}
+
+	}
+	
+
+    // ===================== FETCH INVOICES =====================
+    if (patientSysId) {
+        var gr = new GlideRecord('x_1942659_ac360_billing');
+        gr.addQuery('patient', patientSysId); 
+
+        // --- NEW FILTER LOGIC START ---
+        // This looks at the 'input.filters' object sent from your Client Script
+        if (input && input.filters) {
+            if (input.filters.status) {
+                gr.addQuery('payment_status', input.filters.status);
+            }
+            if (input.filters.payment_method) {
+                gr.addQuery('payment_method', input.filters.payment_method);
+            }
+            if (input.filters.date) {
+                gr.addQuery('invoice_date', input.filters.date);
+            }
+        }
+        // --- NEW FILTER LOGIC END ---
+
+        gr.orderByDesc('sys_created_on'); 
+        gr.query();
+
+        while (gr.next()) {
+            // Fix: Use String() to prevent all rows showing the same data
+            var status = String(gr.getValue('payment_status') || 'Pending');
+            var patientName = String(gr.getDisplayValue('patient') || "N/A");
+
+            data.invoices.push({
+                number: String(gr.getValue('number') || ''),
+                patient: patientName,
+                appointment: String(gr.getDisplayValue('appointment') || ''),
+                amount: parseFloat(gr.getValue('amount')) || 0,
+                payment_method: String(gr.getValue('payment_method') || ''),
+                date: String(gr.getValue('invoice_date') || ''),
+                status: status,
+                status_class: status.toLowerCase().replace(/\s+/g, '-'),
+                initials: patientName
+                    .split(' ')
+                    .map(function(n) { return n ? n[0] : ''; })
+                    .join('')
+                    .toUpperCase()
+            });
+        }
+    }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>aakanni</sys_created_by>
+        <sys_created_on>2026-03-21 22:15:05</sys_created_on>
+        <sys_id>5be5a3cd3bb77e50a707b7d643e45ac0</sys_id>
+        <sys_mod_count>67</sys_mod_count>
+        <sys_name>Billing List</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_widget_5be5a3cd3bb77e50a707b7d643e45ac0</sys_update_name>
+        <sys_updated_by>aakanni</sys_updated_by>
+        <sys_updated_on>2026-04-18 13:21:46</sys_updated_on>
+        <template><![CDATA[<div class="card invoice-list-widget">
+  <div class="card-body">
+
+    <!-- ===================== INVOICE TABLE ===================== -->
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Invoice #</th>
+          <th>Patient</th>
+          <th>Appointment</th>
+          <th>Amount</th>
+          <th>Payment Method</th>
+          <th>Invoice Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr ng-repeat="inv in c.data.invoices">
+          <td><span class="inv-number">{{::inv.number}}</span></td>
+
+          <td>
+            <div class="flex-center gap-8">
+              <div class="avatar sm">{{::inv.initials}}</div>
+              <span class="text-sm fw-500">{{::inv.patient}}</span>
+            </div>
+          </td>
+
+          <td><span class="inv-appointment">{{::inv.appointment}}</span></td>
+          <td><span class="inv-amount">₦{{::inv.amount | number}}</span></td>
+          <td class="text-sm">{{::inv.payment_method}}</td>
+          <td class="text-sm text-muted">{{::inv.date}}</td>
+
+          <td>
+            <span class="badge {{::inv.status_class}}">{{::inv.status}}</span>
+          </td>
+
+          <td>
+            <div class="flex gap-8">
+              <!--
+							<button class="btn btn-outline btn-sm" ng-click="c.printInvoice(inv.number)">]]>🖨<![CDATA[ Print</button>
+							-->
+
+              <!-- ]]>🔴<![CDATA[ Show Make Payment if NOT paid -->
+              <button class="btn btn-danger btn-sm"
+                      ng-if="inv.status !== 'Paid'"
+                      ng-click="c.openPayment(inv)">
+                Make Payment
+              </button>
+
+              <!-- ]]>🔵<![CDATA[ Show Print only if paid -->
+              <button class="btn btn-primary btn-sm"
+                      ng-if="inv.status === 'Paid'"
+                      ng-click="c.printInvoice(inv.number)">
+                ]]>🖨<![CDATA[ Print
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</div>
+
+
+<!-- ===================== PAYMENT MODAL ===================== -->
+<div class="modal-overlay" ng-class="{'open': c.showModal}">
+  <div class="modal">
+
+    <!-- HEADER -->
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">Invoice Payment</div>
+        <div class="modal-subtitle">Complete your payment</div>
+      </div>
+      <button class="modal-close" ng-click="c.closeModal()">✕</button>
+    </div>
+
+    <!-- ================= STEP 1 ================= -->
+    <div class="modal-body" ng-if="c.step == 1">
+
+      <h4>Invoice Details</h4>
+
+      <p><b>Invoice:</b> {{c.selectedInvoice.number}}</p>
+      <p><b>Amount:</b> ₦{{c.selectedInvoice.amount | number}}</p>
+
+      <!-- Payment Method -->
+      <div class="form-group mt-16">
+        <label>Payment Method</label>
+        <select class="form-control" ng-model="c.payment.method">
+          <option value="">-- Select --</option>
+          <option value="card">Card</option>
+          <option value="transfer">Transfer</option>
+          <option value="cash">Cash</option>
+          <option value="insurance">Insurance</option>
+        </select>
+      </div>
+
+      <!-- Insurance -->
+      <div class="form-group mt-16" ng-if="c.payment.method == 'insurance'">
+        <label>Insurance Provider</label>
+        <input class="form-control" ng-model="c.payment.insurance" />
+      </div>
+
+    </div>
+
+    <!-- ================= STEP 2 ================= -->
+    <div class="modal-body" ng-if="c.step == 2">
+
+      <!-- CARD -->
+      <div ng-if="c.payment.method == 'card'">
+        <h4>Card Details</h4>
+        <input class="form-control mt-8" placeholder="Card Number" ng-model="c.payment.card_number">
+        <input class="form-control mt-8" placeholder="Expiry">
+      </div>
+
+      <!-- TRANSFER -->
+      <div ng-if="c.payment.method == 'transfer'">
+        <h4>Bank Transfer</h4>
+        <p>Bank: Zenith Bank</p>
+        <p>Account: 1234567890</p>
+      </div>
+
+      <!-- CASH -->
+      <div ng-if="c.payment.method == 'cash'">
+        <h4>Cash Payment</h4>
+        <p>Please proceed to hospital billing desk.</p>
+      </div>
+
+      <!-- INSURANCE -->
+      <div ng-if="c.payment.method == 'insurance'">
+        <h4>Insurance Details</h4>
+        <input class="form-control" placeholder="Insurance Number" ng-model="c.payment.insurance_number">
+      </div>
+
+    </div>
+
+    <!-- ================= STEP 3 ================= -->
+    <div class="modal-body" ng-if="c.step == 3">
+      <h4>Confirm Payment</h4>
+      <p>Amount: ₦{{c.selectedInvoice.amount | number}}</p>
+      <p>Method: {{c.payment.method}}</p>
+      <p>Patient Sys ID: {{data.patientSysId}}</p>
+      
+    </div>
+
+    <!-- FOOTER -->
+    <div class="modal-footer">
+      <button class="btn btn-outline" ng-click="c.prevStep()" ng-if="c.step > 1">Back</button>
+      <button class="btn btn-primary" ng-click="c.nextStep()" ng-if="c.step < 3">Next</button>
+      <button class="btn btn-primary" ng-click="c.submitPayment()" ng-if="c.step == 3">Confirm</button>
+    </div>
+
+  </div>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>5be5a3cd3bb77e50a707b7d643e45ac0</id>
+        <sys_created_by>aakanni</sys_created_by>
+        <sys_created_on>2026-03-27 15:35:25</sys_created_on>
+        <sys_id>57f389433bb3b690a707b7d643e45ad0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>aakanni</sys_updated_by>
+        <sys_updated_on>2026-03-27 15:35:25</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

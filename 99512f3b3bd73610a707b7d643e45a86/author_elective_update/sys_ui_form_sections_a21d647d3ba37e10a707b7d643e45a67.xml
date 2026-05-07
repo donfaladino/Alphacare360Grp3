@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_form_sections action="DELETE" form_id="a21d647d3ba37e10a707b7d643e45a67" sys_domain="global" table="x_1942659_ac360_patient_data_consent" version="3">
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>0</position>
+            <sys_created_by>fbabatunde</sys_created_by>
+            <sys_created_on>2026-03-11 06:27:20</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>361d647d3ba37e10a707b7d643e45ae7</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_1942659_ac360_patient_data_consent" name="x_1942659_ac360_patient_data_consent" sys_domain="global" view="Default view">a21d647d3ba37e10a707b7d643e45a67</sys_ui_form>
+            <sys_ui_section caption="NULL" display_value="" name="x_1942659_ac360_patient_data_consent" sys_domain="global" view="Default view">989c1cf53b637e10a707b7d643e45aad</sys_ui_section>
+            <sys_updated_by>fbabatunde</sys_updated_by>
+            <sys_updated_on>2026-03-11 06:27:20</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form action="INSERT_OR_UPDATE">
+            <name>x_1942659_ac360_patient_data_consent</name>
+            <roles/>
+            <sys_class_name>sys_ui_form</sys_class_name>
+            <sys_created_by>fbabatunde</sys_created_by>
+            <sys_created_on>2026-03-11 06:27:19</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>a21d647d3ba37e10a707b7d643e45a67</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_1942659_ac360_patient_data_consent</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+            <sys_update_name>sys_ui_form_sections_a21d647d3ba37e10a707b7d643e45a67</sys_update_name>
+            <sys_updated_by>fbabatunde</sys_updated_by>
+            <sys_updated_on>2026-03-11 06:27:19</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_form>
+    </sys_ui_form_sections>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sys_ui_form_sections_a21d647d3ba37e10a707b7d643e45a67</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update><sys_ui_form_sections form_id="a21d647d3ba37e10a707b7d643e45a67" sys_domain="global" table="x_1942659_ac360_patient_data_consent" version="3"><sys_ui_form_section action="INSERT_OR_UPDATE"><position>0</position><sys_created_by>fbabatunde</sys_created_by><sys_created_on>2026-03-11 06:27:20</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>361d647d3ba37e10a707b7d643e45ae7</sys_id><sys_mod_count>0</sys_mod_count><sys_overrides/><sys_ui_form display_value="x_1942659_ac360_patient_data_consent" name="x_1942659_ac360_patient_data_consent" sys_domain="global" view="Default view">a21d647d3ba37e10a707b7d643e45a67</sys_ui_form><sys_ui_section caption="NULL" display_value="" name="x_1942659_ac360_patient_data_consent" sys_domain="global" view="Default view">989c1cf53b637e10a707b7d643e45aad</sys_ui_section><sys_updated_by>fbabatunde</sys_updated_by><sys_updated_on>2026-03-11 06:27:20</sys_updated_on></sys_ui_form_section><sys_ui_form action="INSERT_OR_UPDATE"><name>x_1942659_ac360_patient_data_consent</name><roles/><sys_class_name>sys_ui_form</sys_class_name><sys_created_by>fbabatunde</sys_created_by><sys_created_on>2026-03-11 06:27:19</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>a21d647d3ba37e10a707b7d643e45a67</sys_id><sys_mod_count>0</sys_mod_count><sys_name>x_1942659_ac360_patient_data_consent</sys_name><sys_overrides/><sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package><sys_policy/><sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope><sys_update_name>sys_ui_form_sections_a21d647d3ba37e10a707b7d643e45a67</sys_update_name><sys_updated_by>fbabatunde</sys_updated_by><sys_updated_on>2026-03-11 06:27:19</sys_updated_on><sys_user/><view display_value="Default view" name="NULL">Default view</view><view_name/></sys_ui_form></sys_ui_form_sections></record_update>]]></payload>
+        <payload_hash>-1095477545</payload_hash>
+        <record_name>Patient Data Consent</record_name>
+        <reverted_from/>
+        <source>e5ec4cdd3babba10a707b7d643e45a8a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-11 06:41:23</sys_created_on>
+        <sys_id>2c5034713be37e10a707b7d643e45a2a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19cdba0ef740000001</sys_recorded_at>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-11 06:41:23</sys_updated_on>
+        <type>Form Sections</type>
+        <update_guid>e0503471d4e37e10a44bb84a44e06a2a</update_guid>
+        <update_guid_history>e0503471d4e37e10a44bb84a44e06a2a:-1095477545,43ff6c312ce37e10e37c7eaca3412b7e:-2125061314,61afa43178e37e101cdcd70896b7123d:-1095477545,ba1d647d70a37e109ea0edb87c1985e9:941502786,7e1d647d90a37e1045a8296912fe1be5:116316180</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-12 14:29:46</sys_created_on>
+        <sys_db_object display_value="" name="sys_ui_form">sys_ui_form</sys_db_object>
+        <sys_id>7951a4eaa13240c8b9c7452d9e827c40</sys_id>
+        <sys_metadata>a21d647d3ba37e10a707b7d643e45a67</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1942659_ac360_patient_data_consent</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent display_value="">dccbd0393b637e10a707b7d643e45add</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sys_ui_form_sections_a21d647d3ba37e10a707b7d643e45a67</sys_update_name>
+        <sys_update_version display_value="sys_ui_form_sections_a21d647d3ba37e10a707b7d643e45a67">2c5034713be37e10a707b7d643e45a2a</sys_update_version>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-12 14:29:46</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

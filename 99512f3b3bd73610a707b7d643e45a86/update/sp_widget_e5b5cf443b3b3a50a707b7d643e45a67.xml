@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {
+  /* widget controller */
+  var c = this;
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.two-col-wrap {&#13;
+  display: flex;&#13;
+  gap: 20px;&#13;
+  margin: 16px 0;&#13;
+  flex-wrap: wrap;&#13;
+}&#13;
+.col-card {&#13;
+  flex: 1;&#13;
+  min-width: 300px;&#13;
+  background: #ffffff;&#13;
+  border-radius: 16px;&#13;
+  padding: 24px;&#13;
+}&#13;
+.section-header {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 10px;&#13;
+  margin-bottom: 20px;&#13;
+}&#13;
+.section-icon {&#13;
+  background: #f0f8f4;&#13;
+  border-radius: 8px;&#13;
+  padding: 6px 8px;&#13;
+  font-size: 16px;&#13;
+}&#13;
+.section-title {&#13;
+  font-size: 16px;&#13;
+  font-weight: 700;&#13;
+  color: #1a1a1a;&#13;
+  flex: 1;&#13;
+}&#13;
+.view-all {&#13;
+  font-size: 12px;&#13;
+  color: #000088;&#13;
+  border: 1px solid #000088;&#13;
+  padding: 4px 12px;&#13;
+  border-radius: 20px;&#13;
+  text-decoration: none;&#13;
+}&#13;
+.view-all:hover {&#13;
+  background: #000088;&#13;
+  color: #ffffff;&#13;
+}&#13;
+/* Appointments */&#13;
+.appt-row {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 14px;&#13;
+  padding: 12px 0;&#13;
+  border-bottom: 1px solid #f0f0f0;&#13;
+}&#13;
+.appt-date {&#13;
+  background: #eef0ff;&#13;
+  border-radius: 10px;&#13;
+  text-align: center;&#13;
+  padding: 8px 12px;&#13;
+  min-width: 52px;&#13;
+}&#13;
+.appt-day {&#13;
+  font-size: 20px;&#13;
+  font-weight: 700;&#13;
+  color: #000088;&#13;
+  line-height: 1;&#13;
+}&#13;
+.appt-month {&#13;
+  font-size: 11px;&#13;
+  color: #000088;&#13;
+  text-transform: uppercase;&#13;
+  margin-top: 2px;&#13;
+}&#13;
+.appt-info {&#13;
+  flex: 1;&#13;
+}&#13;
+.appt-doctor {&#13;
+  font-size: 14px;&#13;
+  font-weight: 600;&#13;
+  color: #1a1a1a;&#13;
+}&#13;
+.appt-detail {&#13;
+  font-size: 12px;&#13;
+  color: #888888;&#13;
+  margin-top: 2px;&#13;
+}&#13;
+/* Invoices */&#13;
+.inv-row {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 14px;&#13;
+  padding: 12px 0;&#13;
+  border-bottom: 1px solid #f0f0f0;&#13;
+}&#13;
+.inv-icon {&#13;
+  font-size: 22px;&#13;
+  background: #f8f8f8;&#13;
+  padding: 8px;&#13;
+  border-radius: 8px;&#13;
+}&#13;
+.inv-info {&#13;
+  flex: 1;&#13;
+}&#13;
+.inv-number {&#13;
+  font-size: 14px;&#13;
+  font-weight: 600;&#13;
+  color: #1a1a1a;&#13;
+}&#13;
+.inv-detail {&#13;
+  font-size: 12px;&#13;
+  color: #888888;&#13;
+  margin-top: 2px;&#13;
+}&#13;
+.inv-right {&#13;
+  text-align: right;&#13;
+}&#13;
+.inv-amount {&#13;
+  font-size: 15px;&#13;
+  font-weight: 700;&#13;
+  color: #1a1a1a;&#13;
+  margin-bottom: 4px;&#13;
+}&#13;
+/* Badges */&#13;
+.badge {&#13;
+  font-size: 11px;&#13;
+  padding: 3px 10px;&#13;
+  border-radius: 20px;&#13;
+  font-weight: 500;&#13;
+  display: inline-block;&#13;
+}&#13;
+.badge-green {&#13;
+  background: #e6f4ea;&#13;
+  color: #1e7e34;&#13;
+}&#13;
+.badge-orange {&#13;
+  background: #fff3e0;&#13;
+  color: #FF6600;&#13;
+}&#13;
+.badge-red {&#13;
+  background: #fdecea;&#13;
+  color: #c0392b;&#13;
+}&#13;
+.empty-msg {&#13;
+  font-size: 13px;&#13;
+  color: #aaaaaa;&#13;
+  text-align: center;&#13;
+  padding: 20px 0;&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>ac_appts_invoices</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>AC Appointments</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  data.appointments = [];
+  data.invoices = [];
+
+  var months = ['JAN','FEB','MAR','APR','MAY','JUN',
+                'JUL','AUG','SEP','OCT','NOV','DEC'];
+
+  var pt = new GlideRecord('x_1942659_ac360_patient');
+  pt.addQuery('email_address', gs.getUser().getEmail());
+  pt.query();
+
+  if (pt.next()) {
+    var pid = pt.getUniqueValue();
+
+    // Appointments — Scheduled, In Progress, On-Hold
+    var appt = new GlideRecord('x_1942659_ac360_appointment');
+    appt.addQuery('patient', pid);
+    appt.addEncodedQuery('appointment_status=Scheduled^ORappointment_status=In Progress^ORappointment_status=On-Hold');
+    appt.orderBy('appointment_date');
+    appt.setLimit(3);
+    appt.query();
+
+    while (appt.next()) {
+      var dt = new GlideDateTime(appt.getValue('appointment_date'));
+      data.appointments.push({
+        day: dt.getDayOfMonthLocalTime(),
+        month: months[dt.getMonthLocalTime() - 1],
+        doctor: appt.getDisplayValue('assigned_to'),
+        type: appt.getDisplayValue('visit_type'),
+        time: dt.getLocalTime().getByFormat('hh:mm a'),
+        status: appt.getDisplayValue('appointment_status')
+      });
+    }
+
+    // Recent Invoices
+    var inv = new GlideRecord('x_1942659_ac360_billing');
+    inv.addQuery('patient', pid);
+    inv.orderByDesc('sys_created_on');
+    inv.setLimit(3);
+    inv.query();
+
+    while (inv.next()) {
+      var invDate = new GlideDateTime(inv.getValue('sys_created_on'));
+      data.invoices.push({
+        number: inv.getDisplayValue('number'),
+        department: inv.getDisplayValue('department'),
+        date: invDate.getLocalDate().getByFormat('MMM dd, yyyy'),
+        amount: '₦' + parseFloat(inv.getValue('amount')).toFixed(2),
+        status: inv.getDisplayValue('payment_status')
+      });
+    }
+  }
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-18 17:24:07</sys_created_on>
+        <sys_id>e5b5cf443b3b3a50a707b7d643e45a67</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_name>AC Appointments</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_widget_e5b5cf443b3b3a50a707b7d643e45a67</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-04-19 14:53:07</sys_updated_on>
+        <template><![CDATA[<div class="two-col-wrap">
+
+  <!-- Left: Upcoming Appointments -->
+  <div class="col-card">
+    <div class="section-header">
+      <span class="section-icon">]]>📅<![CDATA[</span>
+      <span class="section-title">Upcoming Appointments</span>
+      <a href="?id=my_appointments" class="view-all">View All</a>
+    </div>
+    <div ng-repeat="appt in data.appointments" class="appt-row">
+      <div class="appt-date">
+        <div class="appt-day">{{appt.day}}</div>
+        <div class="appt-month">{{appt.month}}</div>
+      </div>
+      <div class="appt-info">
+        <div class="appt-doctor">{{appt.doctor}}</div>
+        <div class="appt-detail">{{appt.type}} · {{appt.time}}</div>
+      </div>
+      <div class="badge" ng-class="appt.status === 'Scheduled' ? 'badge-green' : 'badge-orange'">
+        {{appt.status}}
+      </div>
+    </div>
+    <div ng-if="data.appointments.length === 0" class="empty-msg">
+      No upcoming appointments.
+    </div>
+  </div>
+
+  <!-- Right: Recent Invoices -->
+  <div class="col-card">
+    <div class="section-header">
+      <span class="section-icon">]]>🧾<![CDATA[</span>
+      <span class="section-title">Recent Invoices</span>
+      <a href="?id=billing_page" class="view-all">View All</a>
+    </div>
+    <div ng-repeat="inv in data.invoices" class="inv-row">
+      <div class="inv-icon">]]>🧾<![CDATA[</div>
+      <div class="inv-info">
+        <div class="inv-number">{{inv.number}}</div>
+        <div class="inv-detail">{{inv.department}} — {{inv.date}}</div>
+      </div>
+      <div class="inv-right">
+        <div class="inv-amount">{{inv.amount}}</div>
+        <div class="badge" ng-class="inv.status === 'Paid' ? 'badge-green' : 'badge-red'">
+          {{inv.status}}
+        </div>
+      </div>
+    </div>
+    <div ng-if="data.invoices.length === 0" class="empty-msg">
+      No recent invoices.
+    </div>
+  </div>
+
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>e5b5cf443b3b3a50a707b7d643e45a67</id>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-18 17:24:06</sys_created_on>
+        <sys_id>23864f443b3b3a50a707b7d643e45abc</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-18 17:24:06</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

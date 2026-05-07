@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sysevent_email_action">
+    <sysevent_email_action action="INSERT_OR_UPDATE">
+        <action_insert>true</action_insert>
+        <action_update>false</action_update>
+        <active>true</active>
+        <advanced_condition/>
+        <affected_field_on_event/>
+        <category display_value="Uncategorized" name="Uncategorized">c97d83137f4432005f58108c3ffa917a</category>
+        <collection>x_1942659_ac360_appointment</collection>
+        <condition/>
+        <content_type>multipart/mixed</content_type>
+        <default_interval/>
+        <description/>
+        <digest_from/>
+        <digest_html/>
+        <digest_reply_to/>
+        <digest_separator_html><![CDATA[<p>&nbsp;</p>
+<hr>
+<p>&nbsp;</p>]]></digest_separator_html>
+        <digest_separator_text><![CDATA[\n--------------------------------------------------------------------------------\n]]></digest_separator_text>
+        <digest_subject/>
+        <digest_template/>
+        <digest_text/>
+        <digestable>false</digestable>
+        <enable_dynamic_translation>false</enable_dynamic_translation>
+        <event_name>activate.life.cycle.migration</event_name>
+        <event_parm_1>false</event_parm_1>
+        <event_parm_2>false</event_parm_2>
+        <exclude_delegates>false</exclude_delegates>
+        <force_delivery>false</force_delivery>
+        <from/>
+        <generation_type>engine</generation_type>
+        <importance/>
+        <include_attachments>false</include_attachments>
+        <item>event.parm1</item>
+        <item_table/>
+        <mandatory>false</mandatory>
+        <message/>
+        <message_html><![CDATA[<div style="background-color: #f4f7f6; padding: 40px 20px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #333;">
+<table style="max-width: 600px; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);" border="0" width="100%" cellspacing="0" cellpadding="0" align="center">
+<tbody>
+<tr>
+<td style="background-color: #0d7a6b; padding: 30px; text-align: center;">
+<h1 style="color: #ffffff; margin: 0; font-size: 24px; letter-spacing: 1px;">AlphaCare 360</h1>
+<p style="color: #e0f2f1; margin: 5px 0 0 0; font-size: 14px;">Your health, our priority.</p>
+</td>
+</tr>
+<tr>
+<td style="padding: 40px 30px;">
+<h2 style="color: #1a2e28; margin-top: 0;">Appointment Confirmed</h2>
+<p style="font-size: 16px; line-height: 1.6; color: #555;">Hello <strong>${patient}</strong>,<br><br>Your appointment has been successfully scheduled. We look forward to seeing you. Please find the details of your visit below:</p>
+<table style="background-color: #f9fbfb; border-radius: 8px; padding: 20px; margin: 25px 0; border: 1px solid #e0e6e4;" width="100%">
+<tbody>
+<tr>
+<td style="padding: 10px 0; border-bottom: 1px solid #eeeeee;"><span style="color: #8aaba4; font-size: 12px; text-transform: uppercase; font-weight: bold;">Provider</span><br><span style="font-size: 16px; font-weight: 600;">Dr. ${assigned_to}</span></td>
+</tr>
+<tr>
+<td style="padding: 10px 0; border-bottom: 1px solid #eeeeee;"><span style="color: #8aaba4; font-size: 12px; text-transform: uppercase; font-weight: bold;">Date &amp; Time</span><br><span style="font-size: 16px; font-weight: 600;">${appointment_date} ${appointment_time}</span></td>
+</tr>
+<tr>
+<td style="padding: 10px 0;"><span style="color: #8aaba4; font-size: 12px; text-transform: uppercase; font-weight: bold;">Location</span><br><span style="font-size: 16px; font-weight: 600;">Main Medical Center, Floor 2</span></td>
+</tr>
+</tbody>
+</table>
+<p style="font-size: 14px; color: #777; line-height: 1.5;"><strong>Reference ID:</strong> ${number}<br>If you need to cancel or reschedule, please do so at least 24 hours in advance through the <a style="color: #0d7a6b; text-decoration: underline;" href="/sp?id=my_appointments">My Appointments</a> portal.</p>
+</td>
+</tr>
+<tr>
+<td style="background-color: #f1f1f1; padding: 20px; text-align: center; font-size: 12px; color: #999;">&copy; 2026 AlphaCare Medical Group. All rights reserved.<br>123 Wellness Way, Medical District.</td>
+</tr>
+</tbody>
+</table>
+</div>]]></message_html>
+        <message_list/>
+        <message_text/>
+        <name>Alphacare Notification Email</name>
+        <omit_watermark>false</omit_watermark>
+        <order>100</order>
+        <push_message_only>false</push_message_only>
+        <recipient_fields>patient,assigned_to</recipient_fields>
+        <recipient_groups/>
+        <recipient_users/>
+        <reply_to/>
+        <send_self>true</send_self>
+        <sms_alternate/>
+        <style/>
+        <subject>Confirmed: Appointment ${number} with Dr. ${assigned_to}</subject>
+        <subscribable>false</subscribable>
+        <sys_class_name>sysevent_email_action</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-26 01:30:47</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>bde7742a3bfbf290a707b7d643e45a4c</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Alphacare Notification Email</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sysevent_email_action_bde7742a3bfbf290a707b7d643e45a4c</sys_update_name>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-26 01:36:21</sys_updated_on>
+        <sys_version>2</sys_version>
+        <template display_value="Unsubscribe and Preferences">7ed0481f3b0b2200c869c2c703efc487</template>
+        <type>email</type>
+        <weight>0</weight>
+    </sysevent_email_action>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>bde7742a3bfbf290a707b7d643e45a4c</id>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-26 01:35:01</sys_created_on>
+        <sys_id>c30a34aa3bfbf290a707b7d643e45a54</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-26 01:35:01</sys_updated_on>
+        <table>sysevent_email_action</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_test_suite_test">
+    <sys_atf_test_suite_test action="INSERT_OR_UPDATE">
+        <abort_on_failure>false</abort_on_failure>
+        <order>300</order>
+        <sys_class_name>sys_atf_test_suite_test</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-10 18:38:08</sys_created_on>
+        <sys_id>cccaca6d3ba73e10a707b7d643e45afe</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>75744a653ba73e10a707b7d643e45a9d</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sys_atf_test_suite_test_cccaca6d3ba73e10a707b7d643e45afe</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-10 18:38:08</sys_updated_on>
+        <test display_value="AC360_TC03_Future_DOB_Validation">75744a653ba73e10a707b7d643e45a9d</test>
+        <test_suite display_value="AC360_Sprint1_TestSuite">c806623c3b237a10a707b7d643e45a8f</test_suite>
+    </sys_atf_test_suite_test>
+</record_update>

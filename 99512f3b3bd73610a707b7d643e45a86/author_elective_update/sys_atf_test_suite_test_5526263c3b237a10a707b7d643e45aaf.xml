@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_test_suite_test">
+    <sys_atf_test_suite_test action="DELETE">
+        <abort_on_failure>false</abort_on_failure>
+        <order/>
+        <sys_class_name>sys_atf_test_suite_test</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-08 12:42:14</sys_created_on>
+        <sys_id>5526263c3b237a10a707b7d643e45aaf</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>add60ffb87103300420e5cdac5cb0bb8</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sys_atf_test_suite_test_5526263c3b237a10a707b7d643e45aaf</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-08 12:42:14</sys_updated_on>
+        <test display_value="KM: Requestor performs search, view the article, provide feedback (Helpful No with Feedback Task)">add60ffb87103300420e5cdac5cb0bb8</test>
+        <test_suite display_value="AC360_Sprint1_TestSuite">c806623c3b237a10a707b7d643e45a8f</test_suite>
+    </sys_atf_test_suite_test>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sys_atf_test_suite_test_5526263c3b237a10a707b7d643e45aaf</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_test_suite_test"><sys_atf_test_suite_test action="INSERT_OR_UPDATE"><abort_on_failure>false</abort_on_failure><order/><sys_class_name>sys_atf_test_suite_test</sys_class_name><sys_created_by>pedet</sys_created_by><sys_created_on>2026-03-08 12:42:14</sys_created_on><sys_id>5526263c3b237a10a707b7d643e45aaf</sys_id><sys_mod_count>0</sys_mod_count><sys_name>add60ffb87103300420e5cdac5cb0bb8</sys_name><sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package><sys_policy/><sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope><sys_update_name>sys_atf_test_suite_test_5526263c3b237a10a707b7d643e45aaf</sys_update_name><sys_updated_by>pedet</sys_updated_by><sys_updated_on>2026-03-08 12:42:14</sys_updated_on><test display_value="KM: Requestor performs search, view the article, provide feedback (Helpful No with Feedback Task)">add60ffb87103300420e5cdac5cb0bb8</test><test_suite display_value="AC360_Sprint1_TestSuite">c806623c3b237a10a707b7d643e45a8f</test_suite></sys_atf_test_suite_test></record_update>]]></payload>
+        <payload_hash>-797397627</payload_hash>
+        <record_name>add60ffb87103300420e5cdac5cb0bb8</record_name>
+        <reverted_from/>
+        <source/>
+        <source_table>sys_upgrade_history</source_table>
+        <state>previous</state>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-10 18:33:45</sys_created_on>
+        <sys_id>f5c9ca2d3ba73e10a707b7d643e45a11</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19cd906c45b0000001</sys_recorded_at>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-10 18:33:45</sys_updated_on>
+        <type>Test Suite Test</type>
+        <update_guid>b5c9ca2d77a73e10e90812f233e6a811</update_guid>
+        <update_guid_history>b5c9ca2d77a73e10e90812f233e6a811:-797397627</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-10 18:33:45</sys_created_on>
+        <sys_db_object display_value="" name="sys_atf_test_suite_test">sys_atf_test_suite_test</sys_db_object>
+        <sys_id>376bba8a0b974e4a9095d2e29b5a8c91</sys_id>
+        <sys_metadata>5526263c3b237a10a707b7d643e45aaf</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>add60ffb87103300420e5cdac5cb0bb8</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sys_atf_test_suite_test_5526263c3b237a10a707b7d643e45aaf</sys_update_name>
+        <sys_update_version display_value="sys_atf_test_suite_test_5526263c3b237a10a707b7d643e45aaf">f5c9ca2d3ba73e10a707b7d643e45a11</sys_update_version>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-10 18:33:45</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

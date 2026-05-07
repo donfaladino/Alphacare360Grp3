@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {
+  /* widget controller */
+ var c = this;
+
+    c.showModal = false;
+    c.step = 1;
+
+    c.payment = {};
+
+    // OPEN MODAL (called from invoice widget)
+    c.open = function(invoiceSysId) {
+        c.showModal = true;
+        c.step = 1;
+
+        c.server.get({ action: 'getInvoice', sys_id: invoiceSysId })
+        .then(function(res) {
+            c.invoice = res.data.invoice;
+        });
+    };
+
+    c.closeModal = function() {
+        c.showModal = false;
+    };
+
+    c.nextStep = function() {
+        c.step++;
+    };
+
+    c.prevStep = function() {
+        c.step--;
+    };
+
+    c.submitPayment = function() {
+        c.server.update({
+            action: 'pay',
+            invoice: c.invoice,
+            payment: c.payment
+        }).then(function() {
+            alert("Payment successful");
+            c.closeModal();
+        });
+    };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.payment-modal .modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+}
+
+.payment-modal .modal-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px;
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+/* Header */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Body */
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Inputs */
+.form-control {
+  border: 1px solid #cbd5e1;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+/* Buttons */
+.btn-primary {
+  background: #3b82f6;
+  color: white;
+  border: none;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+
+.btn-outline {
+  border: 1px solid #cbd5e1;
+  background: white;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>billing_payment_modal</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Billing Payment Modal</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+
+    // FETCH INVOICE
+    if (input && input.action == 'getInvoice') {
+
+        var gr = new GlideRecord('x_1942659_ac360_billing');
+        if (gr.get(input.sys_id)) {
+
+            data.invoice = {
+                sys_id: gr.getUniqueValue(),
+                number: gr.getValue('invoice_number'),
+                amount: gr.getValue('amount'),
+                status: gr.getValue('payment_status')
+            };
+        }
+    }
+
+    // PROCESS PAYMENT
+    if (input && input.action == 'pay') {
+
+        var gr = new GlideRecord('x_1942659_ac360_billing');
+        if (gr.get(input.invoice.sys_id)) {
+
+            gr.payment_status = 'paid';
+            gr.update();
+
+            // Optional: store payment method
+            // gr.u_payment_method = input.payment.method;
+
+            data.success = true;
+        }
+    }
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>aakanni</sys_created_by>
+        <sys_created_on>2026-03-24 14:42:07</sys_created_on>
+        <sys_id>590b19863b3b7290a707b7d643e45a26</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>Billing Payment Modal</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_widget_590b19863b3b7290a707b7d643e45a26</sys_update_name>
+        <sys_updated_by>aakanni</sys_updated_by>
+        <sys_updated_on>2026-03-24 15:02:07</sys_updated_on>
+        <template><![CDATA[<div class="payment-modal" ng-if="c.showModal">
+
+  <div class="modal-overlay" ng-click="c.closeModal()"></div>
+
+  <div class="modal-container">
+
+    <!-- HEADER -->
+    <div class="modal-header">
+      <h3>Invoice Payment</h3>
+      <button class="close-btn" ng-click="c.closeModal()">✖</button>
+    </div>
+
+    <!-- STEP 1: Invoice Details -->
+    <div ng-if="c.step == 1" class="modal-body">
+
+      <div class="form-group">
+        <label>Invoice Number</label>
+        <input class="form-control" ng-model="c.invoice.number" readonly />
+      </div>
+
+      <div class="form-group">
+        <label>Amount</label>
+        <input class="form-control" ng-model="c.invoice.amount" readonly />
+      </div>
+
+      <div class="form-group">
+        <label>Payment Method</label>
+        <select class="form-control" ng-model="c.payment.method">
+          <option value="">Select</option>
+          <option value="card">Card</option>
+          <option value="transfer">Transfer</option>
+          <option value="cash">Cash</option>
+          <option value="insurance">Insurance</option>
+        </select>
+      </div>
+
+      <div class="form-group" ng-if="c.payment.method == 'insurance'">
+        <label>Insurance Provider</label>
+        <input class="form-control" ng-model="c.payment.insurance_provider" />
+      </div>
+
+      <button class="btn btn-primary"
+              ng-disabled="!c.payment.method"
+              ng-click="c.nextStep()">
+        Continue
+      </button>
+
+    </div>
+
+    <!-- STEP 2: Dynamic Payment Screen -->
+    <div ng-if="c.step == 2" class="modal-body">
+
+      <!-- CARD -->
+      <div ng-if="c.payment.method == 'card'">
+        <h4>Enter Card Details</h4>
+
+        <input class="form-control" placeholder="Card Number" ng-model="c.payment.card_number" />
+        <input class="form-control" placeholder="Expiry Date" ng-model="c.payment.expiry" />
+        <input class="form-control" placeholder="CVV" ng-model="c.payment.cvv" />
+      </div>
+
+      <!-- TRANSFER -->
+      <div ng-if="c.payment.method == 'transfer'">
+        <h4>Bank Transfer</h4>
+        <p>Account Name: Hospital Ltd</p>
+        <p>Account Number: 1234567890</p>
+        <p>Bank: Zenith Bank</p>
+      </div>
+
+      <!-- INSURANCE -->
+      <div ng-if="c.payment.method == 'insurance'">
+        <h4>Insurance Details</h4>
+        <input class="form-control"
+               placeholder="Insurance Number"
+               ng-model="c.payment.insurance_number" />
+      </div>
+
+      <!-- CASH -->
+      <div ng-if="c.payment.method == 'cash'">
+        <h4>Cash Payment</h4>
+        <p>Please proceed to the hospital billing desk to complete payment.</p>
+      </div>
+
+      <button class="btn btn-outline" ng-click="c.prevStep()">Back</button>
+      <button class="btn btn-primary" ng-click="c.nextStep()">Continue</button>
+
+    </div>
+
+    <!-- STEP 3: CONFIRM -->
+    <div ng-if="c.step == 3" class="modal-body">
+
+      <h4>Confirm Payment</h4>
+
+      <p><strong>Invoice:</strong> {{c.invoice.number}}</p>
+      <p><strong>Amount:</strong> ₦{{c.invoice.amount}}</p>
+      <p><strong>Method:</strong> {{c.payment.method}}</p>
+
+      <button class="btn btn-outline" ng-click="c.prevStep()">Back</button>
+
+      <button class="btn btn-primary"
+              ng-click="c.submitPayment()">
+        Confirm Payment
+      </button>
+
+    </div>
+
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

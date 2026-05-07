@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_embedded_help_role">
+    <sys_embedded_help_role action="INSERT_OR_UPDATE">
+        <order>1000</order>
+        <role display_value="alphacare.user" name="alphacare.user">e951e3b73b9b3610a707b7d643e45aee</role>
+        <sys_class_name>sys_embedded_help_role</sys_class_name>
+        <sys_created_by>aakanni</sys_created_by>
+        <sys_created_on>2026-03-05 14:26:56</sys_created_on>
+        <sys_id>6151e3b73b9b3610a707b7d643e45af2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>e951e3b73b9b3610a707b7d643e45aee</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sys_embedded_help_role_6151e3b73b9b3610a707b7d643e45af2</sys_update_name>
+        <sys_updated_by>aakanni</sys_updated_by>
+        <sys_updated_on>2026-03-05 14:26:56</sys_updated_on>
+    </sys_embedded_help_role>
+</record_update>

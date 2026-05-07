@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_email_layout">
+    <sys_email_layout action="INSERT_OR_UPDATE">
+        <advanced>true</advanced>
+        <advanced_layout><![CDATA[<div class="wrapper" style="max-width: 600px; margin: 0 auto; font-family: sans-serif;">
+  
+  <!-- BRAND LOGO & TEXT SECTION -->
+  <table width="100%" cellpadding="20" cellspacing="0" border="0" style="background-color: #ffffff;">
+    <tr>
+      <td align="left" width="50%">
+        <img src="x_1942659_ac360.Amazon.png" alt="Amazon Hospital" height="50" style="display:block; border:0;" />
+      </td>
+      <td align="right" width="50%" style="font-size: 12px; color: #1a6fa3; font-style: italic; line-height: 1.4;">
+        Amazon Hospital<br />Caring for your community
+      </td>
+    </tr>
+  </table>
+
+  <!-- MAIN HEADER BANNER -->
+  <table width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr>
+      <td>
+        <img src="x_1942659_ac360.Health1.png" width="100%" style="display: block; height: auto; border: 0;" alt="Header Banner" />
+      </td>
+    </tr>
+  </table>
+
+  <!-- EMAIL BODY (Place holder for Email Template content) -->
+  <table width="100%" cellpadding="20" cellspacing="0" border="0" style="background-color: #ffffff;">
+    <tr>
+      <td style="font-size: 14px; color: #333333; line-height: 1.6;">
+        ${notification:body}
+      </td>
+    </tr>
+  </table>
+
+  <!-- FOOTER LINKS (Unsubscribe/Privacy) -->
+  <table width="100%" cellpadding="10" cellspacing="0" border="0" style="background-color: #f9f9f9; text-align: center; font-size: 12px;">
+    <tr>
+      <td>
+        <div class="footer-links">
+          <a href="${unsubscribe_link}" style="color: #1a6fa3; text-decoration: none;">Unsubscribe</a> | 
+          <a href="${preferences_link}" style="color: #1a6fa3; text-decoration: none;">Preferences</a> | 
+          <a href="https://your-privacy-policy-link.com" style="color: #1a6fa3; text-decoration: none;">Privacy Policy</a>
+        </div>
+      </td>
+    </tr>
+  </table>
+
+  <!-- IMAGE FOOTER -->
+  <table width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr>
+      <td>
+        <img src="x_1942659_ac360.testfooter1.png" width="100%" style="display: block; height: auto; border: 0;" alt="Footer" />
+      </td>
+    </tr>
+  </table>
+
+</div>
+]]></advanced_layout>
+        <description/>
+        <layout/>
+        <name>ts</name>
+        <sys_class_name>sys_email_layout</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-12 17:09:57</sys_created_on>
+        <sys_id>1ab94c523ba7fe10a707b7d643e45acd</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>ts</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sys_email_layout_1ab94c523ba7fe10a707b7d643e45acd</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-12 20:52:51</sys_updated_on>
+    </sys_email_layout>
+</record_update>

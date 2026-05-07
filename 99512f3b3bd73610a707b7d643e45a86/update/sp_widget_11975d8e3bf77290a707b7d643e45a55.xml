@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope, spUtil) {
+    var c = this;
+    c.step = 1;
+    c.slots = ['09:00 AM', '10:00 AM', '11:00 AM', '01:00 PM', '02:00 PM', '03:00 PM'];
+    c.form = { provider: null, date: null, time: null, type: 'General Consultation' };
+
+    c.setStep = function(n) { 
+        c.step = n; 
+        window.scrollTo(0,0);
+    };
+
+    c.selectProvider = function(p) { 
+        c.form.provider = p; 
+    };
+
+    c.getAvailability = function() {
+        if (!c.form.date || !c.form.provider) return;
+        
+        // Convert Date object to string YYYY-MM-DD
+        var d = new Date(c.form.date);
+        var dateStr = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+        
+        $scope.server.update({
+            action: 'checkAvailability',
+            providerId: c.form.provider.sys_id,
+            date: dateStr
+        });
+    };
+
+    c.isBooked = function(slot) {
+        return $scope.data.bookedSlots && $scope.data.bookedSlots.indexOf(slot) > -1;
+    };
+
+    c.submit = function() {
+        if (!c.form.time) return;
+        
+        c.submitting = true;
+        var d = new Date(c.form.date);
+        var dateStr = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+
+        $scope.server.update({
+            action: 'bookNow',
+            patientId: $scope.data.patientSysId,
+            providerId: c.form.provider.sys_id,
+            date: dateStr,
+            time: c.form.time,
+            type: c.form.type
+        }).then(function(response) {
+            c.submitting = false;
+            if (response.data.success) {
+                c.step = 4;
+            } else {
+                spUtil.addErrorMessage("Submission failed. Please check your inputs.");
+            }
+        });
+    };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.ac-wizard-container {&#13;
+  background: #ffffff;&#13;
+  border-radius: 12px;&#13;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);&#13;
+  max-width: 850px;&#13;
+  margin: 40px auto;&#13;
+  overflow: hidden;&#13;
+  font-family: 'Inter', sans-serif;&#13;
+}&#13;
+&#13;
+.ac-wizard-header {&#13;
+  display: flex;&#13;
+  background: #002D62; /* Navy Professional */&#13;
+  padding: 20px;&#13;
+  justify-content: space-around;&#13;
+}&#13;
+&#13;
+.ac-step {&#13;
+  color: rgba(255,255,255,0.5);&#13;
+  font-weight: 600;&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+}&#13;
+&#13;
+.ac-step.active { color: #ffffff; }&#13;
+.ac-step.done { color: #4ade80; }&#13;
+&#13;
+.step-num {&#13;
+  width: 24px;&#13;
+  height: 24px;&#13;
+  border: 2px solid currentColor;&#13;
+  border-radius: 50%;&#13;
+  display: inline-flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  margin-right: 8px;&#13;
+  font-size: 12px;&#13;
+}&#13;
+&#13;
+.ac-wizard-body { padding: 40px; }&#13;
+&#13;
+.provider-grid {&#13;
+  display: grid;&#13;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));&#13;
+  gap: 20px;&#13;
+  margin-top: 20px;&#13;
+}&#13;
+&#13;
+.provider-card {&#13;
+  border: 2px solid #f1f5f9;&#13;
+  padding: 20px;&#13;
+  border-radius: 12px;&#13;
+  text-align: center;&#13;
+  cursor: pointer;&#13;
+  transition: 0.3s ease;&#13;
+}&#13;
+&#13;
+.provider-card:hover { border-color: #002D62; transform: translateY(-3px); }&#13;
+.provider-card.selected { border-color: #002D62; background: #f0f7ff; }&#13;
+&#13;
+.avatar {&#13;
+  width: 50px;&#13;
+  height: 50px;&#13;
+  background: #002D62;&#13;
+  color: white;&#13;
+  border-radius: 50%;&#13;
+  margin: 0 auto 10px;&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  font-size: 20px;&#13;
+}&#13;
+&#13;
+.btn-primary {&#13;
+  background: #002D62;&#13;
+  color: white;&#13;
+  border: none;&#13;
+  padding: 12px 30px;&#13;
+  border-radius: 6px;&#13;
+  font-weight: 600;&#13;
+}&#13;
+&#13;
+.btn-confirm {&#13;
+  background: #4ade80;&#13;
+  color: #064e3b;&#13;
+  border: none;&#13;
+  padding: 12px 30px;&#13;
+  border-radius: 6px;&#13;
+  font-weight: 700;&#13;
+}&#13;
+&#13;
+.success-screen {&#13;
+  text-align: center;&#13;
+  padding: 40px 0;&#13;
+}&#13;
+&#13;
+.check-icon {&#13;
+  width: 80px;&#13;
+  height: 80px;&#13;
+  background: #4ade80;&#13;
+  color: white;&#13;
+  border-radius: 50%;&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  font-size: 40px;&#13;
+  margin: 0 auto 20px;&#13;
+}&#13;
+&#13;
+.time-grid {&#13;
+  display: grid;&#13;
+  grid-template-columns: repeat(3, 1fr);&#13;
+  gap: 10px;&#13;
+  margin-top: 20px;&#13;
+}&#13;
+&#13;
+.time-btn {&#13;
+  padding: 10px;&#13;
+  border: 1px solid #cbd5e1;&#13;
+  background: white;&#13;
+  border-radius: 4px;&#13;
+}&#13;
+&#13;
+.time-btn.selected {&#13;
+  background: #002D62;&#13;
+  color: white;&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description>Testing Provider Selector</description>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>testing_provider_selector</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Testing Provider Selector</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    // ── DATA PERSISTENCE (Runs on every load/update) ──
+    data.hasPatientRecord = false;
+    data.providers = [];
+    
+    var userEmail = gs.getUser().getEmail();
+    var patGr = new GlideRecord('x_1942659_ac360_patient');
+    patGr.addQuery('email', userEmail);
+    patGr.query();
+    if (patGr.next()) {
+        data.hasPatientRecord = true;
+        data.patientSysId = patGr.getUniqueValue();
+    }
+
+    var provGr = new GlideRecord('x_1942659_ac360_provider');
+    provGr.addQuery('status', 'Active');
+    provGr.query();
+    while (provGr.next()) {
+        data.providers.push({
+            sys_id: provGr.getUniqueValue(),
+            name: provGr.getValue('provider_name'),
+            speciality: provGr.getValue('speciality')
+        });
+    }
+
+    // ── HANDLERS ──
+    if (input) {
+        if (input.action == 'checkAvailability') {
+            data.bookedSlots = [];
+            var apptGr = new GlideRecord('x_1942659_ac360_appointment');
+            apptGr.addQuery('assigned_to', input.providerId);
+            apptGr.addQuery('appointment_date', input.date);
+            apptGr.addQuery('appointment_status', '!=', 'Cancelled');
+            apptGr.query();
+            while (apptGr.next()) {
+                data.bookedSlots.push(apptGr.getValue('appointment_time'));
+            }
+        }
+
+        if (input.action == 'bookNow') {
+            var newAppt = new GlideRecord('x_1942659_ac360_appointment');
+            newAppt.initialize();
+            newAppt.setValue('patient', input.patientId);
+            newAppt.setValue('assigned_to', input.providerId);
+            newAppt.setValue('appointment_date', input.date);
+            newAppt.setValue('appointment_time', input.time);
+            newAppt.setValue('visit_type', input.type);
+            // Verify if 'Scheduled' is the correct choice value in your table
+            newAppt.setValue('appointment_status', 'Scheduled'); 
+            
+            var sysId = newAppt.insert();
+            if (sysId) {
+                data.success = true;
+                data.apptNum = newAppt.getValue('number');
+            } else {
+                // This logs the error to the browser if the insert fails
+                gs.addErrorMessage("Database Error: Could not create appointment record.");
+            }
+        }
+    }
+})();
+
+gs.addInfoMessage("Searching for patient with email: " + gs.getUser().getEmail());]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-24 14:37:07</sys_created_on>
+        <sys_id>11975d8e3bf77290a707b7d643e45a55</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Testing Provider Selector</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_widget_11975d8e3bf77290a707b7d643e45a55</sys_update_name>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-24 14:46:39</sys_updated_on>
+        <template><![CDATA[<div class="ac-wizard-container" ng-if="data.hasPatientRecord">
+  <div class="ac-wizard-header" ng-if="c.step < 4">
+    <div class="ac-step" ng-class="{'active': c.step==1, 'done': c.step>1}"><span class="step-num">1</span> Provider</div>
+    <div class="ac-step" ng-class="{'active': c.step==2, 'done': c.step>2}"><span class="step-num">2</span> Schedule</div>
+    <div class="ac-step" ng-class="{'active': c.step==3, 'done': c.step>3}"><span class="step-num">3</span> Review</div>
+  </div>
+
+  <div class="ac-wizard-body">
+    <div ng-if="c.step == 1">
+      <h4 class="section-title">Select your Doctor</h4>
+      <div class="provider-grid">
+        <div class="provider-card" ng-repeat="p in data.providers" 
+             ng-class="{'selected': c.form.provider.sys_id == p.sys_id}" ng-click="c.selectProvider(p)">
+          <div class="avatar">{{p.name.charAt(0)}}</div>
+          <div class="name">Dr. {{p.name}}</div>
+          <div class="spec">{{p.speciality}}</div>
+        </div>
+      </div>
+      <div class="footer-actions">
+        <button class="btn-primary" ng-disabled="!c.form.provider" ng-click="c.setStep(2)">Continue &rarr;</button>
+      </div>
+    </div>
+
+    <div ng-if="c.step == 2">
+      <h4 class="section-title">Date & Time</h4>
+      <div class="form-layout">
+        <div class="form-group">
+          <label>Reason for Visit</label>
+          <select class="form-control" ng-model="c.form.type">
+            <option value="General Consultation">General Consultation</option>
+            <option value="Follow-up">Follow-up</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Appointment Date</label>
+          <input type="date" class="form-control" ng-model="c.form.date" ng-change="c.getAvailability()">
+        </div>
+      </div>
+      <div class="time-grid" ng-if="c.form.date">
+        <button class="time-btn" ng-repeat="slot in c.slots" ng-disabled="c.isBooked(slot)"
+                ng-class="{'selected': c.form.time == slot}" ng-click="c.form.time = slot">{{slot}}</button>
+      </div>
+      <div class="footer-actions">
+        <button class="btn-link" ng-click="c.setStep(1)">Back</button>
+        <button class="btn-primary" ng-disabled="!c.form.time" ng-click="c.setStep(3)">Review &rarr;</button>
+      </div>
+    </div>
+
+    <div ng-if="c.step == 3">
+      <h4 class="section-title">Verify Details</h4>
+      <div class="summary-card">
+        <div class="summary-item"><span>Doctor:</span> <strong>Dr. {{c.form.provider.name}}</strong></div>
+        <div class="summary-item"><span>Date:</span> <strong>{{c.form.date | date:'fullDate'}}</strong></div>
+        <div class="summary-item"><span>Time:</span> <strong>{{c.form.time}}</strong></div>
+        <div class="summary-item"><span>Type:</span> <strong>{{c.form.type}}</strong></div>
+      </div>
+      <div class="footer-actions">
+        <button class="btn-link" ng-click="c.setStep(2)">Edit</button>
+        <button class="btn-confirm" ng-click="c.submit()" ng-disabled="c.submitting">
+          <span ng-if="!c.submitting">Confirm & Book Now</span>
+          <span ng-if="c.submitting">Processing...</span>
+        </button>
+      </div>
+    </div>
+
+    <div ng-if="c.step == 4" class="success-screen">
+      <div class="check-icon">✓</div>
+      <h2>Booking Confirmed!</h2>
+      <p>Reference: <strong>{{data.apptNum}}</strong></p>
+      <p>A confirmation email has been sent to your registered address.</p>
+      <button class="btn-primary" style="margin-top:20px" onclick="window.location.reload()">Finish</button>
+    </div>
+  </div>
+</div>
+
+<div class="ac-gate" ng-if="!data.hasPatientRecord">
+  <h3>Patient Account Required</h3>
+  <p>Please register as a patient to use the booking platform.</p>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>11975d8e3bf77290a707b7d643e45a55</id>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-24 14:37:06</sys_created_on>
+        <sys_id>7bd919823b3b7290a707b7d643e45a26</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-24 14:37:06</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

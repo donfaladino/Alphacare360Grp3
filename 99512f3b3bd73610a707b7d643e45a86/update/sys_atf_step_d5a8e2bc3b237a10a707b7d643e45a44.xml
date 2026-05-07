@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step">
+    <sys_atf_step action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <copied_from/>
+        <description>Set the following values on the form:
+Gender = Others
+and Date of Birth = 2023-05-11
+and Next of Kin Name = Sister
+and Patient Name = Promise Edet
+and Phone Number = 08082366678
+and Other Gender = transgender
+and Next of Kin Phone = 08082300078</description>
+        <display_name>Set Field Values</display_name>
+        <inputs/>
+        <mugshots_cache_json/>
+        <notes/>
+        <order>3</order>
+        <step_config display_value="Set Field Values">fcae4a935332120028bc29cac2dc340e</step_config>
+        <sys_class_name>sys_atf_step</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-08 13:04:35</sys_created_on>
+        <sys_id>d5a8e2bc3b237a10a707b7d643e45a44</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Set Field Values</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sys_atf_step_d5a8e2bc3b237a10a707b7d643e45a44</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-08 13:29:01</sys_updated_on>
+        <table>x_1942659_ac360_patient</table>
+        <test display_value="AC360_TC01_CreatePatient">01b6227c3b237a10a707b7d643e45ae1</test>
+        <timeout/>
+        <warning_message/>
+    </sys_atf_step>
+    <sys_variable_value action="delete_multiple" query="document_key=d5a8e2bc3b237a10a707b7d643e45a44"/>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>d5a8e2bc3b237a10a707b7d643e45a44</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-08 13:04:35</sys_created_on>
+        <sys_id>644be2fc3b237a10a707b7d643e45ab7</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-08 13:29:01</sys_updated_on>
+        <value>gender=Others^date_of_birth=2023-05-11^next_of_kin_name=Sister^patient_name=fe26d1473bd73210a707b7d643e45a02^phone_number=08082366678^others=transgender^next_of_kin_phone=08082300078^EQ</value>
+        <variable display_value="Field values">b3dba2465320220002c6435723dc34f0</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>d5a8e2bc3b237a10a707b7d643e45a44</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-08 13:04:35</sys_created_on>
+        <sys_id>a04be2fc3b237a10a707b7d643e45ab7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-08 13:04:35</sys_updated_on>
+        <value>x_1942659_ac360_patient</value>
+        <variable display_value="Table">424ca6465320220002c6435723dc34b5</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>d5a8e2bc3b237a10a707b7d643e45a44</document_key>
+        <order>50</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-08 13:04:35</sys_created_on>
+        <sys_id>ec4be2fc3b237a10a707b7d643e45ab6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-08 13:04:35</sys_updated_on>
+        <value>standard_ui</value>
+        <variable display_value="Form UI">946f3c1a0f23330072e6452bc4767eda</variable>
+    </sys_variable_value>
+    <sys_element_mapping action="delete_multiple" query="table=var__m_atf_input_variable_fcae4a935332120028bc29cac2dc340e^id=d5a8e2bc3b237a10a707b7d643e45a44"/>
+</record_update>

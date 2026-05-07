@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_container">
+    <sp_container action="DELETE">
+        <background_color/>
+        <background_image/>
+        <background_style>default</background_style>
+        <bootstrap_alt>false</bootstrap_alt>
+        <class_name/>
+        <container_class_name/>
+        <name>AC Knowledge Base - Container 2</name>
+        <order>2</order>
+        <semantic_tag/>
+        <sp_page display_value="alphacare_kb">ded4ae033b7bb690a707b7d643e45a1a</sp_page>
+        <subheader>false</subheader>
+        <sys_class_name>sp_container</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-28 03:23:34</sys_created_on>
+        <sys_id>7c166bc33b7fb690a707b7d643e45a50</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>AC Knowledge Base - Container 2</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_container_7c166bc33b7fb690a707b7d643e45a50</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-28 04:47:27</sys_updated_on>
+        <title/>
+        <width>container-fluid</width>
+    </sp_container>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sp_container_7c166bc33b7fb690a707b7d643e45a50</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_container"><sp_container action="INSERT_OR_UPDATE"><background_color/><background_image/><background_style>default</background_style><bootstrap_alt>false</bootstrap_alt><class_name/><container_class_name/><name>AC Knowledge Base - Container 2</name><order>2</order><semantic_tag/><sp_page display_value="alphacare_kb">ded4ae033b7bb690a707b7d643e45a1a</sp_page><subheader>false</subheader><sys_class_name>sp_container</sys_class_name><sys_created_by>pedet</sys_created_by><sys_created_on>2026-03-28 03:23:34</sys_created_on><sys_id>7c166bc33b7fb690a707b7d643e45a50</sys_id><sys_mod_count>2</sys_mod_count><sys_name>AC Knowledge Base - Container 2</sys_name><sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package><sys_policy/><sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope><sys_update_name>sp_container_7c166bc33b7fb690a707b7d643e45a50</sys_update_name><sys_updated_by>pedet</sys_updated_by><sys_updated_on>2026-03-28 04:47:27</sys_updated_on><title/><width>container-fluid</width></sp_container></record_update>]]></payload>
+        <payload_hash>-1221787090</payload_hash>
+        <record_name>AC Knowledge Base - Container 2</record_name>
+        <reverted_from/>
+        <source>707881413bfb3e50a707b7d643e45a69</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-28 04:47:27</sys_created_on>
+        <sys_id>6d4973473bffb690a707b7d643e45a19</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d32c4be2e0000001</sys_recorded_at>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-28 04:47:27</sys_updated_on>
+        <type>Container</type>
+        <update_guid>25497347daffb6905c1d117e74f9bc19</update_guid>
+        <update_guid_history>25497347daffb6905c1d117e74f9bc19:-1221787090,b5a5bb0365ffb69003e237bb610138cd:-352174515,70166bc3047fb69075f273225b00dd52:416261610</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="AC Knowledge Base - Container 2">da49fb033bffb690a707b7d643e45abe</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-28 04:47:31</sys_created_on>
+        <sys_db_object display_value="" name="sp_container">sp_container</sys_db_object>
+        <sys_id>4be7a77e4b314278b14a5054531d9010</sys_id>
+        <sys_metadata>7c166bc33b7fb690a707b7d643e45a50</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>AC Knowledge Base - Container 2</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sp_container_7c166bc33b7fb690a707b7d643e45a50</sys_update_name>
+        <sys_update_version display_value="sp_container_7c166bc33b7fb690a707b7d643e45a50">6d4973473bffb690a707b7d643e45a19</sys_update_version>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-28 04:47:31</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

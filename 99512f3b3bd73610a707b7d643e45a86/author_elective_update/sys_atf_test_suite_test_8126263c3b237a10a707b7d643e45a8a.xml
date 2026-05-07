@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_test_suite_test">
+    <sys_atf_test_suite_test action="DELETE">
+        <abort_on_failure>false</abort_on_failure>
+        <order/>
+        <sys_class_name>sys_atf_test_suite_test</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-08 12:42:13</sys_created_on>
+        <sys_id>8126263c3b237a10a707b7d643e45a8a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>bddbb8cb679313008b52f3b457415a8f</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sys_atf_test_suite_test_8126263c3b237a10a707b7d643e45a8a</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-08 12:42:13</sys_updated_on>
+        <test display_value="PWD RESET: User Enrollment Status Test">bddbb8cb679313008b52f3b457415a8f</test>
+        <test_suite display_value="AC360_Sprint1_TestSuite">c806623c3b237a10a707b7d643e45a8f</test_suite>
+    </sys_atf_test_suite_test>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sys_atf_test_suite_test_8126263c3b237a10a707b7d643e45a8a</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_test_suite_test"><sys_atf_test_suite_test action="INSERT_OR_UPDATE"><abort_on_failure>false</abort_on_failure><order/><sys_class_name>sys_atf_test_suite_test</sys_class_name><sys_created_by>pedet</sys_created_by><sys_created_on>2026-03-08 12:42:13</sys_created_on><sys_id>8126263c3b237a10a707b7d643e45a8a</sys_id><sys_mod_count>0</sys_mod_count><sys_name>bddbb8cb679313008b52f3b457415a8f</sys_name><sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package><sys_policy/><sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope><sys_update_name>sys_atf_test_suite_test_8126263c3b237a10a707b7d643e45a8a</sys_update_name><sys_updated_by>pedet</sys_updated_by><sys_updated_on>2026-03-08 12:42:13</sys_updated_on><test display_value="PWD RESET: User Enrollment Status Test">bddbb8cb679313008b52f3b457415a8f</test><test_suite display_value="AC360_Sprint1_TestSuite">c806623c3b237a10a707b7d643e45a8f</test_suite></sys_atf_test_suite_test></record_update>]]></payload>
+        <payload_hash>1057458676</payload_hash>
+        <record_name>bddbb8cb679313008b52f3b457415a8f</record_name>
+        <reverted_from/>
+        <source/>
+        <source_table>sys_upgrade_history</source_table>
+        <state>previous</state>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-10 18:36:14</sys_created_on>
+        <sys_id>925a0a6d3ba73e10a707b7d643e45af4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19cd90909f00000001</sys_recorded_at>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-10 18:36:14</sys_updated_on>
+        <type>Test Suite Test</type>
+        <update_guid>525a0a6d98a73e1098ffb183c8f9dff4</update_guid>
+        <update_guid_history>525a0a6d98a73e1098ffb183c8f9dff4:1057458676</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-10 18:36:14</sys_created_on>
+        <sys_db_object display_value="" name="sys_atf_test_suite_test">sys_atf_test_suite_test</sys_db_object>
+        <sys_id>22af92c247924c7896b39cc770f22219</sys_id>
+        <sys_metadata>8126263c3b237a10a707b7d643e45a8a</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>bddbb8cb679313008b52f3b457415a8f</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sys_atf_test_suite_test_8126263c3b237a10a707b7d643e45a8a</sys_update_name>
+        <sys_update_version display_value="sys_atf_test_suite_test_8126263c3b237a10a707b7d643e45a8a">925a0a6d3ba73e10a707b7d643e45af4</sys_update_version>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-10 18:36:14</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

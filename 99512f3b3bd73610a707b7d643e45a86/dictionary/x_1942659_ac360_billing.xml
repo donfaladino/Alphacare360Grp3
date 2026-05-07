@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="98f06bca3ba3fe10a707b7d643e45ac9" label="Billing" max_length="40" name="x_1942659_ac360_billing" type="collection">
+        <element label="Payment Date" max_length="40" name="payment_date" type="glide_date"/>
+        <element label="Insurance Provider" max_length="40" name="insurance_provider" type="string"/>
+        <element choice="1" label="Payment Status" mandatory="true" max_length="40" name="payment_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Paid" sequence="1" value="Paid"/>
+                <element inactive_on_update="false" label="Pending" sequence="0" value="Pending"/>
+            </choice>
+        </element>
+        <element label="Invoice Date" mandatory="true" max_length="40" name="invoice_date" type="glide_date_time"/>
+        <element choice="1" label="Payment Method" mandatory="true" max_length="40" name="payment_method" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Transfer" sequence="2" value="Transfer"/>
+                <element inactive_on_update="false" label="Cash" sequence="0" value="Cash"/>
+                <element inactive_on_update="false" label="Card" sequence="1" value="Card"/>
+                <element inactive_on_update="false" label="Insurance" sequence="3" value="Insurance"/>
+            </choice>
+        </element>
+        <element label="Appointment" mandatory="true" max_length="32" name="appointment" reference="x_1942659_ac360_appointment" type="reference"/>
+        <element label="Patient" mandatory="true" max_length="32" name="patient" reference="x_1942659_ac360_patient" type="reference"/>
+        <element label="Amount" mandatory="true" max_length="20" name="amount" type="currency"/>
+        <element default="javascript:current.getTableName();" label="Class" max_length="80" name="sys_class_name" type="sys_class_name"/>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Invoice Number" max_length="40" name="number" read_only="true" type="string"/>
+        <index name="index">
+            <element name="appointment"/>
+        </index>
+        <index name="index2">
+            <element name="patient"/>
+        </index>
+        <index name="index3">
+            <element name="sys_class_name"/>
+        </index>
+    </element>
+</database>

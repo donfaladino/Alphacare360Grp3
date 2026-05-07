@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="bc725d9a3bebfe10a707b7d643e45aad" label="Department" max_length="40" name="x_1942659_ac360_department" type="collection">
+        <element attributes="edge_encryption_enabled=true" label="Description" max_length="1000" name="description" type="string"/>
+        <element attributes="encode_utf8=false" label="Primary Contact" max_length="32" name="primary_contact" reference="x_1942659_ac360_provider" type="reference"/>
+        <element attributes="encode_utf8=false" label="Department Head" max_length="32" name="department_head" reference="x_1942659_ac360_provider" type="reference"/>
+        <element attributes="edge_encryption_enabled=true" label="Department ID" max_length="40" name="department_id" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Name" max_length="40" name="name" type="string"/>
+        <index name="index">
+            <element name="department_head"/>
+        </index>
+        <index name="index2">
+            <element name="primary_contact"/>
+        </index>
+    </element>
+</database>

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="DELETE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_1942659_ac360.AlphaCareBookingUtils</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>AlphaCareBookingUtils</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var AlphaCareBookingUtils = Class.create();
+AlphaCareBookingUtils.prototype = {
+
+  initialize: function() {},
+
+  createAppointment: function(params) {
+    var appt = new GlideRecord('x_1942659_ac360_appointment');
+    appt.initialize();
+    appt.setValue('patient',             params.patientSysId);
+    appt.setValue('assigned_to',         params.providerSysId);
+    appt.setValue('visit_type',          params.visitType);
+    appt.setValue('appointment_date',    params.appointmentDate);
+    appt.setValue('consultation_notes',  params.notes);
+    appt.setValue('appointment_status',  'Scheduled');
+    appt.setValue('assigned_department', params.department);
+    var sysId = appt.insert();
+    return { success: !!sysId, number: appt.getValue('number') };
+  },
+
+  type: 'AlphaCareBookingUtils'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-21 13:27:42</sys_created_on>
+        <sys_id>c94aa9c93b7f3e50a707b7d643e45af7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>AlphaCareBookingUtils</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sys_script_include_c94aa9c93b7f3e50a707b7d643e45af7</sys_update_name>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-21 13:27:42</sys_updated_on>
+    </sys_script_include>
+    <sys_es_latest_script action="DELETE">
+        <id>c94aa9c93b7f3e50a707b7d643e45af7</id>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-21 13:27:41</sys_created_on>
+        <sys_id>713d6d4d3b7f3e50a707b7d643e45a7d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-21 13:27:41</sys_updated_on>
+        <table>sys_script_include</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sys_script_include_c94aa9c93b7f3e50a707b7d643e45af7</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_script_include"&gt;&lt;sys_script_include action="INSERT_OR_UPDATE"&gt;&lt;access&gt;package_private&lt;/access&gt;&lt;active&gt;true&lt;/active&gt;&lt;api_name&gt;x_1942659_ac360.AlphaCareBookingUtils&lt;/api_name&gt;&lt;caller_access/&gt;&lt;client_callable&gt;false&lt;/client_callable&gt;&lt;description/&gt;&lt;mobile_callable&gt;false&lt;/mobile_callable&gt;&lt;name&gt;AlphaCareBookingUtils&lt;/name&gt;&lt;sandbox_callable&gt;false&lt;/sandbox_callable&gt;&lt;script&gt;&lt;![CDATA[var AlphaCareBookingUtils = Class.create();
+AlphaCareBookingUtils.prototype = {
+
+  initialize: function() {},
+
+  createAppointment: function(params) {
+    var appt = new GlideRecord('x_1942659_ac360_appointment');
+    appt.initialize();
+    appt.setValue('patient',             params.patientSysId);
+    appt.setValue('assigned_to',         params.providerSysId);
+    appt.setValue('visit_type',          params.visitType);
+    appt.setValue('appointment_date',    params.appointmentDate);
+    appt.setValue('consultation_notes',  params.notes);
+    appt.setValue('appointment_status',  'Scheduled');
+    appt.setValue('assigned_department', params.department);
+    var sysId = appt.insert();
+    return { success: !!sysId, number: appt.getValue('number') };
+  },
+
+  type: 'AlphaCareBookingUtils'
+};
+]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script_include&lt;/sys_class_name&gt;&lt;sys_created_by&gt;fbabatunde&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-03-21 13:27:42&lt;/sys_created_on&gt;&lt;sys_id&gt;c94aa9c93b7f3e50a707b7d643e45af7&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;AlphaCareBookingUtils&lt;/sys_name&gt;&lt;sys_package display_value="AlphaCare 360" source="x_1942659_ac360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_package&gt;&lt;sys_policy&gt;read&lt;/sys_policy&gt;&lt;sys_scope display_value="AlphaCare 360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_include_c94aa9c93b7f3e50a707b7d643e45af7&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;fbabatunde&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-03-21 13:27:42&lt;/sys_updated_on&gt;&lt;/sys_script_include&gt;&lt;sys_es_latest_script action="INSERT_OR_UPDATE"&gt;&lt;id&gt;c94aa9c93b7f3e50a707b7d643e45af7&lt;/id&gt;&lt;sys_created_by&gt;fbabatunde&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-03-21 13:27:41&lt;/sys_created_on&gt;&lt;sys_id&gt;713d6d4d3b7f3e50a707b7d643e45a7d&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_updated_by&gt;fbabatunde&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-03-21 13:27:41&lt;/sys_updated_on&gt;&lt;table&gt;sys_script_include&lt;/table&gt;&lt;use_es_latest&gt;true&lt;/use_es_latest&gt;&lt;/sys_es_latest_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>-614902227</payload_hash>
+        <record_name>AlphaCareBookingUtils</record_name>
+        <reverted_from/>
+        <source>e5ec4cdd3babba10a707b7d643e45a8a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-21 13:27:42</sys_created_on>
+        <sys_id>463d2d4d3b7f3e50a707b7d643e45a1a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d109487740000001</sys_recorded_at>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-21 13:27:42</sys_updated_on>
+        <type>Script Include</type>
+        <update_guid>4a3d2d4d997f3e50e94eb3018a1a3f19</update_guid>
+        <update_guid_history>4a3d2d4d997f3e50e94eb3018a1a3f19:-614902227</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-23 15:41:24</sys_created_on>
+        <sys_db_object display_value="" name="sys_script_include">sys_script_include</sys_db_object>
+        <sys_id>e52602d091d948449f7ac2818d06d9e4</sys_id>
+        <sys_metadata>c94aa9c93b7f3e50a707b7d643e45af7</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>AlphaCareBookingUtils</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent/>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sys_script_include_c94aa9c93b7f3e50a707b7d643e45af7</sys_update_name>
+        <sys_update_version display_value="sys_script_include_c94aa9c93b7f3e50a707b7d643e45af7">463d2d4d3b7f3e50a707b7d643e45a1a</sys_update_version>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-23 15:41:24</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

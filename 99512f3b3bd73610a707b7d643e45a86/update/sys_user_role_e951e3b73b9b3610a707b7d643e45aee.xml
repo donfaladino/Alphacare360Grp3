@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role">
+    <sys_user_role action="INSERT_OR_UPDATE">
+        <assignable_by/>
+        <can_delegate>true</can_delegate>
+        <description/>
+        <elevated_privilege>false</elevated_privilege>
+        <grantable>true</grantable>
+        <includes_roles/>
+        <name>alphacare.user</name>
+        <scoped_admin>false</scoped_admin>
+        <suffix>alphacare.user</suffix>
+        <sys_class_name>sys_user_role</sys_class_name>
+        <sys_created_by>aakanni</sys_created_by>
+        <sys_created_on>2026-03-05 14:26:56</sys_created_on>
+        <sys_id>e951e3b73b9b3610a707b7d643e45aee</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>alphacare.user</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sys_user_role_e951e3b73b9b3610a707b7d643e45aee</sys_update_name>
+        <sys_updated_by>aakanni</sys_updated_by>
+        <sys_updated_on>2026-03-05 14:26:56</sys_updated_on>
+    </sys_user_role>
+</record_update>

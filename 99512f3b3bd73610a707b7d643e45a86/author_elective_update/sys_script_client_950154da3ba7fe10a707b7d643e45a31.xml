@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script_client">
+    <sys_script_client action="DELETE">
+        <active>false</active>
+        <applies_extended>false</applies_extended>
+        <condition/>
+        <description>Prevents submission when patient does not give consent</description>
+        <field/>
+        <global>false</global>
+        <isolate_script>false</isolate_script>
+        <messages/>
+        <name>Patient Consent</name>
+        <order/>
+        <script><![CDATA[function onSubmit() {
+    var consent = g_form.getValue('patient_pii_consent');
+
+    // Check if the checkbox is unchecked
+    if (consent == 'false' || consent == false) {
+        // Show an error message at the top of the form for better UX
+        g_form.addErrorMessage("Submission blocked: Patient consent is required before saving PII.");
+        
+        // This stops the submission process
+        return false;
+    }
+    
+    // If it is checked, the script returns nothing (or true), allowing submission
+}]]></script>
+        <sys_class_name>sys_script_client</sys_class_name>
+        <sys_created_by>aakanni</sys_created_by>
+        <sys_created_on>2026-03-12 17:47:22</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>950154da3ba7fe10a707b7d643e45a31</sys_id>
+        <sys_mod_count>9</sys_mod_count>
+        <sys_name>Patient Consent</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sys_script_client_950154da3ba7fe10a707b7d643e45a31</sys_update_name>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-13 13:57:43</sys_updated_on>
+        <table>x_1942659_ac360_patient</table>
+        <type>onSubmit</type>
+        <ui_type>10</ui_type>
+        <view/>
+    </sys_script_client>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sys_script_client_950154da3ba7fe10a707b7d643e45a31</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sys_script_client"&gt;&lt;sys_script_client action="INSERT_OR_UPDATE"&gt;&lt;active&gt;false&lt;/active&gt;&lt;applies_extended&gt;false&lt;/applies_extended&gt;&lt;condition/&gt;&lt;description&gt;Prevents submission when patient does not give consent&lt;/description&gt;&lt;field/&gt;&lt;global&gt;false&lt;/global&gt;&lt;isolate_script&gt;false&lt;/isolate_script&gt;&lt;messages/&gt;&lt;name&gt;Patient Consent&lt;/name&gt;&lt;order/&gt;&lt;script&gt;&lt;![CDATA[function onSubmit() {
+    var consent = g_form.getValue('patient_pii_consent');
+
+    // Check if the checkbox is unchecked
+    if (consent == 'false' || consent == false) {
+        // Show an error message at the top of the form for better UX
+        g_form.addErrorMessage("Submission blocked: Patient consent is required before saving PII.");
+        
+        // This stops the submission process
+        return false;
+    }
+    
+    // If it is checked, the script returns nothing (or true), allowing submission
+}]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script_client&lt;/sys_class_name&gt;&lt;sys_created_by&gt;aakanni&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-03-12 17:47:22&lt;/sys_created_on&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;950154da3ba7fe10a707b7d643e45a31&lt;/sys_id&gt;&lt;sys_mod_count&gt;9&lt;/sys_mod_count&gt;&lt;sys_name&gt;Patient Consent&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="AlphaCare 360" source="x_1942659_ac360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="AlphaCare 360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_client_950154da3ba7fe10a707b7d643e45a31&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;fbabatunde&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-03-13 13:57:43&lt;/sys_updated_on&gt;&lt;table&gt;x_1942659_ac360_patient&lt;/table&gt;&lt;type&gt;onSubmit&lt;/type&gt;&lt;ui_type&gt;10&lt;/ui_type&gt;&lt;view/&gt;&lt;/sys_script_client&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>1644366290</payload_hash>
+        <record_name>Patient Consent</record_name>
+        <reverted_from/>
+        <source>e5ec4cdd3babba10a707b7d643e45a8a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-13 13:57:44</sys_created_on>
+        <sys_id>3757ece63beb3250a707b7d643e45a04</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19ce77d23c00000001</sys_recorded_at>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-13 13:57:44</sys_updated_on>
+        <type>Client Script</type>
+        <update_guid>fb57ece65eeb32502bd35172aa144603</update_guid>
+        <update_guid_history>fb57ece65eeb32502bd35172aa144603:1644366290,9717a866fceb32503487d63f0028dbbc:-1548674369,6190a86e8fab32500b6bcc50947d978e:1117032616,927e186e71ab32501cf3c8c84b24c9e5:-1295646447,3cec98665fab32501857c2faf84a8897:1068842807,0c4914e69cab32509c18a06c4836bc67:-593981253,3fd714e207ab3250b58501610952dd36:-582938060,ddf3585efba7fe10383b6383a20c0012:-809823764,96f25c9a6aa7fe10a49795730241df98:2026885738,75525c9af3a7fe106436beadf283f24f:1569836807</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-20 16:04:14</sys_created_on>
+        <sys_db_object display_value="" name="sys_script_client">sys_script_client</sys_db_object>
+        <sys_id>1dc377e777e54771a1907af87c54d601</sys_id>
+        <sys_metadata>950154da3ba7fe10a707b7d643e45a31</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Patient Consent</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent display_value="Patient">aaf26b3b3b9b3610a707b7d643e45ae3</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sys_script_client_950154da3ba7fe10a707b7d643e45a31</sys_update_name>
+        <sys_update_version display_value="sys_script_client_950154da3ba7fe10a707b7d643e45a31">3757ece63beb3250a707b7d643e45a04</sys_update_version>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-20 16:04:14</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
