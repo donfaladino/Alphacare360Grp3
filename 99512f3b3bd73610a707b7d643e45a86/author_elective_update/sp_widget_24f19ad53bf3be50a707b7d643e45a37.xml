@@ -1,0 +1,730 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="DELETE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {  /* widget controller */  var c = this;};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.amz-footer {&#13;
+  background: #000088;&#13;
+  color: rgba(255,255,255,0.72);&#13;
+  padding: 36px 0 0;&#13;
+  margin-top: 40px;&#13;
+}&#13;
+&#13;
+/* ── BRAND ROW ── */&#13;
+.amz-brand-row {&#13;
+  max-width: 1100px;&#13;
+  margin: 0 auto;&#13;
+  padding: 0 28px 24px;&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: space-between;&#13;
+  flex-wrap: wrap;&#13;
+  gap: 16px;&#13;
+  border-bottom: 1px solid rgba(255,255,255,0.1);&#13;
+}&#13;
+.amz-logo {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 9px;&#13;
+  flex-shrink: 0;&#13;
+}&#13;
+.amz-logo-icon {&#13;
+  width: 32px;&#13;
+  height: 32px;&#13;
+  background: rgba(255,255,255,0.14);&#13;
+  border: 1.5px solid rgba(255,255,255,0.22);&#13;
+  border-radius: 7px;&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  color: #fff;&#13;
+  font-size: 16px;&#13;
+  font-weight: 700;&#13;
+}&#13;
+.amz-logo-name {&#13;
+  font-size: 17px;&#13;
+  font-weight: 700;&#13;
+  color: #fff;&#13;
+  letter-spacing: -0.2px;&#13;
+}&#13;
+.amz-tagline {&#13;
+  font-size: 12.5px;&#13;
+  color: rgba(255,255,255,0.5);&#13;
+  max-width: 220px;&#13;
+  line-height: 1.5;&#13;
+}&#13;
+.amz-contact-row {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 20px;&#13;
+  flex-wrap: wrap;&#13;
+}&#13;
+.amz-ci {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 6px;&#13;
+  font-size: 12px;&#13;
+  color: rgba(255,255,255,0.6);&#13;
+}&#13;
+.amz-ci-dot {&#13;
+  font-size: 12px;&#13;
+  flex-shrink: 0;&#13;
+}&#13;
+&#13;
+/* ── LINKS ROW ── */&#13;
+.amz-links-row {&#13;
+  max-width: 1100px;&#13;
+  margin: 0 auto;&#13;
+  padding: 24px 28px;&#13;
+  display: grid;&#13;
+  grid-template-columns: repeat(4, 1fr);&#13;
+  gap: 32px;&#13;
+}&#13;
+.amz-col-title {&#13;
+  font-size: 11px;&#13;
+  font-weight: 700;&#13;
+  color: #fff;&#13;
+  text-transform: uppercase;&#13;
+  letter-spacing: 1.2px;&#13;
+  margin-bottom: 12px;&#13;
+}&#13;
+.amz-links {&#13;
+  list-style: none;&#13;
+  padding: 0;&#13;
+  margin: 0;&#13;
+  display: flex;&#13;
+  flex-direction: column;&#13;
+  gap: 7px;&#13;
+}&#13;
+.amz-links li a {&#13;
+  font-size: 12.5px;&#13;
+  color: rgba(255,255,255,0.55);&#13;
+  text-decoration: none;&#13;
+  display: inline-block;&#13;
+  transition: color 0.15s, padding-left 0.15s;&#13;
+}&#13;
+.amz-links li a:hover {&#13;
+  color: #fff;&#13;
+  padding-left: 3px;&#13;
+}&#13;
+&#13;
+/* ── SOCIAL ── */&#13;
+.amz-social {&#13;
+  display: flex;&#13;
+  gap: 7px;&#13;
+}&#13;
+.amz-si {&#13;
+  width: 30px;&#13;
+  height: 30px;&#13;
+  background: rgba(255,255,255,0.1);&#13;
+  border: 1px solid rgba(255,255,255,0.15);&#13;
+  border-radius: 6px;&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  color: rgba(255,255,255,0.7);&#13;
+  text-decoration: none;&#13;
+  transition: background 0.18s, transform 0.18s;&#13;
+}&#13;
+.amz-si:hover {&#13;
+  background: rgba(255,255,255,0.2);&#13;
+  color: #fff;&#13;
+  transform: translateY(-2px);&#13;
+}&#13;
+&#13;
+/* ── HOURS ── */&#13;
+.amz-hours {&#13;
+  font-size: 12px;&#13;
+  color: rgba(255,255,255,0.55);&#13;
+  line-height: 1.8;&#13;
+}&#13;
+&#13;
+/* ── BOTTOM BAR ── */&#13;
+.amz-bottom {&#13;
+  max-width: 1100px;&#13;
+  margin: 0 auto;&#13;
+  padding: 14px 28px;&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: space-between;&#13;
+  flex-wrap: wrap;&#13;
+  gap: 8px;&#13;
+  border-top: 1px solid rgba(255,255,255,0.08);&#13;
+}&#13;
+.amz-copy {&#13;
+  font-size: 11.5px;&#13;
+  color: rgba(255,255,255,0.35);&#13;
+}&#13;
+.amz-bottom-links {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 8px;&#13;
+}&#13;
+.amz-bottom-links a {&#13;
+  font-size: 11.5px;&#13;
+  color: rgba(255,255,255,0.35);&#13;
+  text-decoration: none;&#13;
+  transition: color 0.18s;&#13;
+}&#13;
+.amz-bottom-links a:hover {&#13;
+  color: rgba(255,255,255,0.7);&#13;
+}&#13;
+.amz-dot {&#13;
+  color: rgba(255,255,255,0.2);&#13;
+  font-size: 10px;&#13;
+}&#13;
+&#13;
+/* ── RESPONSIVE ── */&#13;
+@media (max-width: 900px) {&#13;
+  .amz-links-row {&#13;
+    grid-template-columns: 1fr 1fr;&#13;
+  }&#13;
+}&#13;
+@media (max-width: 600px) {&#13;
+  .amz-brand-row {&#13;
+    flex-direction: column;&#13;
+    align-items: flex-start;&#13;
+  }&#13;
+  .amz-contact-row {&#13;
+    flex-direction: column;&#13;
+    align-items: flex-start;&#13;
+    gap: 8px;&#13;
+  }&#13;
+  .amz-links-row {&#13;
+    grid-template-columns: 1fr;&#13;
+  }&#13;
+  .amz-bottom {&#13;
+    flex-direction: column;&#13;
+    text-align: center;&#13;
+  }&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>amazon_footer_babs</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Amazon - Portal Footer Tunde</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  data.year = new GlideDateTime().getLocalDate().getFullYear();
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-22 10:50:46</sys_created_on>
+        <sys_id>24f19ad53bf3be50a707b7d643e45a37</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Amazon - Portal Footer Tunde</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_widget_24f19ad53bf3be50a707b7d643e45a37</sys_update_name>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-22 10:50:46</sys_updated_on>
+        <template><![CDATA[<div class="amz-footer">
+
+  <!-- BRAND ROW -->
+  <div class="amz-brand-row">
+    <div class="amz-logo">
+      <span class="amz-logo-icon">✚</span>
+      <span class="amz-logo-name">Amazon Hospital</span>
+    </div>
+    <div class="amz-tagline">
+      Delivering compassionate healthcare to every patient.
+    </div>
+    <div class="amz-contact-row">
+      <div class="amz-ci">
+        <div class="amz-ci-dot">]]>📍<![CDATA[</div>
+        <span>Victoria Island, Lagos</span>
+      </div>
+      <div class="amz-ci">
+        <div class="amz-ci-dot">]]>📞<![CDATA[</div>
+        <span>+234 801 234 5678</span>
+      </div>
+      <div class="amz-ci">
+        <div class="amz-ci-dot">✉</div>
+        <span>care@amazonhospital.ng</span>
+      </div>
+      <div class="amz-ci">
+        <div class="amz-ci-dot">]]>🕐<![CDATA[</div>
+        <span>Emergency: 24/7</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LINKS ROW -->
+  <div class="amz-links-row">
+
+    <div class="amz-col">
+      <div class="amz-col-title">Quick Links</div>
+      <ul class="amz-links">
+        <li><a href="?id=alphacare_home">Home</a></li>
+        <li><a href="?id=book_appointment">Book Appointment</a></li>
+        <li><a href="?id=my_appointments">My Appointments</a></li>
+        <li><a href="?id=my_bills">My Bills</a></li>
+        <li><a href="?id=profile">My Profile</a></li>
+        <li><a href="?id=alphacare_consented_babs">Consent Form</a></li>
+      </ul>
+    </div>
+
+    <div class="amz-col">
+      <div class="amz-col-title">Our Services</div>
+      <ul class="amz-links">
+        <li><a href="javascript:void(0)">General Practice</a></li>
+        <li><a href="javascript:void(0)">Cardiology</a></li>
+        <li><a href="javascript:void(0)">Paediatrics</a></li>
+        <li><a href="javascript:void(0)">Orthopaedics</a></li>
+        <li><a href="javascript:void(0)">Dermatology</a></li>
+        <li><a href="javascript:void(0)">Neurology</a></li>
+      </ul>
+    </div>
+
+    <div class="amz-col">
+      <div class="amz-col-title">Patient Support</div>
+      <ul class="amz-links">
+        <li><a href="javascript:void(0)">Privacy Policy</a></li>
+        <li><a href="javascript:void(0)">Terms of Use</a></li>
+        <li><a href="javascript:void(0)">Patient Rights</a></li>
+        <li><a href="javascript:void(0)">FAQs</a></li>
+        <li><a href="javascript:void(0)">Contact Support</a></li>
+      </ul>
+    </div>
+
+    <div class="amz-col">
+      <div class="amz-col-title">Follow Us</div>
+      <div class="amz-social">
+        <a href="javascript:void(0)" class="amz-si" title="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13">
+            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+          </svg>
+        </a>
+        <a href="javascript:void(0)" class="amz-si" title="Twitter">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+          </svg>
+        </a>
+        <a href="javascript:void(0)" class="amz-si" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" width="13" height="13">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+          </svg>
+        </a>
+        <a href="javascript:void(0)" class="amz-si" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+        </a>
+      </div>
+      <div class="amz-col-title" style="margin-top:18px;">Opening Hours</div>
+      <div class="amz-hours">
+        Mon – Fri: 8:00 AM – 6:00 PM<br/>
+        Saturday: 9:00 AM – 2:00 PM<br/>
+        Emergency: 24 hours / 7 days
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM BAR -->
+  <div class="amz-bottom">
+    <div class="amz-copy">
+      &copy; {{ data.year }} Amazon Hospital.
+      All rights reserved. Built on ServiceNow Service Portal.
+    </div>
+    <div class="amz-bottom-links">
+      <a href="javascript:void(0)">Privacy Policy</a>
+      <span class="amz-dot">·</span>
+      <a href="javascript:void(0)">Terms of Use</a>
+      <span class="amz-dot">·</span>
+      <a href="javascript:void(0)">Patient Rights</a>
+    </div>
+  </div>
+
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="DELETE">
+        <id>24f19ad53bf3be50a707b7d643e45a37</id>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-22 10:48:15</sys_created_on>
+        <sys_id>4c5252d93bf3be50a707b7d643e45a39</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-22 10:48:15</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sp_widget_24f19ad53bf3be50a707b7d643e45a37</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sp_widget"&gt;&lt;sp_widget action="INSERT_OR_UPDATE"&gt;&lt;category&gt;custom&lt;/category&gt;&lt;client_script&gt;&lt;![CDATA[api.controller=function() {  /* widget controller */  var c = this;};]]&gt;&lt;/client_script&gt;&lt;controller_as&gt;c&lt;/controller_as&gt;&lt;css&gt;.amz-footer {&amp;#13;
+  background: #000088;&amp;#13;
+  color: rgba(255,255,255,0.72);&amp;#13;
+  padding: 36px 0 0;&amp;#13;
+  margin-top: 40px;&amp;#13;
+}&amp;#13;
+&amp;#13;
+/* ── BRAND ROW ── */&amp;#13;
+.amz-brand-row {&amp;#13;
+  max-width: 1100px;&amp;#13;
+  margin: 0 auto;&amp;#13;
+  padding: 0 28px 24px;&amp;#13;
+  display: flex;&amp;#13;
+  align-items: center;&amp;#13;
+  justify-content: space-between;&amp;#13;
+  flex-wrap: wrap;&amp;#13;
+  gap: 16px;&amp;#13;
+  border-bottom: 1px solid rgba(255,255,255,0.1);&amp;#13;
+}&amp;#13;
+.amz-logo {&amp;#13;
+  display: flex;&amp;#13;
+  align-items: center;&amp;#13;
+  gap: 9px;&amp;#13;
+  flex-shrink: 0;&amp;#13;
+}&amp;#13;
+.amz-logo-icon {&amp;#13;
+  width: 32px;&amp;#13;
+  height: 32px;&amp;#13;
+  background: rgba(255,255,255,0.14);&amp;#13;
+  border: 1.5px solid rgba(255,255,255,0.22);&amp;#13;
+  border-radius: 7px;&amp;#13;
+  display: flex;&amp;#13;
+  align-items: center;&amp;#13;
+  justify-content: center;&amp;#13;
+  color: #fff;&amp;#13;
+  font-size: 16px;&amp;#13;
+  font-weight: 700;&amp;#13;
+}&amp;#13;
+.amz-logo-name {&amp;#13;
+  font-size: 17px;&amp;#13;
+  font-weight: 700;&amp;#13;
+  color: #fff;&amp;#13;
+  letter-spacing: -0.2px;&amp;#13;
+}&amp;#13;
+.amz-tagline {&amp;#13;
+  font-size: 12.5px;&amp;#13;
+  color: rgba(255,255,255,0.5);&amp;#13;
+  max-width: 220px;&amp;#13;
+  line-height: 1.5;&amp;#13;
+}&amp;#13;
+.amz-contact-row {&amp;#13;
+  display: flex;&amp;#13;
+  align-items: center;&amp;#13;
+  gap: 20px;&amp;#13;
+  flex-wrap: wrap;&amp;#13;
+}&amp;#13;
+.amz-ci {&amp;#13;
+  display: flex;&amp;#13;
+  align-items: center;&amp;#13;
+  gap: 6px;&amp;#13;
+  font-size: 12px;&amp;#13;
+  color: rgba(255,255,255,0.6);&amp;#13;
+}&amp;#13;
+.amz-ci-dot {&amp;#13;
+  font-size: 12px;&amp;#13;
+  flex-shrink: 0;&amp;#13;
+}&amp;#13;
+&amp;#13;
+/* ── LINKS ROW ── */&amp;#13;
+.amz-links-row {&amp;#13;
+  max-width: 1100px;&amp;#13;
+  margin: 0 auto;&amp;#13;
+  padding: 24px 28px;&amp;#13;
+  display: grid;&amp;#13;
+  grid-template-columns: repeat(4, 1fr);&amp;#13;
+  gap: 32px;&amp;#13;
+}&amp;#13;
+.amz-col-title {&amp;#13;
+  font-size: 11px;&amp;#13;
+  font-weight: 700;&amp;#13;
+  color: #fff;&amp;#13;
+  text-transform: uppercase;&amp;#13;
+  letter-spacing: 1.2px;&amp;#13;
+  margin-bottom: 12px;&amp;#13;
+}&amp;#13;
+.amz-links {&amp;#13;
+  list-style: none;&amp;#13;
+  padding: 0;&amp;#13;
+  margin: 0;&amp;#13;
+  display: flex;&amp;#13;
+  flex-direction: column;&amp;#13;
+  gap: 7px;&amp;#13;
+}&amp;#13;
+.amz-links li a {&amp;#13;
+  font-size: 12.5px;&amp;#13;
+  color: rgba(255,255,255,0.55);&amp;#13;
+  text-decoration: none;&amp;#13;
+  display: inline-block;&amp;#13;
+  transition: color 0.15s, padding-left 0.15s;&amp;#13;
+}&amp;#13;
+.amz-links li a:hover {&amp;#13;
+  color: #fff;&amp;#13;
+  padding-left: 3px;&amp;#13;
+}&amp;#13;
+&amp;#13;
+/* ── SOCIAL ── */&amp;#13;
+.amz-social {&amp;#13;
+  display: flex;&amp;#13;
+  gap: 7px;&amp;#13;
+}&amp;#13;
+.amz-si {&amp;#13;
+  width: 30px;&amp;#13;
+  height: 30px;&amp;#13;
+  background: rgba(255,255,255,0.1);&amp;#13;
+  border: 1px solid rgba(255,255,255,0.15);&amp;#13;
+  border-radius: 6px;&amp;#13;
+  display: flex;&amp;#13;
+  align-items: center;&amp;#13;
+  justify-content: center;&amp;#13;
+  color: rgba(255,255,255,0.7);&amp;#13;
+  text-decoration: none;&amp;#13;
+  transition: background 0.18s, transform 0.18s;&amp;#13;
+}&amp;#13;
+.amz-si:hover {&amp;#13;
+  background: rgba(255,255,255,0.2);&amp;#13;
+  color: #fff;&amp;#13;
+  transform: translateY(-2px);&amp;#13;
+}&amp;#13;
+&amp;#13;
+/* ── HOURS ── */&amp;#13;
+.amz-hours {&amp;#13;
+  font-size: 12px;&amp;#13;
+  color: rgba(255,255,255,0.55);&amp;#13;
+  line-height: 1.8;&amp;#13;
+}&amp;#13;
+&amp;#13;
+/* ── BOTTOM BAR ── */&amp;#13;
+.amz-bottom {&amp;#13;
+  max-width: 1100px;&amp;#13;
+  margin: 0 auto;&amp;#13;
+  padding: 14px 28px;&amp;#13;
+  display: flex;&amp;#13;
+  align-items: center;&amp;#13;
+  justify-content: space-between;&amp;#13;
+  flex-wrap: wrap;&amp;#13;
+  gap: 8px;&amp;#13;
+  border-top: 1px solid rgba(255,255,255,0.08);&amp;#13;
+}&amp;#13;
+.amz-copy {&amp;#13;
+  font-size: 11.5px;&amp;#13;
+  color: rgba(255,255,255,0.35);&amp;#13;
+}&amp;#13;
+.amz-bottom-links {&amp;#13;
+  display: flex;&amp;#13;
+  align-items: center;&amp;#13;
+  gap: 8px;&amp;#13;
+}&amp;#13;
+.amz-bottom-links a {&amp;#13;
+  font-size: 11.5px;&amp;#13;
+  color: rgba(255,255,255,0.35);&amp;#13;
+  text-decoration: none;&amp;#13;
+  transition: color 0.18s;&amp;#13;
+}&amp;#13;
+.amz-bottom-links a:hover {&amp;#13;
+  color: rgba(255,255,255,0.7);&amp;#13;
+}&amp;#13;
+.amz-dot {&amp;#13;
+  color: rgba(255,255,255,0.2);&amp;#13;
+  font-size: 10px;&amp;#13;
+}&amp;#13;
+&amp;#13;
+/* ── RESPONSIVE ── */&amp;#13;
+@media (max-width: 900px) {&amp;#13;
+  .amz-links-row {&amp;#13;
+    grid-template-columns: 1fr 1fr;&amp;#13;
+  }&amp;#13;
+}&amp;#13;
+@media (max-width: 600px) {&amp;#13;
+  .amz-brand-row {&amp;#13;
+    flex-direction: column;&amp;#13;
+    align-items: flex-start;&amp;#13;
+  }&amp;#13;
+  .amz-contact-row {&amp;#13;
+    flex-direction: column;&amp;#13;
+    align-items: flex-start;&amp;#13;
+    gap: 8px;&amp;#13;
+  }&amp;#13;
+  .amz-links-row {&amp;#13;
+    grid-template-columns: 1fr;&amp;#13;
+  }&amp;#13;
+  .amz-bottom {&amp;#13;
+    flex-direction: column;&amp;#13;
+    text-align: center;&amp;#13;
+  }&amp;#13;
+}&lt;/css&gt;&lt;data_table&gt;sp_instance&lt;/data_table&gt;&lt;demo_data/&gt;&lt;description/&gt;&lt;docs/&gt;&lt;field_list/&gt;&lt;has_preview&gt;false&lt;/has_preview&gt;&lt;id&gt;amazon_footer_babs&lt;/id&gt;&lt;internal&gt;false&lt;/internal&gt;&lt;link&gt;&lt;![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]&gt;&lt;/link&gt;&lt;name&gt;Amazon - Portal Footer Tunde&lt;/name&gt;&lt;option_schema/&gt;&lt;public&gt;false&lt;/public&gt;&lt;roles/&gt;&lt;script&gt;&lt;![CDATA[(function() {
+  data.year = new GlideDateTime().getLocalDate().getFullYear();
+})();]]&gt;&lt;/script&gt;&lt;servicenow&gt;false&lt;/servicenow&gt;&lt;sys_class_name&gt;sp_widget&lt;/sys_class_name&gt;&lt;sys_created_by&gt;fbabatunde&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-03-22 10:50:46&lt;/sys_created_on&gt;&lt;sys_id&gt;24f19ad53bf3be50a707b7d643e45a37&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;Amazon - Portal Footer Tunde&lt;/sys_name&gt;&lt;sys_package display_value="AlphaCare 360" source="x_1942659_ac360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="AlphaCare 360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_scope&gt;&lt;sys_update_name&gt;sp_widget_24f19ad53bf3be50a707b7d643e45a37&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;fbabatunde&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-03-22 10:50:46&lt;/sys_updated_on&gt;&lt;template&gt;&lt;![CDATA[&lt;div class="amz-footer"&gt;
+
+  &lt;!-- BRAND ROW --&gt;
+  &lt;div class="amz-brand-row"&gt;
+    &lt;div class="amz-logo"&gt;
+      &lt;span class="amz-logo-icon"&gt;✚&lt;/span&gt;
+      &lt;span class="amz-logo-name"&gt;Amazon Hospital&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="amz-tagline"&gt;
+      Delivering compassionate healthcare to every patient.
+    &lt;/div&gt;
+    &lt;div class="amz-contact-row"&gt;
+      &lt;div class="amz-ci"&gt;
+        &lt;div class="amz-ci-dot"&gt;]]&gt;📍&lt;![CDATA[&lt;/div&gt;
+        &lt;span&gt;Victoria Island, Lagos&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="amz-ci"&gt;
+        &lt;div class="amz-ci-dot"&gt;]]&gt;📞&lt;![CDATA[&lt;/div&gt;
+        &lt;span&gt;+234 801 234 5678&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="amz-ci"&gt;
+        &lt;div class="amz-ci-dot"&gt;✉&lt;/div&gt;
+        &lt;span&gt;care@amazonhospital.ng&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="amz-ci"&gt;
+        &lt;div class="amz-ci-dot"&gt;]]&gt;🕐&lt;![CDATA[&lt;/div&gt;
+        &lt;span&gt;Emergency: 24/7&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- LINKS ROW --&gt;
+  &lt;div class="amz-links-row"&gt;
+
+    &lt;div class="amz-col"&gt;
+      &lt;div class="amz-col-title"&gt;Quick Links&lt;/div&gt;
+      &lt;ul class="amz-links"&gt;
+        &lt;li&gt;&lt;a href="?id=alphacare_home"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="?id=book_appointment"&gt;Book Appointment&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="?id=my_appointments"&gt;My Appointments&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="?id=my_bills"&gt;My Bills&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="?id=profile"&gt;My Profile&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="?id=alphacare_consented_babs"&gt;Consent Form&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+
+    &lt;div class="amz-col"&gt;
+      &lt;div class="amz-col-title"&gt;Our Services&lt;/div&gt;
+      &lt;ul class="amz-links"&gt;
+        &lt;li&gt;&lt;a href="javascript:void(0)"&gt;General Practice&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="javascript:void(0)"&gt;Cardiology&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="javascript:void(0)"&gt;Paediatrics&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="javascript:void(0)"&gt;Orthopaedics&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="javascript:void(0)"&gt;Dermatology&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="javascript:void(0)"&gt;Neurology&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+
+    &lt;div class="amz-col"&gt;
+      &lt;div class="amz-col-title"&gt;Patient Support&lt;/div&gt;
+      &lt;ul class="amz-links"&gt;
+        &lt;li&gt;&lt;a href="javascript:void(0)"&gt;Privacy Policy&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="javascript:void(0)"&gt;Terms of Use&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="javascript:void(0)"&gt;Patient Rights&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="javascript:void(0)"&gt;FAQs&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="javascript:void(0)"&gt;Contact Support&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+
+    &lt;div class="amz-col"&gt;
+      &lt;div class="amz-col-title"&gt;Follow Us&lt;/div&gt;
+      &lt;div class="amz-social"&gt;
+        &lt;a href="javascript:void(0)" class="amz-si" title="Facebook"&gt;
+          &lt;svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"&gt;
+            &lt;path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/&gt;
+          &lt;/svg&gt;
+        &lt;/a&gt;
+        &lt;a href="javascript:void(0)" class="amz-si" title="Twitter"&gt;
+          &lt;svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"&gt;
+            &lt;path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/&gt;
+          &lt;/svg&gt;
+        &lt;/a&gt;
+        &lt;a href="javascript:void(0)" class="amz-si" title="Instagram"&gt;
+          &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" width="13" height="13"&gt;
+            &lt;rect x="2" y="2" width="20" height="20" rx="5"/&gt;
+            &lt;circle cx="12" cy="12" r="4"/&gt;
+          &lt;/svg&gt;
+        &lt;/a&gt;
+        &lt;a href="javascript:void(0)" class="amz-si" title="LinkedIn"&gt;
+          &lt;svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"&gt;
+            &lt;path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/&gt;
+            &lt;circle cx="4" cy="4" r="2"/&gt;
+          &lt;/svg&gt;
+        &lt;/a&gt;
+      &lt;/div&gt;
+      &lt;div class="amz-col-title" style="margin-top:18px;"&gt;Opening Hours&lt;/div&gt;
+      &lt;div class="amz-hours"&gt;
+        Mon – Fri: 8:00 AM – 6:00 PM&lt;br/&gt;
+        Saturday: 9:00 AM – 2:00 PM&lt;br/&gt;
+        Emergency: 24 hours / 7 days
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+  &lt;!-- BOTTOM BAR --&gt;
+  &lt;div class="amz-bottom"&gt;
+    &lt;div class="amz-copy"&gt;
+      &amp;copy; {{ data.year }} Amazon Hospital.
+      All rights reserved. Built on ServiceNow Service Portal.
+    &lt;/div&gt;
+    &lt;div class="amz-bottom-links"&gt;
+      &lt;a href="javascript:void(0)"&gt;Privacy Policy&lt;/a&gt;
+      &lt;span class="amz-dot"&gt;·&lt;/span&gt;
+      &lt;a href="javascript:void(0)"&gt;Terms of Use&lt;/a&gt;
+      &lt;span class="amz-dot"&gt;·&lt;/span&gt;
+      &lt;a href="javascript:void(0)"&gt;Patient Rights&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;]]&gt;&lt;/template&gt;&lt;/sp_widget&gt;&lt;sys_es_latest_script action="INSERT_OR_UPDATE"&gt;&lt;id&gt;24f19ad53bf3be50a707b7d643e45a37&lt;/id&gt;&lt;sys_created_by&gt;fbabatunde&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-03-22 10:48:15&lt;/sys_created_on&gt;&lt;sys_id&gt;4c5252d93bf3be50a707b7d643e45a39&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_updated_by&gt;fbabatunde&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-03-22 10:48:15&lt;/sys_updated_on&gt;&lt;table&gt;sp_widget&lt;/table&gt;&lt;use_es_latest&gt;true&lt;/use_es_latest&gt;&lt;/sys_es_latest_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>754274357</payload_hash>
+        <record_name>Amazon - Portal Footer Tunde</record_name>
+        <reverted_from/>
+        <source>e5ec4cdd3babba10a707b7d643e45a8a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-22 10:50:46</sys_created_on>
+        <sys_id>cde252d93bf3be50a707b7d643e45a41</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d152b36f60000001</sys_recorded_at>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-22 10:50:46</sys_updated_on>
+        <type>Widget</type>
+        <update_guid>c1e252d948f3be509048f1eb229a8441</update_guid>
+        <update_guid_history>c1e252d948f3be509048f1eb229a8441:754274357</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="Amazon - Portal Footer Tunde">383ffe693b7bfe50a707b7d643e45a5b</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-23 08:42:50</sys_created_on>
+        <sys_db_object display_value="" name="sp_widget">sp_widget</sys_db_object>
+        <sys_id>192a9835be0344748575c6ba0f6de110</sys_id>
+        <sys_metadata>24f19ad53bf3be50a707b7d643e45a37</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Amazon - Portal Footer Tunde</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sp_widget_24f19ad53bf3be50a707b7d643e45a37</sys_update_name>
+        <sys_update_version display_value="sp_widget_24f19ad53bf3be50a707b7d643e45a37">cde252d93bf3be50a707b7d643e45a41</sys_update_version>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-23 08:42:50</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

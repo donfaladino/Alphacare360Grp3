@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="m2m_sp_ng_pro_sp_widget">
+    <m2m_sp_ng_pro_sp_widget action="DELETE">
+        <sp_angular_provider display_value="spEllipsisTooltip">1d2b40e07323201081d3738234f6a714</sp_angular_provider>
+        <sp_widget display_value="AC Catalog Item">ddcac7d83bfb7a50a707b7d643e45a63</sp_widget>
+        <sys_class_name>m2m_sp_ng_pro_sp_widget</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-19 12:21:00</sys_created_on>
+        <sys_id>19ca8b1c3bfb7a50a707b7d643e45aad</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>spEllipsisTooltip.AC Catalog Item</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>m2m_sp_ng_pro_sp_widget_19ca8b1c3bfb7a50a707b7d643e45aad</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-19 12:21:00</sys_updated_on>
+    </m2m_sp_ng_pro_sp_widget>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>m2m_sp_ng_pro_sp_widget_19ca8b1c3bfb7a50a707b7d643e45aad</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="m2m_sp_ng_pro_sp_widget"><m2m_sp_ng_pro_sp_widget action="INSERT_OR_UPDATE"><sp_angular_provider display_value="spEllipsisTooltip">1d2b40e07323201081d3738234f6a714</sp_angular_provider><sp_widget display_value="AC Catalog Item">ddcac7d83bfb7a50a707b7d643e45a63</sp_widget><sys_class_name>m2m_sp_ng_pro_sp_widget</sys_class_name><sys_created_by>pedet</sys_created_by><sys_created_on>2026-03-19 12:21:00</sys_created_on><sys_id>19ca8b1c3bfb7a50a707b7d643e45aad</sys_id><sys_mod_count>0</sys_mod_count><sys_name>spEllipsisTooltip.AC Catalog Item</sys_name><sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package><sys_policy/><sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope><sys_update_name>m2m_sp_ng_pro_sp_widget_19ca8b1c3bfb7a50a707b7d643e45aad</sys_update_name><sys_updated_by>pedet</sys_updated_by><sys_updated_on>2026-03-19 12:21:00</sys_updated_on></m2m_sp_ng_pro_sp_widget></record_update>]]></payload>
+        <payload_hash>692218431</payload_hash>
+        <record_name>spEllipsisTooltip.AC Catalog Item</record_name>
+        <reverted_from/>
+        <source>49e4f42f3ba77650a707b7d643e45a8a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-19 12:21:00</sys_created_on>
+        <sys_id>51ca8b1c3bfb7a50a707b7d643e45ab0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d060abd270000001</sys_recorded_at>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-19 12:21:00</sys_updated_on>
+        <type>Angular Providers</type>
+        <update_guid>55ca8b1c92fb7a5053ad1d0ff71ca5af</update_guid>
+        <update_guid_history>55ca8b1c92fb7a5053ad1d0ff71ca5af:692218431</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="spEllipsisTooltip.AC Catalog Item">8f6841203b77ba50a707b7d643e45ade</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-19 21:29:58</sys_created_on>
+        <sys_db_object display_value="" name="m2m_sp_ng_pro_sp_widget">m2m_sp_ng_pro_sp_widget</sys_db_object>
+        <sys_id>35fc22af60a745929174a4bbe3e772e4</sys_id>
+        <sys_metadata>19ca8b1c3bfb7a50a707b7d643e45aad</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>spEllipsisTooltip.AC Catalog Item</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>m2m_sp_ng_pro_sp_widget_19ca8b1c3bfb7a50a707b7d643e45aad</sys_update_name>
+        <sys_update_version display_value="m2m_sp_ng_pro_sp_widget_19ca8b1c3bfb7a50a707b7d643e45aad">51ca8b1c3bfb7a50a707b7d643e45ab0</sys_update_version>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-19 21:29:58</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

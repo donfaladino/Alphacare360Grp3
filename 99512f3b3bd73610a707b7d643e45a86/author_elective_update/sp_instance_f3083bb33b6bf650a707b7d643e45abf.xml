@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_instance">
+    <sp_instance action="DELETE">
+        <active>true</active>
+        <class_name/>
+        <color>default</color>
+        <css/>
+        <glyph/>
+        <id/>
+        <order>3</order>
+        <roles/>
+        <short_description/>
+        <size>md</size>
+        <sp_column display_value="1">4d22dab73b63f650a707b7d643e45a57</sp_column>
+        <sp_widget display_value="AlphaCare Consent Button">1c9633b73b6bf650a707b7d643e45a03</sp_widget>
+        <sys_class_name>sp_instance</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-18 02:21:54</sys_created_on>
+        <sys_id>f3083bb33b6bf650a707b7d643e45abf</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_instance_f3083bb33b6bf650a707b7d643e45abf</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-20 23:17:30</sys_updated_on>
+        <title/>
+        <url/>
+        <widget_parameters/>
+    </sp_instance>
+    <sys_translated_text action="DELETE" query="documentkey=f3083bb33b6bf650a707b7d643e45abf"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sp_instance_f3083bb33b6bf650a707b7d643e45abf</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_instance"><sp_instance action="INSERT_OR_UPDATE"><active>true</active><class_name/><color>default</color><css/><glyph/><id/><order>3</order><roles/><short_description/><size>md</size><sp_column display_value="1">4d22dab73b63f650a707b7d643e45a57</sp_column><sp_widget display_value="AlphaCare Consent Button">1c9633b73b6bf650a707b7d643e45a03</sp_widget><sys_class_name>sp_instance</sys_class_name><sys_created_by>pedet</sys_created_by><sys_created_on>2026-03-18 02:21:54</sys_created_on><sys_id>f3083bb33b6bf650a707b7d643e45abf</sys_id><sys_mod_count>6</sys_mod_count><sys_name/><sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package><sys_policy/><sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope><sys_update_name>sp_instance_f3083bb33b6bf650a707b7d643e45abf</sys_update_name><sys_updated_by>pedet</sys_updated_by><sys_updated_on>2026-03-20 23:17:30</sys_updated_on><title/><url/><widget_parameters/></sp_instance><sys_translated_text action="delete_multiple" query="documentkey=f3083bb33b6bf650a707b7d643e45abf"/></record_update>]]></payload>
+        <payload_hash>-349297163</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>49e4f42f3ba77650a707b7d643e45a8a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-20 23:17:30</sys_created_on>
+        <sys_id>b79aaa343bfffa50a707b7d643e45a0e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d0d8a24c00000001</sys_recorded_at>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-20 23:17:30</sys_updated_on>
+        <type>Instance</type>
+        <update_guid>7f9aaa34dcfffa5022b6353236bb450d</update_guid>
+        <update_guid_history>7f9aaa34dcfffa5022b6353236bb450d:-349297163,55fd0da49677ba50daea7bad67ff5e26:-1150364524,4eca8da0a777ba50e3182f50c20bbcd4:-1951431885,5c0a01a0d077ba50b6931edcd8147a83:-1150364524,22f9cd604877ba50f9ec64c1a95941bc:-1951431885,cd390160f477ba507c12b48f15628b9b:-349297163,b3083ff7e16bf650b6a7dd3fdc985cc1:451770198</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="">87dae6343bfffa50a707b7d643e45a60</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-20 23:18:32</sys_created_on>
+        <sys_db_object display_value="" name="sp_instance">sp_instance</sys_db_object>
+        <sys_id>08f6cb5b48e54ba0a3f8f10adaf69589</sys_id>
+        <sys_metadata>f3083bb33b6bf650a707b7d643e45abf</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sp_instance_f3083bb33b6bf650a707b7d643e45abf</sys_update_name>
+        <sys_update_version display_value="sp_instance_f3083bb33b6bf650a707b7d643e45abf">b79aaa343bfffa50a707b7d643e45a0e</sys_update_version>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-20 23:18:32</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

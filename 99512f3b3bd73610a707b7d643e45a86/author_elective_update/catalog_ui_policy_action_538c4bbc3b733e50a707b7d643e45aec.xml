@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="catalog_ui_policy_action">
+    <catalog_ui_policy_action action="DELETE">
+        <catalog_item display_value="AlphaCare Patient Consent">a54e6efb3be3f650a707b7d643e45a99</catalog_item>
+        <catalog_variable>IO:85fbcb7c3b733e50a707b7d643e45ad1</catalog_variable>
+        <cleared>false</cleared>
+        <disabled>ignore</disabled>
+        <field/>
+        <field_message/>
+        <field_message_type>none</field_message_type>
+        <mandatory>true</mandatory>
+        <order>200</order>
+        <sys_class_name>catalog_ui_policy_action</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-21 01:45:54</sys_created_on>
+        <sys_id>538c4bbc3b733e50a707b7d643e45aec</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>gender_other</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>catalog_ui_policy_action_538c4bbc3b733e50a707b7d643e45aec</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-28 12:32:20</sys_updated_on>
+        <table/>
+        <ui_policy display_value="Show Gender Other Field">2c4c83bc3b733e50a707b7d643e45a05</ui_policy>
+        <value/>
+        <value_action>ignore</value_action>
+        <variable>gender_other</variable>
+        <variable_set/>
+        <visible>ignore</visible>
+    </catalog_ui_policy_action>
+    <sys_translated_text action="DELETE" query="documentkey=538c4bbc3b733e50a707b7d643e45aec"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>catalog_ui_policy_action_538c4bbc3b733e50a707b7d643e45aec</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="catalog_ui_policy_action"><catalog_ui_policy_action action="INSERT_OR_UPDATE"><catalog_item display_value="AlphaCare Patient Consent">a54e6efb3be3f650a707b7d643e45a99</catalog_item><catalog_variable>IO:85fbcb7c3b733e50a707b7d643e45ad1</catalog_variable><cleared>false</cleared><disabled>ignore</disabled><field/><field_message/><field_message_type>none</field_message_type><mandatory>true</mandatory><order>200</order><sys_class_name>catalog_ui_policy_action</sys_class_name><sys_created_by>pedet</sys_created_by><sys_created_on>2026-03-21 01:45:54</sys_created_on><sys_id>538c4bbc3b733e50a707b7d643e45aec</sys_id><sys_mod_count>3</sys_mod_count><sys_name>gender_other</sys_name><sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package><sys_policy/><sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope><sys_update_name>catalog_ui_policy_action_538c4bbc3b733e50a707b7d643e45aec</sys_update_name><sys_updated_by>pedet</sys_updated_by><sys_updated_on>2026-03-28 12:32:20</sys_updated_on><table/><ui_policy display_value="Show Gender Other Field">2c4c83bc3b733e50a707b7d643e45a05</ui_policy><value/><value_action>ignore</value_action><variable>gender_other</variable><variable_set/><visible>ignore</visible></catalog_ui_policy_action><sys_translated_text action="delete_multiple" query="documentkey=538c4bbc3b733e50a707b7d643e45aec"/></record_update>]]></payload>
+        <payload_hash>1542625401</payload_hash>
+        <record_name>gender_other</record_name>
+        <reverted_from/>
+        <source>707881413bfb3e50a707b7d643e45a69</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-28 12:32:20</sys_created_on>
+        <sys_id>1fa3a1973bf7f690a707b7d643e45a3d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d346e5bbf0000001</sys_recorded_at>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-28 12:32:20</sys_updated_on>
+        <type>Catalog UI Policy Action</type>
+        <update_guid>93a3a197eaf7f6909721727132b6a03d</update_guid>
+        <update_guid_history>93a3a197eaf7f6909721727132b6a03d:1542625401,ad2dcbfca3733e5060e2c7b3214f0d75:-534820360,560d87fc15733e50d8783ba6c282c0f8:1889416984,7d9ccbbc42733e50069a291a07525b17:-534820360</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="gender_other">b244ed973bf7f690a707b7d643e45a1d</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-28 12:35:02</sys_created_on>
+        <sys_db_object display_value="" name="catalog_ui_policy_action">catalog_ui_policy_action</sys_db_object>
+        <sys_id>8e2b3f7dd69540b78c11e350303d3361</sys_id>
+        <sys_metadata>538c4bbc3b733e50a707b7d643e45aec</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>gender_other</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>catalog_ui_policy_action_538c4bbc3b733e50a707b7d643e45aec</sys_update_name>
+        <sys_update_version display_value="catalog_ui_policy_action_538c4bbc3b733e50a707b7d643e45aec">1fa3a1973bf7f690a707b7d643e45a3d</sys_update_version>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-28 12:35:02</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

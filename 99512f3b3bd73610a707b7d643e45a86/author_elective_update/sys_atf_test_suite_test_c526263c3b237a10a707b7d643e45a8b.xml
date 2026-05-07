@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_test_suite_test">
+    <sys_atf_test_suite_test action="DELETE">
+        <abort_on_failure>false</abort_on_failure>
+        <order/>
+        <sys_class_name>sys_atf_test_suite_test</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-08 12:42:13</sys_created_on>
+        <sys_id>c526263c3b237a10a707b7d643e45a8b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>113524c9734123002728660c4cf6a707</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sys_atf_test_suite_test_c526263c3b237a10a707b7d643e45a8b</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-08 12:42:13</sys_updated_on>
+        <test display_value="PRB MGMT: Reanalyze Problem which is closed-Risk Accepted from state Root Cause Analysis">113524c9734123002728660c4cf6a707</test>
+        <test_suite display_value="AC360_Sprint1_TestSuite">c806623c3b237a10a707b7d643e45a8f</test_suite>
+    </sys_atf_test_suite_test>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sys_atf_test_suite_test_c526263c3b237a10a707b7d643e45a8b</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_test_suite_test"><sys_atf_test_suite_test action="INSERT_OR_UPDATE"><abort_on_failure>false</abort_on_failure><order/><sys_class_name>sys_atf_test_suite_test</sys_class_name><sys_created_by>pedet</sys_created_by><sys_created_on>2026-03-08 12:42:13</sys_created_on><sys_id>c526263c3b237a10a707b7d643e45a8b</sys_id><sys_mod_count>0</sys_mod_count><sys_name>113524c9734123002728660c4cf6a707</sys_name><sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package><sys_policy/><sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope><sys_update_name>sys_atf_test_suite_test_c526263c3b237a10a707b7d643e45a8b</sys_update_name><sys_updated_by>pedet</sys_updated_by><sys_updated_on>2026-03-08 12:42:13</sys_updated_on><test display_value="PRB MGMT: Reanalyze Problem which is closed-Risk Accepted from state Root Cause Analysis">113524c9734123002728660c4cf6a707</test><test_suite display_value="AC360_Sprint1_TestSuite">c806623c3b237a10a707b7d643e45a8f</test_suite></sys_atf_test_suite_test></record_update>]]></payload>
+        <payload_hash>684783128</payload_hash>
+        <record_name>113524c9734123002728660c4cf6a707</record_name>
+        <reverted_from/>
+        <source/>
+        <source_table>sys_upgrade_history</source_table>
+        <state>previous</state>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-10 18:33:45</sys_created_on>
+        <sys_id>4ac9ca2d3ba73e10a707b7d643e45aa0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19cd906c6ba0000001</sys_recorded_at>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-10 18:33:45</sys_updated_on>
+        <type>Test Suite Test</type>
+        <update_guid>0ac9ca2df5a73e1077e44b077781d0a0</update_guid>
+        <update_guid_history>0ac9ca2df5a73e1077e44b077781d0a0:684783128</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-10 18:33:45</sys_created_on>
+        <sys_db_object display_value="" name="sys_atf_test_suite_test">sys_atf_test_suite_test</sys_db_object>
+        <sys_id>897ce7d2d98541708a63f4cec7fd2459</sys_id>
+        <sys_metadata>c526263c3b237a10a707b7d643e45a8b</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>113524c9734123002728660c4cf6a707</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sys_atf_test_suite_test_c526263c3b237a10a707b7d643e45a8b</sys_update_name>
+        <sys_update_version display_value="sys_atf_test_suite_test_c526263c3b237a10a707b7d643e45a8b">4ac9ca2d3ba73e10a707b7d643e45aa0</sys_update_version>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-10 18:33:45</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

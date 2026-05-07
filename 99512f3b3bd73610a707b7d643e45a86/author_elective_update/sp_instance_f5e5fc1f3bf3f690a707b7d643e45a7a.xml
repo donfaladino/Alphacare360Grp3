@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_instance">
+    <sp_instance action="DELETE">
+        <active>true</active>
+        <class_name/>
+        <color>default</color>
+        <css/>
+        <glyph/>
+        <id/>
+        <order>5</order>
+        <roles/>
+        <short_description/>
+        <size>md</size>
+        <sp_column display_value="2">71e5fc1f3bf3f690a707b7d643e45a73</sp_column>
+        <sp_widget display_value="KB Most Viewed">7d903b52cb30020000f8d856634c9ce3</sp_widget>
+        <sys_class_name>sp_instance</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-28 09:12:21</sys_created_on>
+        <sys_id>f5e5fc1f3bf3f690a707b7d643e45a7a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>KB Top Viewed</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_instance_f5e5fc1f3bf3f690a707b7d643e45a7a</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-28 09:12:21</sys_updated_on>
+        <title>KB Top Viewed</title>
+        <url/>
+        <widget_parameters><![CDATA[{
+	"max_number": {
+		"value": null,
+		"displayValue": ""
+	},
+	"kb_category": {
+		"value": "",
+		"displayValue": ""
+	}
+}]]></widget_parameters>
+    </sp_instance>
+    <sys_translated_text action="DELETE" query="documentkey=f5e5fc1f3bf3f690a707b7d643e45a7a"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sp_instance_f5e5fc1f3bf3f690a707b7d643e45a7a</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sp_instance"&gt;&lt;sp_instance action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;class_name/&gt;&lt;color&gt;default&lt;/color&gt;&lt;css/&gt;&lt;glyph/&gt;&lt;id/&gt;&lt;order&gt;5&lt;/order&gt;&lt;roles/&gt;&lt;short_description/&gt;&lt;size&gt;md&lt;/size&gt;&lt;sp_column display_value="2"&gt;71e5fc1f3bf3f690a707b7d643e45a73&lt;/sp_column&gt;&lt;sp_widget display_value="KB Most Viewed"&gt;7d903b52cb30020000f8d856634c9ce3&lt;/sp_widget&gt;&lt;sys_class_name&gt;sp_instance&lt;/sys_class_name&gt;&lt;sys_created_by&gt;pedet&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-03-28 09:12:21&lt;/sys_created_on&gt;&lt;sys_id&gt;f5e5fc1f3bf3f690a707b7d643e45a7a&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;KB Top Viewed&lt;/sys_name&gt;&lt;sys_package display_value="AlphaCare 360" source="x_1942659_ac360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="AlphaCare 360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_scope&gt;&lt;sys_update_name&gt;sp_instance_f5e5fc1f3bf3f690a707b7d643e45a7a&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;pedet&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-03-28 09:12:21&lt;/sys_updated_on&gt;&lt;title&gt;KB Top Viewed&lt;/title&gt;&lt;url/&gt;&lt;widget_parameters&gt;&lt;![CDATA[{
+	"max_number": {
+		"value": null,
+		"displayValue": ""
+	},
+	"kb_category": {
+		"value": "",
+		"displayValue": ""
+	}
+}]]&gt;&lt;/widget_parameters&gt;&lt;/sp_instance&gt;&lt;sys_translated_text action="delete_multiple" query="documentkey=f5e5fc1f3bf3f690a707b7d643e45a7a"/&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>813486262</payload_hash>
+        <record_name>KB Top Viewed</record_name>
+        <reverted_from/>
+        <source>707881413bfb3e50a707b7d643e45a69</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-28 09:12:21</sys_created_on>
+        <sys_id>39e5fc1f3bf3f690a707b7d643e45a7c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d33b744a10000001</sys_recorded_at>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-28 09:12:21</sys_updated_on>
+        <type>Instance</type>
+        <update_guid>3de5fc1f51f3f69070f1e2146081317b</update_guid>
+        <update_guid_history>3de5fc1f51f3f69070f1e2146081317b:813486262</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="KB Top Viewed">8dfdf8973b37f690a707b7d643e45acf</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-28 09:47:32</sys_created_on>
+        <sys_db_object display_value="" name="sp_instance">sp_instance</sys_db_object>
+        <sys_id>300c4cb664d74d32b4061663597b7719</sys_id>
+        <sys_metadata>f5e5fc1f3bf3f690a707b7d643e45a7a</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>KB Top Viewed</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sp_instance_f5e5fc1f3bf3f690a707b7d643e45a7a</sys_update_name>
+        <sys_update_version display_value="sp_instance_f5e5fc1f3bf3f690a707b7d643e45a7a">39e5fc1f3bf3f690a707b7d643e45a7c</sys_update_version>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-28 09:47:32</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

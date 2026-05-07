@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="DELETE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_1942659_ac360.BillingUtils</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>BillingUtils</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var BillingUtils = Class.create();
+BillingUtils.prototype = Object.extendsObject(AbstractAjaxProcessor, {
+
+    getPatientFromAppointment: function() {
+        var appointmentSysId = this.getParameter('sysparm_appointment_id');
+
+        var patientSysId = '';
+        var patientName = '';
+
+        if (appointmentSysId) {
+            var gr = new GlideRecord('x_1942659_ac360_appointment');
+            if (gr.get(appointmentSysId)) {
+                patientSysId = gr.getValue('patient') || '';
+                patientName = gr.getDisplayValue('patient') || '';
+            }
+        }
+
+        this.setAnswer(patientSysId + '||' + patientName);
+    },
+
+    type: 'BillingUtils'
+});]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-04-13 17:39:53</sys_created_on>
+        <sys_id>7f4345e43b9c0b10a707b7d643e45a0a</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>BillingUtils</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sys_script_include_7f4345e43b9c0b10a707b7d643e45a0a</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-04-13 17:52:36</sys_updated_on>
+    </sys_script_include>
+    <sys_es_latest_script action="DELETE">
+        <id>7f4345e43b9c0b10a707b7d643e45a0a</id>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-04-13 17:39:52</sys_created_on>
+        <sys_id>808341e43b9c0b10a707b7d643e45a29</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-04-13 17:39:52</sys_updated_on>
+        <table>sys_script_include</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sys_script_include_7f4345e43b9c0b10a707b7d643e45a0a</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_script_include"&gt;&lt;sys_script_include action="INSERT_OR_UPDATE"&gt;&lt;access&gt;public&lt;/access&gt;&lt;active&gt;true&lt;/active&gt;&lt;api_name&gt;x_1942659_ac360.BillingUtils&lt;/api_name&gt;&lt;caller_access/&gt;&lt;client_callable&gt;false&lt;/client_callable&gt;&lt;description/&gt;&lt;mobile_callable&gt;false&lt;/mobile_callable&gt;&lt;name&gt;BillingUtils&lt;/name&gt;&lt;sandbox_callable&gt;false&lt;/sandbox_callable&gt;&lt;script&gt;&lt;![CDATA[var BillingUtils = Class.create();
+BillingUtils.prototype = Object.extendsObject(AbstractAjaxProcessor, {
+
+    getPatientFromAppointment: function() {
+        var appointmentSysId = this.getParameter('sysparm_appointment_id');
+
+        var patientSysId = '';
+        var patientName = '';
+
+        if (appointmentSysId) {
+            var gr = new GlideRecord('x_1942659_ac360_appointment');
+            if (gr.get(appointmentSysId)) {
+                patientSysId = gr.getValue('patient') || '';
+                patientName = gr.getDisplayValue('patient') || '';
+            }
+        }
+
+        this.setAnswer(patientSysId + '||' + patientName);
+    },
+
+    type: 'BillingUtils'
+});]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script_include&lt;/sys_class_name&gt;&lt;sys_created_by&gt;pedet&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-04-13 17:39:53&lt;/sys_created_on&gt;&lt;sys_id&gt;7f4345e43b9c0b10a707b7d643e45a0a&lt;/sys_id&gt;&lt;sys_mod_count&gt;2&lt;/sys_mod_count&gt;&lt;sys_name&gt;BillingUtils&lt;/sys_name&gt;&lt;sys_package display_value="AlphaCare 360" source="x_1942659_ac360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_package&gt;&lt;sys_policy&gt;read&lt;/sys_policy&gt;&lt;sys_scope display_value="AlphaCare 360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_include_7f4345e43b9c0b10a707b7d643e45a0a&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;pedet&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-04-13 17:52:36&lt;/sys_updated_on&gt;&lt;/sys_script_include&gt;&lt;sys_es_latest_script action="INSERT_OR_UPDATE"&gt;&lt;id&gt;7f4345e43b9c0b10a707b7d643e45a0a&lt;/id&gt;&lt;sys_created_by&gt;pedet&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-04-13 17:39:52&lt;/sys_created_on&gt;&lt;sys_id&gt;808341e43b9c0b10a707b7d643e45a29&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_updated_by&gt;pedet&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-04-13 17:39:52&lt;/sys_updated_on&gt;&lt;table&gt;sys_script_include&lt;/table&gt;&lt;use_es_latest&gt;true&lt;/use_es_latest&gt;&lt;/sys_es_latest_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>1175947513</payload_hash>
+        <record_name>BillingUtils</record_name>
+        <reverted_from/>
+        <source>707881413bfb3e50a707b7d643e45a69</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-04-13 17:52:36</sys_created_on>
+        <sys_id>ea668d283b9c0b10a707b7d643e45aff</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d87f9505a0000001</sys_recorded_at>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-04-13 17:52:36</sys_updated_on>
+        <type>Script Include</type>
+        <update_guid>62668d28d49c0b10efaf0b56bdfb95ff</update_guid>
+        <update_guid_history>62668d28d49c0b10efaf0b56bdfb95ff:1175947513,1f7501a8899c0b1006cd1f580f654746:-1450799450,908345e43e9c0b10786668a9ca553dec:-1813489671</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-04-13 17:59:52</sys_created_on>
+        <sys_db_object display_value="" name="sys_script_include">sys_script_include</sys_db_object>
+        <sys_id>0b32c1cc07b94fd4979b6e05b6e1c6e4</sys_id>
+        <sys_metadata>7f4345e43b9c0b10a707b7d643e45a0a</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>BillingUtils</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent/>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sys_script_include_7f4345e43b9c0b10a707b7d643e45a0a</sys_update_name>
+        <sys_update_version display_value="sys_script_include_7f4345e43b9c0b10a707b7d643e45a0a">ea668d283b9c0b10a707b7d643e45aff</sys_update_version>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-04-13 17:59:52</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

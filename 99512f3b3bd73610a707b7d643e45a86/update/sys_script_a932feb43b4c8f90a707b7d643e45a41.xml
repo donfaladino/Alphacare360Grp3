@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_1942659_ac360_appointment</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition table="x_1942659_ac360_appointment">appointment_status=Scheduled^EQ<item display_value="Scheduled" endquery="false" field="appointment_status" goto="false" newquery="false" operator="=" or="false" value="Scheduled"/>
+            <item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
+        </filter_condition>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>AC360 - Appointment Confirmation Emails</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous) {
+
+    try {
+        // ── PATIENT DETAILS ──────────────────────────────────────────
+        var patientGR = new GlideRecord('x_1942659_ac360_patient');
+        patientGR.get(current.getValue('patient'));
+
+        var patientEmail = patientGR.getValue('email_address');
+        var patientName  = patientGR.getDisplayValue('patient_name') || 'Patient';
+
+        // ── PROVIDER DETAILS ─────────────────────────────────────────
+        var providerGR = new GlideRecord('x_1942659_ac360_provider');
+        providerGR.get(current.getValue('assigned_to'));
+
+        var providerEmail      = providerGR.getValue('email');
+        var providerName       = providerGR.getDisplayValue('provider_name') || 'Doctor';
+        var providerSpeciality = providerGR.getValue('speciality') || 'General';
+
+        // ── APPOINTMENT DETAILS ──────────────────────────────────────
+        var apptDate   = current.getDisplayValue('appointment_date') || 'TBD';
+        var apptTime   = current.getDisplayValue('appointment_time') || '';
+        var apptRef    = current.getValue('number') || current.getValue('sys_id');
+        var apptStatus = current.getDisplayValue('appointment_status') || 'Scheduled';
+
+        // ── HTML EMAIL BUILDER ───────────────────────────────────────
+        function buildPatientHTML(name, ref, doctor, speciality, date, time, status) {
+            return '<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body style="margin:0;padding:0;background:#f4f6f9;font-family:Arial,sans-serif;">'
+                + '<table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f9;padding:30px 0;">'
+                + '<tr><td align="center">'
+                + '<table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.08);">'
+
+                // ── HEADER ──
+                + '<tr><td style="background:#000088;padding:30px 40px;">'
+                + '<table width="100%" cellpadding="0" cellspacing="0">'
+                + '<tr>'
+                + '<td><span style="color:#ffffff;font-size:22px;font-weight:bold;letter-spacing:1px;">AMAZON HOSPITAL</span><br>'
+                + '<span style="color:#a0a8d0;font-size:13px;">AlphaCare 360 Patient Portal</span></td>'
+                + '<td align="right"><span style="color:#ffffff;font-size:28px;">&#10084;</span></td>'
+                + '</tr></table>'
+                + '</td></tr>'
+
+                // ── BANNER ──
+                + '<tr><td style="background:#000066;padding:20px 40px;">'
+                + '<p style="margin:0;color:#ffffff;font-size:18px;font-weight:bold;">YOUR HEALTH, OUR MISSION</p>'
+                + '<p style="margin:4px 0 0;color:#a0a8d0;font-size:13px;">Appointment Confirmation</p>'
+                + '</td></tr>'
+
+                // ── BODY ──
+                + '<tr><td style="padding:36px 40px;">'
+                + '<p style="margin:0 0 8px;font-size:15px;color:#333333;">Dear <strong>' + name + '</strong>,</p>'
+                + '<p style="margin:0 0 24px;font-size:14px;color:#555555;line-height:1.6;">Your appointment has been successfully confirmed at Amazon Hospital. Please find your appointment details below.</p>'
+
+                // ── DETAILS CARD ──
+                + '<table width="100%" cellpadding="0" cellspacing="0" style="background:#f0f4ff;border-radius:8px;border-left:4px solid #000088;margin-bottom:24px;">'
+                + '<tr><td style="padding:20px 24px;">'
+                + '<p style="margin:0 0 14px;font-size:13px;font-weight:bold;color:#000088;text-transform:uppercase;letter-spacing:1px;">Appointment Details</p>'
+                + '<table width="100%" cellpadding="6" cellspacing="0" style="font-size:14px;color:#333333;">'
+                + '<tr><td style="color:#777777;width:140px;">Reference No</td><td><strong>' + ref + '</strong></td></tr>'
+                + '<tr><td style="color:#777777;">Doctor</td><td><strong>' + doctor + '</strong></td></tr>'
+                + '<tr><td style="color:#777777;">Speciality</td><td>' + speciality + '</td></tr>'
+                + '<tr><td style="color:#777777;">Date</td><td>' + date + '</td></tr>'
+                + '<tr><td style="color:#777777;">Time</td><td>' + time + '</td></tr>'
+                + '<tr><td style="color:#777777;">Status</td><td><span style="background:#e6f4ea;color:#2e7d32;padding:2px 10px;border-radius:12px;font-size:13px;">' + status + '</span></td></tr>'
+                + '</table>'
+                + '</td></tr></table>'
+
+                // ── NOTICE ──
+                + '<table width="100%" cellpadding="0" cellspacing="0" style="background:#fff8e1;border-radius:8px;margin-bottom:24px;">'
+                + '<tr><td style="padding:16px 20px;">'
+                + '<p style="margin:0;font-size:13px;color:#7a5800;">&#9888;&nbsp; Please arrive <strong>10 minutes</strong> before your scheduled time. Bring a valid ID and any previous medical records if applicable.</p>'
+                + '</td></tr></table>'
+
+                + '<p style="margin:0;font-size:13px;color:#777777;">For enquiries, contact us at <a href="mailto:support@amazonhospital.com" style="color:#000088;">support@amazonhospital.com</a></p>'
+                + '</td></tr>'
+
+                // ── FOOTER ──
+                + '<tr><td style="background:#000088;padding:20px 40px;">'
+                + '<table width="100%" cellpadding="0" cellspacing="0">'
+                + '<tr>'
+                + '<td style="color:#a0a8d0;font-size:12px;">Warm regards,<br><strong style="color:#ffffff;">Amazon Hospital – AlphaCare 360 Team</strong></td>'
+                + '<td align="right" style="color:#a0a8d0;font-size:11px;">Caring for your community</td>'
+                + '</tr></table>'
+                + '</td></tr>'
+
+                + '</table>'
+                + '</td></tr></table>'
+                + '</body></html>';
+        }
+
+        function buildProviderHTML(name, ref, patient, date, time, status) {
+            return '<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body style="margin:0;padding:0;background:#f4f6f9;font-family:Arial,sans-serif;">'
+                + '<table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f9;padding:30px 0;">'
+                + '<tr><td align="center">'
+                + '<table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.08);">'
+
+                // ── HEADER ──
+                + '<tr><td style="background:#000088;padding:30px 40px;">'
+                + '<table width="100%" cellpadding="0" cellspacing="0">'
+                + '<tr>'
+                + '<td><span style="color:#ffffff;font-size:22px;font-weight:bold;letter-spacing:1px;">AMAZON HOSPITAL</span><br>'
+                + '<span style="color:#a0a8d0;font-size:13px;">AlphaCare 360 Provider Portal</span></td>'
+                + '<td align="right"><span style="color:#ffffff;font-size:28px;">&#128203;</span></td>'
+                + '</tr></table>'
+                + '</td></tr>'
+
+                // ── BANNER ──
+                + '<tr><td style="background:#000066;padding:20px 40px;">'
+                + '<p style="margin:0;color:#ffffff;font-size:18px;font-weight:bold;">NEW APPOINTMENT SCHEDULED</p>'
+                + '<p style="margin:4px 0 0;color:#a0a8d0;font-size:13px;">Provider Notification</p>'
+                + '</td></tr>'
+
+                // ── BODY ──
+                + '<tr><td style="padding:36px 40px;">'
+                + '<p style="margin:0 0 8px;font-size:15px;color:#333333;">Dear <strong>Dr. ' + name + '</strong>,</p>'
+                + '<p style="margin:0 0 24px;font-size:14px;color:#555555;line-height:1.6;">A new appointment has been scheduled with you at Amazon Hospital. Please find the details below.</p>'
+
+                // ── DETAILS CARD ──
+                + '<table width="100%" cellpadding="0" cellspacing="0" style="background:#f0f4ff;border-radius:8px;border-left:4px solid #000088;margin-bottom:24px;">'
+                + '<tr><td style="padding:20px 24px;">'
+                + '<p style="margin:0 0 14px;font-size:13px;font-weight:bold;color:#000088;text-transform:uppercase;letter-spacing:1px;">Appointment Details</p>'
+                + '<table width="100%" cellpadding="6" cellspacing="0" style="font-size:14px;color:#333333;">'
+                + '<tr><td style="color:#777777;width:140px;">Reference No</td><td><strong>' + ref + '</strong></td></tr>'
+                + '<tr><td style="color:#777777;">Patient</td><td><strong>' + patient + '</strong></td></tr>'
+                + '<tr><td style="color:#777777;">Date</td><td>' + date + '</td></tr>'
+                + '<tr><td style="color:#777777;">Time</td><td>' + time + '</td></tr>'
+                + '<tr><td style="color:#777777;">Status</td><td><span style="background:#e6f4ea;color:#2e7d32;padding:2px 10px;border-radius:12px;font-size:13px;">' + status + '</span></td></tr>'
+                + '</table>'
+                + '</td></tr></table>'
+
+                + '<p style="margin:0 0 8px;font-size:13px;color:#555555;">Please log in to <strong>AlphaCare 360</strong> to review the full patient details and prepare for the appointment.</p>'
+                + '<p style="margin:0;font-size:13px;color:#777777;">For enquiries, contact us at <a href="mailto:admin@amazonhospital.com" style="color:#000088;">admin@amazonhospital.com</a></p>'
+                + '</td></tr>'
+
+                // ── FOOTER ──
+                + '<tr><td style="background:#000088;padding:20px 40px;">'
+                + '<table width="100%" cellpadding="0" cellspacing="0">'
+                + '<tr>'
+                + '<td style="color:#a0a8d0;font-size:12px;">Regards,<br><strong style="color:#ffffff;">Amazon Hospital – AlphaCare 360 Team</strong></td>'
+                + '<td align="right" style="color:#a0a8d0;font-size:11px;">Caring for your community</td>'
+                + '</tr></table>'
+                + '</td></tr>'
+
+                + '</table>'
+                + '</td></tr></table>'
+                + '</body></html>';
+        }
+
+        // ── SEND EMAIL FUNCTION ──────────────────────────────────────
+        function sendMail(toEmail, subject, htmlBody) {
+            var email = new GlideRecord('sys_email');
+            email.initialize();
+            email.setValue('type', 'send');
+            email.setValue('recipients', toEmail);
+            email.setValue('subject', subject);
+            email.setValue('body', htmlBody);
+            email.setValue('content_type', 'text/html');
+            email.insert();
+        }
+
+        // ── EMAIL TO PATIENT ─────────────────────────────────────────
+        if (patientEmail) {
+            sendMail(
+                patientEmail,
+                'Appointment Confirmed - AlphaCare 360',
+                buildPatientHTML(patientName, apptRef, providerName, providerSpeciality, apptDate, apptTime, apptStatus)
+            );
+            gs.info('AC360: Confirmation email queued for patient - ' + patientEmail);
+        } else {
+            gs.warn('AC360: Patient email missing for record ' + apptRef);
+        }
+
+        // ── EMAIL TO PROVIDER ────────────────────────────────────────
+        if (providerEmail) {
+            sendMail(
+                providerEmail,
+                'New Appointment Scheduled - AlphaCare 360',
+                buildProviderHTML(providerName, apptRef, patientName, apptDate, apptTime, apptStatus)
+            );
+            gs.info('AC360: Confirmation email queued for provider - ' + providerEmail);
+        } else {
+            gs.warn('AC360: Provider email missing for record ' + apptRef);
+        }
+
+    } catch (e) {
+        gs.error('AC360: Email notification failed - ' + e.message);
+    }
+
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-04-02 10:19:14</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>a932feb43b4c8f90a707b7d643e45a41</sys_id>
+        <sys_mod_count>10</sys_mod_count>
+        <sys_name>AC360 - Appointment Confirmation Emails</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sys_script_a932feb43b4c8f90a707b7d643e45a41</sys_update_name>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-04-02 11:28:23</sys_updated_on>
+        <template/>
+        <when>async_always</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=a932feb43b4c8f90a707b7d643e45a41"/>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>a932feb43b4c8f90a707b7d643e45a41</id>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-04-02 10:19:14</sys_created_on>
+        <sys_id>9e25feb43b4c8f90a707b7d643e45aa1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-04-02 10:19:14</sys_updated_on>
+        <table>sys_script</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

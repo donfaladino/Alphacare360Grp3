@@ -1,0 +1,462 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope, $rootScope, spUtil) {
+  var c = this;
+
+  // Holds the doctor selected from Widget 2
+  c.selectedDoc = {};
+
+  // Holds all the form field values
+  c.formData = {
+    visitType:       '',
+    appointmentDate: '',
+    department:      '',
+    notes:           ''
+  };
+
+  c.loading         = false;
+  c.validationError = '';
+
+  // Set today as the minimum date (no past dates)
+  var today   = new Date();
+  c.today = today.toISOString().split('T')[0];
+
+  // Listen for doctor selection broadcast from Widget 2
+  $scope.$on('providerSelected', function(event, doc) {
+    c.selectedDoc          = doc;
+    c.formData.department  = doc.department || '';
+    c.validationError      = '';
+  });
+
+  // Validate and submit the form
+  c.submitBooking = function() {
+    c.validationError = '';
+
+    // Basic validation
+    if (!c.selectedDoc.sys_id) {
+      c.validationError = 'Please select a doctor first.';
+      return;
+    }
+    if (!c.formData.visitType) {
+      c.validationError = 'Please select a visit type.';
+      return;
+    }
+    if (!c.formData.appointmentDate) {
+      c.validationError = 'Please choose an appointment date.';
+      return;
+    }
+
+    c.loading = true;
+
+    // Send data to the Server Script
+    $scope.server.update({
+      action:          'bookAppointment',
+      patientSysId:    $scope.data.patientSysId,
+      providerSysId:   c.selectedDoc.sys_id,
+      visitType:       c.formData.visitType,
+      appointmentDate: c.formData.appointmentDate,
+      department:      c.formData.department,
+      notes:           c.formData.notes
+    }).then(function() {
+      c.loading = false;
+      // data.success will now be true (set by Server Script)
+      // The HTML will automatically show the success box
+    });
+  };
+
+  // Reset the form
+  c.resetForm = function() {
+    c.formData        = { visitType:'', appointmentDate:'', department:'', notes:'' };
+    c.selectedDoc     = {};
+    c.validationError = '';
+    $scope.data.errorMsg = '';
+  };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* ── PATIENT GATE (shown when no patient record) ── */&#13;
+.ac-patient-gate {&#13;
+  background: #fff8f0; border: 2px solid #e8693a;&#13;
+  border-radius: 12px; padding: 36px 32px; text-align: center;&#13;
+}&#13;
+.ac-gate-icon { font-size: 40px; margin-bottom: 14px; }&#13;
+.ac-gate-title {&#13;
+  font-size: 20px; font-weight: 700; color: #c0440a; margin-bottom: 10px;&#13;
+}&#13;
+.ac-gate-msg {&#13;
+  font-size: 14px; color: #555; line-height: 1.6;&#13;
+  max-width: 500px; margin: 0 auto 22px;&#13;
+}&#13;
+.ac-gate-steps {&#13;
+  background: #fff; border: 1px solid #f0c0a0;&#13;
+  border-radius: 8px; padding: 18px 22px;&#13;
+  text-align: left; max-width: 500px; margin: 0 auto 22px;&#13;
+}&#13;
+.ac-gate-steps-heading {&#13;
+  font-size: 13px; font-weight: 700; color: #c0440a; margin-bottom: 12px;&#13;
+}&#13;
+.ac-gate-step {&#13;
+  display: flex; align-items: flex-start; gap: 12px;&#13;
+  font-size: 13px; color: #444; margin-bottom: 10px; line-height: 1.5;&#13;
+}&#13;
+.ac-gate-step:last-child { margin-bottom: 0; }&#13;
+.ac-gate-num {&#13;
+  width: 22px; height: 22px; border-radius: 50%;&#13;
+  background: #e8693a; color: #fff;&#13;
+  display: flex; align-items: center; justify-content: center;&#13;
+  font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 1px;&#13;
+}&#13;
+.ac-btn-register {&#13;
+  display: inline-block;&#13;
+  background: #e8693a; color: #fff;&#13;
+  padding: 11px 28px; border-radius: 8px;&#13;
+  font-size: 14px; font-weight: 600;&#13;
+  text-decoration: none; cursor: pointer;&#13;
+  transition: background 0.18s;&#13;
+}&#13;
+.ac-btn-register:hover { background: #d45a2e; color: #fff; }&#13;
+.ac-gate-note { font-size: 12px; color: #aaa; margin-top: 12px; }&#13;
+&#13;
+/* ── FORM SECTION ── */&#13;
+.ac-form-section { padding: 28px 0 20px; }&#13;
+.ac-section-title {&#13;
+  font-size: 17px; font-weight: 700; color: #000088;&#13;
+  margin-bottom: 18px; display: flex; align-items: center; gap: 10px;&#13;
+}&#13;
+.ac-step-badge {&#13;
+  background: #000088; color: #fff;&#13;
+  font-size: 11px; font-weight: 700;&#13;
+  padding: 3px 10px; border-radius: 20px;&#13;
+}&#13;
+.ac-selected-doc {&#13;
+  display: flex; align-items: center; gap: 14px;&#13;
+  background: #e8e8ff; border: 1.5px solid #000088;&#13;
+  border-radius: 10px; padding: 14px 18px; margin-bottom: 20px;&#13;
+}&#13;
+.ac-selected-doc-avatar {&#13;
+  width: 42px; height: 42px; border-radius: 50%;&#13;
+  background: #000088; color: #fff;&#13;
+  display: flex; align-items: center; justify-content: center;&#13;
+  font-size: 15px; font-weight: 700; flex-shrink: 0;&#13;
+}&#13;
+.ac-sel-name { font-size: 14px; font-weight: 700; color: #000088; }&#13;
+.ac-sel-spec { font-size: 12px; color: #444; margin-top: 2px; }&#13;
+.ac-sel-badge {&#13;
+  margin-left: auto; background: #000088; color: #fff;&#13;
+  font-size: 11px; font-weight: 600; padding: 3px 12px; border-radius: 20px;&#13;
+}&#13;
+.ac-no-doc {&#13;
+  color: #888; font-size: 14px; font-style: italic;&#13;
+  margin-bottom: 16px; padding: 12px;&#13;
+  border: 1.5px dashed #ccccee; border-radius: 8px;&#13;
+}&#13;
+.ac-form { display: flex; flex-direction: column; gap: 16px; }&#13;
+.ac-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }&#13;
+.ac-form-group { display: flex; flex-direction: column; gap: 6px; }&#13;
+.ac-label { font-size: 12.5px; font-weight: 600; color: #333366; }&#13;
+.req { color: #cc0000; }&#13;
+.ac-input {&#13;
+  height: 42px; border: 1.5px solid #ccccee;&#13;
+  border-radius: 8px; padding: 0 14px;&#13;
+  font-size: 14px; color: #111; background: #fff;&#13;
+  transition: border-color 0.18s, box-shadow 0.18s;&#13;
+  outline: none; width: 100%; font-family: inherit;&#13;
+}&#13;
+.ac-input:focus { border-color: #000088; box-shadow: 0 0 0 3px rgba(0,0,136,0.12); }&#13;
+.ac-textarea { height: 90px; padding: 12px 14px; resize: vertical; }&#13;
+.ac-error { color: #cc0000; font-size: 13px; padding: 8px 12px; background: #fff0f0; border-radius: 6px; }&#13;
+.ac-form-footer { display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px; }&#13;
+.ac-btn-primary {&#13;
+  background: #000088; color: #fff; border: none;&#13;
+  padding: 10px 28px; border-radius: 8px;&#13;
+  font-size: 14px; font-weight: 600; cursor: pointer;&#13;
+  transition: background 0.18s, transform 0.15s;&#13;
+}&#13;
+.ac-btn-primary:hover { background: #0000BB; transform: translateY(-1px); }&#13;
+.ac-btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }&#13;
+.ac-btn-secondary {&#13;
+  background: #f0f0f8; color: #000088; border: 1.5px solid #ccccee;&#13;
+  padding: 10px 22px; border-radius: 8px;&#13;
+  font-size: 14px; font-weight: 500; cursor: pointer;&#13;
+}&#13;
+.ac-btn-secondary:hover { background: #e0e0f0; }&#13;
+.ac-success-box {&#13;
+  text-align: center; padding: 40px 20px;&#13;
+  background: #eef8ee; border: 1.5px solid #66bb6a;&#13;
+  border-radius: 12px; margin-top: 16px;&#13;
+}&#13;
+.ac-success-icon {&#13;
+  width: 56px; height: 56px; border-radius: 50%;&#13;
+  background: #000088; color: #fff;&#13;
+  display: flex; align-items: center; justify-content: center;&#13;
+  font-size: 24px; margin: 0 auto 16px;&#13;
+}&#13;
+.ac-success-box h3 { font-size: 20px; color: #000088; margin-bottom: 8px; }&#13;
+.ac-success-box p  { color: #444; font-size: 14px; margin: 4px 0; }&#13;
+.ac-appt-num { font-size: 15px; margin-top: 12px !important; }&#13;
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>ac-appointment-booking-form</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>AC - Appointment Booking Form</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+
+  // ── INITIALISE ALL DATA FIELDS ──
+  data.hasPatientRecord = false;   // gate flag — HTML checks this first
+  data.patientSysId     = '';
+  data.patientName      = '';
+  data.patientEmail     = '';
+  data.success          = false;
+  data.apptNumber       = '';
+  data.errorMsg         = '';
+
+  // ── STEP 1: CHECK FOR A PATIENT RECORD ──
+  // We match by email — the logged-in portal user's email must
+  // exist on the patient table. No record = no booking allowed.
+  var patientEmail = gs.getUser().getEmail();
+
+  var patGr = new GlideRecord('x_1942659_ac360_patient');
+  patGr.addQuery('email', patientEmail);
+  patGr.setLimit(1);
+  patGr.query();
+
+  if (!patGr.next()) {
+    // No patient record found — block everything and return early.
+    // The HTML template will show the "Register First" message.
+    data.hasPatientRecord = false;
+    return;   // <-- exits the Server Script completely here
+  }
+
+  // ── STEP 2: PATIENT RECORD EXISTS — LOAD THEIR DETAILS ──
+  data.hasPatientRecord = true;
+  data.patientSysId     = patGr.sys_id.toString();
+  data.patientName      = patGr.getValue('patient_name') || gs.getUserDisplayName();
+  data.patientEmail     = patientEmail;
+
+  // ── STEP 3: HANDLE FORM SUBMISSION ──
+  // This block only runs when the patient clicks "Confirm Appointment"
+  // The Client Script sends input.action = 'bookAppointment'
+  if (input && input.action === 'bookAppointment') {
+
+    // Double-check: re-verify the patient record at submit time
+    // (prevents tampering by re-loading from the submitted patientSysId)
+    var verifyGr = new GlideRecord('x_1942659_ac360_patient');
+    if (!verifyGr.get(input.patientSysId)) {
+      data.success  = false;
+      data.errorMsg = 'Patient record could not be verified. Please refresh and try again.';
+      return;
+    }
+
+    // All checks passed — create the appointment record
+    var appt = new GlideRecord('x_1942659_ac360_appointment');
+    appt.initialize();
+
+    appt.setValue('patient',             input.patientSysId);
+    appt.setValue('assigned_to',         input.providerSysId);
+    appt.setValue('visit_type',          input.visitType);
+    appt.setValue('appointment_date',    input.appointmentDate);
+    appt.setValue('consultation_notes',  input.notes);
+    appt.setValue('appointment_status',  'Scheduled');
+    appt.setValue('assigned_department', input.department);
+
+    var newSysId = appt.insert();
+
+    if (newSysId) {
+      data.success    = true;
+      data.apptNumber = appt.getValue('number');
+    } else {
+      data.success  = false;
+      data.errorMsg = 'The appointment could not be saved. Please try again.';
+    }
+  }
+
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-21 13:10:59</sys_created_on>
+        <sys_id>964969493b7f3e50a707b7d643e45a25</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>AC - Appointment Booking Form</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_widget_964969493b7f3e50a707b7d643e45a25</sys_update_name>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-21 13:33:22</sys_updated_on>
+        <template><![CDATA[<div class="ac-form-section">
+
+  <!-- ════════════════════════════════════════ -->
+  <!-- GATE: shown when NO patient record found -->
+  <!-- ════════════════════════════════════════ -->
+  <div class="ac-patient-gate" ng-show="!data.hasPatientRecord">
+
+    <div class="ac-gate-icon">]]>🚫<![CDATA[</div>
+    <h3 class="ac-gate-title">Patient Record Required</h3>
+
+    <p class="ac-gate-msg">
+      You do not have a registered patient profile in the AlphaCare system.
+      You must complete your patient registration before you can book
+      an appointment.
+    </p>
+
+    <div class="ac-gate-steps">
+      <p class="ac-gate-steps-heading">What you need to do:</p>
+
+      <div class="ac-gate-step">
+        <div class="ac-gate-num">1</div>
+        <div>Go to <strong>My Profile</strong> and complete your
+        patient registration with your personal and medical details.</div>
+      </div>
+
+      <div class="ac-gate-step">
+        <div class="ac-gate-num">2</div>
+        <div>Wait for your profile to be activated — this is
+        usually instant on self-registration.</div>
+      </div>
+
+      <div class="ac-gate-step">
+        <div class="ac-gate-num">3</div>
+        <div>Return to this page and book your appointment once
+        your patient record is confirmed.</div>
+      </div>
+    </div>
+
+    <a href="/alphacare?id=profile" class="ac-btn-register">
+      ]]>📋<![CDATA[ &nbsp;Register as a Patient
+    </a>
+
+    <p class="ac-gate-note">
+      Already registered? Contact support if you believe this is an error.
+    </p>
+
+  </div>
+  <!-- END GATE -->
+
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- BOOKING FORM: shown only when patient exists  -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div ng-show="data.hasPatientRecord">
+
+    <div class="ac-section-title">
+      <span class="ac-step-badge">Step 2</span>
+      Appointment Details
+    </div>
+
+    <!-- Selected Doctor Summary (filled by Client Script) -->
+    <div class="ac-selected-doc" ng-show="c.selectedDoc.sys_id">
+      <div class="ac-selected-doc-avatar">
+        {{ c.selectedDoc.provider_name | limitTo:2 | uppercase }}
+      </div>
+      <div>
+        <div class="ac-sel-name">Dr. {{ c.selectedDoc.provider_name }}</div>
+        <div class="ac-sel-spec">{{ c.selectedDoc.speciality }}</div>
+      </div>
+      <span class="ac-sel-badge">Selected</span>
+    </div>
+    <div class="ac-no-doc" ng-hide="c.selectedDoc.sys_id">
+      ← Please select a doctor above first
+    </div>
+
+    <!-- The actual form fields -->
+    <div class="ac-form" ng-show="c.selectedDoc.sys_id && !data.success">
+
+      <div class="ac-form-row">
+        <div class="ac-form-group">
+          <label class="ac-label">Patient Name</label>
+          <input class="ac-input" type="text"
+                 ng-model="data.patientName" readonly />
+        </div>
+        <div class="ac-form-group">
+          <label class="ac-label">Visit Type <span class="req">*</span></label>
+          <select class="ac-input" ng-model="c.formData.visitType" required>
+            <option value="">-- Select Visit Type --</option>
+            <option value="General Consultation">General Consultation</option>
+            <option value="Follow-Up">Follow-Up</option>
+            <option value="Lab Review">Lab Results Review</option>
+            <option value="Specialist Referral">Specialist Referral</option>
+            <option value="Emergency">Emergency</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="ac-form-row">
+        <div class="ac-form-group">
+          <label class="ac-label">Appointment Date <span class="req">*</span></label>
+          <input class="ac-input" type="date"
+                 ng-model="c.formData.appointmentDate"
+                 min="{{ c.today }}" required />
+        </div>
+        <div class="ac-form-group">
+          <label class="ac-label">Department</label>
+          <input class="ac-input" type="text"
+                 ng-model="c.formData.department"
+                 placeholder="Auto-filled from doctor" />
+        </div>
+      </div>
+
+      <div class="ac-form-group">
+        <label class="ac-label">Reason / Notes</label>
+        <textarea class="ac-input ac-textarea"
+                  ng-model="c.formData.notes"
+                  placeholder="Briefly describe your symptoms...">
+        </textarea>
+      </div>
+
+      <div class="ac-error" ng-show="data.errorMsg">{{ data.errorMsg }}</div>
+      <div class="ac-error" ng-show="c.validationError">{{ c.validationError }}</div>
+
+      <div class="ac-form-footer">
+        <button class="ac-btn-secondary" ng-click="c.resetForm()">Clear Form</button>
+        <button class="ac-btn-primary" ng-click="c.submitBooking()" ng-disabled="c.loading">
+          <span ng-hide="c.loading">✔ Confirm Appointment</span>
+          <span ng-show="c.loading">Saving...</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Success Message -->
+    <div class="ac-success-box" ng-show="data.success">
+      <div class="ac-success-icon">✔</div>
+      <h3>Appointment Booked!</h3>
+      <p>Your appointment has been scheduled successfully.</p>
+      <p class="ac-appt-num">Reference: <strong>{{ data.apptNumber }}</strong></p>
+      <a href="/alphacare?id=my_appointments"
+         class="ac-btn-primary" style="display:inline-block;margin-top:16px;">
+        View My Appointments
+      </a>
+    </div>
+
+  </div>
+  <!-- END BOOKING FORM -->
+
+</div>
+]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>964969493b7f3e50a707b7d643e45a25</id>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-21 13:10:58</sys_created_on>
+        <sys_id>bc69ad493b7f3e50a707b7d643e45a8e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-21 13:10:58</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

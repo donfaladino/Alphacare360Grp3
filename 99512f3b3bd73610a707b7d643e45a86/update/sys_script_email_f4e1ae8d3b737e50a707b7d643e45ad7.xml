@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_email">
+    <sys_script_email action="INSERT_OR_UPDATE">
+        <name>ac_registration_confirmation</name>
+        <new_lines_to_html>false</new_lines_to_html>
+        <script><![CDATA[(function runMailScript(current, template, email, email_action, event) {
+
+  var patientName = current.getDisplayValue('patient_name');
+  var patientID = current.getDisplayValue('number');
+  var emailAddress = current.getDisplayValue('email_address');
+  var dob = current.getDisplayValue('date_of_birth');
+  var gender = current.getDisplayValue('gender');
+  var phone = current.getDisplayValue('phone_number');
+  var consentDate = current.getDisplayValue('consent_date');
+
+  email.setSubject('Welcome to AlphaCare 360 — Your Registration is Complete');
+
+  template.print(
+    '<p>Dear <strong>' + patientName + '</strong>,</p>' +
+
+    '<p style="font-size:15px;color:#444;line-height:1.7;">Your patient registration and consent on the AlphaCare 360 Patient Portal has been successfully completed. Welcome to Amazon Hospital!</p>' +
+
+    '<div style="background:#f0f0ff;border:1px solid #000088;border-radius:10px;padding:20px 24px;margin:24px 0;">' +
+    '<h3 style="color:#000088;font-size:15px;margin:0 0 16px;">Your Patient Details</h3>' +
+    '<table style="width:100%;font-size:14px;border-collapse:collapse;">' +
+
+    '<tr style="border-bottom:1px solid #e0e0ff;">' +
+    '<td style="color:#888;padding:10px 0;width:40%;">Patient ID</td>' +
+    '<td style="color:#000088;font-weight:bold;padding:10px 0;">' + patientID + '</td>' +
+    '</tr>' +
+
+    '<tr style="border-bottom:1px solid #e0e0ff;">' +
+    '<td style="color:#888;padding:10px 0;">Full Name</td>' +
+    '<td style="color:#1a1a1a;padding:10px 0;">' + patientName + '</td>' +
+    '</tr>' +
+
+    '<tr style="border-bottom:1px solid #e0e0ff;">' +
+    '<td style="color:#888;padding:10px 0;">Email Address</td>' +
+    '<td style="color:#1a1a1a;padding:10px 0;">' + emailAddress + '</td>' +
+    '</tr>' +
+
+    '<tr style="border-bottom:1px solid #e0e0ff;">' +
+    '<td style="color:#888;padding:10px 0;">Date of Birth</td>' +
+    '<td style="color:#1a1a1a;padding:10px 0;">' + dob + '</td>' +
+    '</tr>' +
+
+    '<tr style="border-bottom:1px solid #e0e0ff;">' +
+    '<td style="color:#888;padding:10px 0;">Gender</td>' +
+    '<td style="color:#1a1a1a;padding:10px 0;">' + gender + '</td>' +
+    '</tr>' +
+
+    '<tr style="border-bottom:1px solid #e0e0ff;">' +
+    '<td style="color:#888;padding:10px 0;">Phone Number</td>' +
+    '<td style="color:#1a1a1a;padding:10px 0;">' + phone + '</td>' +
+    '</tr>' +
+
+    '<tr>' +
+    '<td style="color:#888;padding:10px 0;">Consent Date</td>' +
+    '<td style="color:#1a1a1a;padding:10px 0;">' + consentDate + '</td>' +
+    '</tr>' +
+
+    '</table>' +
+    '</div>' +
+
+    '<div style="background:#e6f4ea;border:1px solid #28a745;border-radius:10px;padding:16px 20px;margin:20px 0;">' +
+    '<p style="color:#1e7e34;font-size:14px;margin:0;font-weight:600;">&#10003; Consent Successfully Submitted</p>' +
+    '<p style="color:#1e7e34;font-size:13px;margin:8px 0 0;">Your consent to medical treatment at Amazon Hospital has been recorded on ' + consentDate + '.</p>' +
+    '</div>' +
+
+    '<p style="font-size:15px;color:#444;line-height:1.7;">You can now access all AlphaCare 360 services including booking appointments, viewing your bills, and managing your health records.</p>' +
+
+    '<div style="text-align:center;margin:28px 0;">' +
+    '<a href="https://dev364933.service-now.com/alphacare" style="background-color:#000088;color:#ffffff;padding:14px 32px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:bold;display:inline-block;">Go to My Dashboard</a>' +
+    '</div>' +
+
+    '<p style="font-size:13px;color:#888;">If you did not complete this registration please contact us at <a href="mailto:support@amazonhospital.com" style="color:#FF6600;">support@amazonhospital.com</a></p>'
+  );
+
+})(current, template, email, email_action, event);]]></script>
+        <sys_class_name>sys_script_email</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-21 17:19:17</sys_created_on>
+        <sys_id>f4e1ae8d3b737e50a707b7d643e45ad7</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>ac_registration_confirmation</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sys_script_email_f4e1ae8d3b737e50a707b7d643e45ad7</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-21 17:39:45</sys_updated_on>
+    </sys_script_email>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>f4e1ae8d3b737e50a707b7d643e45ad7</id>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-21 17:19:16</sys_created_on>
+        <sys_id>86322a8d3b737e50a707b7d643e45a95</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-21 17:19:16</sys_updated_on>
+        <table>sys_script_email</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

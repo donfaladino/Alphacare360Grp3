@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="b9deada33b2f7650a707b7d643e45a1c" extends="user_activation_request" label="Ac360 User Acti Req 753540" max_length="40" name="x_1942659_ac360_user_acti_req_753540" type="collection"/>
+</database>

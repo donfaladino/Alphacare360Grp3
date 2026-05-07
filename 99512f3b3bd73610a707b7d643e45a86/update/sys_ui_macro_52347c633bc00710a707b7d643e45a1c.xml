@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_macro">
+    <sys_ui_macro action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <category>general</category>
+        <description/>
+        <media_type/>
+        <name>patient_invoice_template</name>
+        <scoped_name>x_1942659_ac360_patient_invoice_template</scoped_name>
+        <sys_class_name>sys_ui_macro</sys_class_name>
+        <sys_created_by>aakanni</sys_created_by>
+        <sys_created_on>2026-04-10 14:53:25</sys_created_on>
+        <sys_id>52347c633bc00710a707b7d643e45a1c</sys_id>
+        <sys_mod_count>45</sys_mod_count>
+        <sys_name>patient_invoice_template</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sys_ui_macro_52347c633bc00710a707b7d643e45a1c</sys_update_name>
+        <sys_updated_by>aakanni</sys_updated_by>
+        <sys_updated_on>2026-04-12 00:27:01</sys_updated_on>
+        <xml>&lt;?xml version="1.0" encoding="utf-8" ?&gt;&#13;
+&lt;j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide" xmlns:j2="null" xmlns:g2="null"&gt;&#13;
+&lt;![CDATA[&#13;
+&lt;!DOCTYPE html&gt;&#13;
+&lt;html lang="en"&gt;&#13;
+&lt;head&gt;&#13;
+    &lt;meta charset="UTF-8"&gt;&#13;
+    &lt;title&gt;Invoice Template&lt;/title&gt;&#13;
+    &lt;style&gt;&#13;
+        &#13;
+		/* Page Properties&#13;
+		@page { size: A4 portrait; margin-bottom: 40%; @bottom-left{ content: element(pageFooter);}} */&#13;
+		/* General Setup */&#13;
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; color: #1F2937; background-color: #ffffff; }&#13;
+        .invoice-container {min-height: 100vh; display:flex; flex-direction: column; width: 100%; max-width: 800px; margin: 0 auto; padding: 30px; }&#13;
+&#13;
+		/* Content Wrapper*/&#13;
+		.content-wrapper { flex: 1;}&#13;
+&#13;
+        /* Header */&#13;
+        .header-table { width: 100%; border-collapse: collapse; margin-bottom: 40px; }&#13;
+        .logo-box { width: 150px; height: auto; display: block; margin-bottom: 10px; }&#13;
+        .company-title h1 { margin: 0; font-size: 18px; letter-spacing: 1px; text-transform: uppercase; }&#13;
+        .company-title p { margin: 2px 0 0; font-size: 11px; color: #4B5563; }&#13;
+        .header-contacts {margin-left:auto; font-size: 12px; color: #4B5563; text-align: right; vertical-align: top; }&#13;
+		.header-contacts-details {border-collapse: collapse; width: 100%; text-align: left;}&#13;
+		.header-contacts-details td {padding-left: 20px; border-left: 2px solid #ddd;}&#13;
+		.header-contacts-details td:first-child {border-left: none; border-right: 2px solid #ddd; text-align: right; padding-right:20px; padding-left: 0;}&#13;
+&#13;
+        /* Invoice Meta Section */&#13;
+        .meta-table { width: 100%; margin-top: 40px; margin-bottom: 30px; }&#13;
+        .client-info h2 { margin: 0; font-size: 28px; color: #000; text-transform: uppercase; padding-top: 10px; }&#13;
+        .blue-line { width: 60px; height: 5px; background-color: #2563EB; margin-bottom: 15px; }&#13;
+        .client-info p { margin: 3px 0; font-size: 12px; color: #4B5563; }&#13;
+        .invoice-details-box { background-color: #2563EB; color: #ffffff; padding: 20px; border-radius: 4px; }&#13;
+        .invoice-details-box p { margin: 5px 0; font-size: 12px; }&#13;
+&#13;
+        /* Main Data Table */&#13;
+        .items-table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }&#13;
+        .items-table th { background-color: #ffffff; color: #1F2937; font-size: 11px; font-weight: bold; text-align: left; padding: 10px; border-bottom: 3px solid #2563EB; }&#13;
+        .items-table td { padding: 12px 10px; font-size: 12px; color: #4B5563; border-bottom: 1px solid #e5e7eb; }&#13;
+        .row-even { background-color: #EFF6FF; }&#13;
+&#13;
+        /* Totals Section */&#13;
+        .totals-wrapper { width: 100%; text-align: right; }&#13;
+        .totals-table { width: 250px; margin-left: auto; border-collapse: collapse; }&#13;
+        .totals-table td { padding: 8px; font-size: 12px; font-weight: bold; }&#13;
+        .grand-total { background-color: #2563EB; color: #ffffff !important; }&#13;
+        &#13;
+		/* Bottom Section*/&#13;
+		.bottom-section { margin-top: 130px; }&#13;
+&#13;
+		/* Payment Methods */&#13;
+        .payment-title { font-size: 12px; font-weight: bold; margin-bottom: 10px;}&#13;
+        .method-table { width: 100%; border-spacing: 10px 0; margin-left: -10px; }&#13;
+        .method-card { background-color: #F3F4F6; padding: 12px; border-radius: 4px; vertical-align: top; }&#13;
+        .method-card h4 { margin: 0 0 5px 0; font-size: 12px; }&#13;
+        .method-card p { margin: 0; font-size: 10px; color: #4B5563; }&#13;
+&#13;
+        /* Footer */&#13;
+        .footer { margin-top: 40px; text-align: center; }&#13;
+        .thank-you { color: #2563EB; font-size: 16px; font-weight: bold; letter-spacing: 1px; margin-bottom: 20px; }&#13;
+        .note { font-size: 10px; color: #4B5563; text-align: left; }&#13;
+    &lt;/style&gt;&#13;
+&lt;/head&gt;&#13;
+&lt;body&gt;&#13;
+&#13;
+&lt;div class="invoice-container"&gt;&#13;
+	&lt;div class="content-wrapper"&gt;&#13;
+		&lt;table class="header-table"&gt;&#13;
+			&lt;tr&gt;&#13;
+				&lt;td&gt;&#13;
+					&lt;img class="logo-box" src="x_1942659_ac360.Amazon.png" alt="Logo"/&gt;&#13;
+					&lt;div class="company-title"&gt;&#13;
+						&lt;h1&gt;AMAZON HOSPITAL&lt;/h1&gt;&#13;
+						&lt;p&gt;Caring for your community&lt;/p&gt;&#13;
+					&lt;/div&gt;&#13;
+				&lt;/td&gt;&#13;
+				&lt;td class="header-contacts"&gt;&#13;
+				&lt;table class="header-contacts-details"&gt;&#13;
+				&lt;tr&gt;&#13;
+				&lt;td&gt;&#13;
+					&lt;p&gt;&lt;strong&gt;Amazon Hospital&lt;/strong&gt;&lt;/p&gt;&#13;
+					&lt;p&gt;2225 Alpha Byte &amp;amp; Bite St.&lt;/p&gt;&#13;
+					&lt;p&gt;LA, Nigeria 11001&lt;/p&gt;&#13;
+				&lt;/td&gt;&#13;
+				&lt;td&gt;			&#13;
+					&lt;p&gt;www.amazon.com&lt;/p&gt;&#13;
+					&lt;p&gt;help@amazon.com&lt;/p&gt;&#13;
+					&lt;p&gt;+ 234.801.234.5678&lt;/p&gt;&#13;
+				&lt;/td&gt;&#13;
+				&lt;/tr&gt;&#13;
+				&lt;/table&gt;&#13;
+				&lt;/td&gt;&#13;
+			&lt;/tr&gt;&#13;
+		&lt;/table&gt;&#13;
+&#13;
+		&lt;table class="meta-table"&gt;&#13;
+			&lt;tr&gt;&#13;
+				&lt;td width="60%" style="vertical-align: top;"&gt;&#13;
+					&lt;div class="client-info"&gt;&#13;
+						&lt;div class="blue-line"&gt;&lt;/div&gt;&#13;
+						&lt;h2&gt;Medical Invoice&lt;/h2&gt;&#13;
+						&lt;p&gt;&lt;strong&gt;PATIENT:&lt;/strong&gt; {{patient_name}}&lt;/p&gt;&#13;
+						&lt;p&gt;&lt;strong&gt;ADDRESS:&lt;/strong&gt; {{patient_address}}&lt;/p&gt;&#13;
+						&lt;p&gt;&lt;strong&gt;PHONE:&lt;/strong&gt; {{patient_phone}}&lt;/p&gt;&#13;
+					&lt;/div&gt;&#13;
+				&lt;/td&gt;&#13;
+				&lt;td margin-left: "auto" width="40%" height:"100%" style="vertical-align: top;"&gt;&#13;
+					&lt;div class="invoice-details-box"&gt;&#13;
+						&lt;p&gt;INVOICE: {{invoice_number}}&lt;/p&gt;&#13;
+						&lt;p&gt;DATE ISSUED: {{date_issued}}&lt;/p&gt;&#13;
+						&lt;p&gt;DATE OF VISIT: {{date_of_visit}}&lt;/p&gt;&#13;
+					&lt;/div&gt;&#13;
+				&lt;/td&gt;&#13;
+			&lt;/tr&gt;&#13;
+		&lt;/table&gt;&#13;
+&#13;
+		&lt;table class="items-table"&gt;&#13;
+			&lt;thead&gt;&#13;
+				&lt;tr&gt;&#13;
+					&lt;th width="45%"&gt;DESCRIPTION&lt;/th&gt;&#13;
+					&lt;th width="15%"&gt;APPOINTMENT ID&lt;/th&gt;&#13;
+					&lt;th width="25%"&gt;PROVIDER&lt;/th&gt;&#13;
+					&lt;th width="15%" style="text-align: right;"&gt;AMOUNT&lt;/th&gt;&#13;
+				&lt;/tr&gt;&#13;
+			&lt;/thead&gt;&#13;
+			&lt;tbody &gt;&#13;
+				&lt;td height="auto"  width="45%"&gt;{{issue_raised}}&lt;/td&gt;&#13;
+				&lt;td width="15%"&gt;{{appointment_id}}&lt;/td&gt;&#13;
+				&lt;td width="25%"&gt;{{doctor_name}}&lt;/td&gt;&#13;
+				&lt;td width="15%" style="text-align: right;"&gt;₦{{amount}}&lt;/td&gt;&#13;
+			&lt;/tbody&gt;&#13;
+		&lt;/table&gt;&#13;
+&#13;
+		&lt;div class="totals-wrapper"&gt;&#13;
+			&lt;table class="totals-table"&gt;&#13;
+				&lt;tr&gt;&#13;
+					&lt;td&gt;SUBTOTAL&lt;/td&gt;&#13;
+					&lt;td&gt;₦{{subtotal_amount}}&lt;/td&gt;&#13;
+				&lt;/tr&gt;&#13;
+				&lt;tr&gt;&#13;
+					&lt;td&gt;TAX (0.00%)&lt;/td&gt;&#13;
+					&lt;td&gt;₦0.00&lt;/td&gt;&#13;
+				&lt;/tr&gt;&#13;
+				&lt;tr class="grand-total"&gt;&#13;
+					&lt;td style="color: white;"&gt;TOTAL&lt;/td&gt;&#13;
+					&lt;td style="color: white;"&gt;₦{{total_amount}}&lt;/td&gt;&#13;
+				&lt;/tr&gt;&#13;
+			&lt;/table&gt;&#13;
+		&lt;/div&gt;&#13;
+	&lt;/div&gt;&#13;
+&#13;
+	&lt;div class="bottom-section"&gt;&#13;
+		&lt;div class="payment-title"&gt;PAYMENT METHOD&lt;/div&gt;&#13;
+		&lt;table class="method-table"&gt;&#13;
+			&lt;tr&gt;&#13;
+				&lt;td width="33%"&gt;&#13;
+					&lt;div class="method-card"&gt;&#13;
+						&lt;h4&gt;CASH&lt;/h4&gt;&#13;
+						&lt;p&gt;Paid at reception desk.&lt;/p&gt;&#13;
+					&lt;/div&gt;&#13;
+				&lt;/td&gt;&#13;
+				&lt;td width="33%"&gt;&#13;
+					&lt;div class="method-card"&gt;&#13;
+						&lt;h4&gt;CARD&lt;/h4&gt;&#13;
+						&lt;p&gt;Visa ending in 4421.&lt;/p&gt;&#13;
+					&lt;/div&gt;&#13;
+				&lt;/td&gt;&#13;
+				&lt;td width="33%"&gt;&#13;
+					&lt;div class="method-card"&gt;&#13;
+						&lt;h4&gt;INSURANCE&lt;/h4&gt;&#13;
+						&lt;p&gt;Provider: HealthFirst&lt;/p&gt;&#13;
+					&lt;/div&gt;&#13;
+				&lt;/td&gt;&#13;
+			&lt;/tr&gt;&#13;
+		&lt;/table&gt;&#13;
+&#13;
+		&lt;div class="footer"&gt;&#13;
+			&lt;div class="thank-you"&gt;YOUR HEALTH OUR MISSION!&lt;/div&gt;&#13;
+			&lt;div class="note"&gt;&#13;
+				&lt;strong&gt;PLEASE NOTE:&lt;/strong&gt; This medical invoice is autogenerated.&#13;
+			&lt;/div&gt;&#13;
+		&lt;/div&gt;&#13;
+	&lt;/div&gt;&#13;
+&lt;/div&gt;&#13;
+&#13;
+&lt;/body&gt;&#13;
+&lt;/html&gt;&#13;
+]]&gt;&#13;
+&lt;/j:jelly&gt;</xml>
+    </sys_ui_macro>
+</record_update>

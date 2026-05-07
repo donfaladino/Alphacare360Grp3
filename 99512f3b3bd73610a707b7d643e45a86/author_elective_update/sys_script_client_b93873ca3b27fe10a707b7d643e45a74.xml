@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script_client">
+    <sys_script_client action="DELETE">
+        <active>true</active>
+        <applies_extended>false</applies_extended>
+        <condition/>
+        <description/>
+        <field/>
+        <global>true</global>
+        <isolate_script>true</isolate_script>
+        <messages/>
+        <name>Test client script</name>
+        <order/>
+        <script><![CDATA[function onLoad() {
+    alert("Form Loaded");
+}]]></script>
+        <sys_class_name>sys_script_client</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-12 15:53:34</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>b93873ca3b27fe10a707b7d643e45a74</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Test client script</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sys_script_client_b93873ca3b27fe10a707b7d643e45a74</sys_update_name>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-12 15:54:37</sys_updated_on>
+        <table>x_1942659_ac360_appointment</table>
+        <type>onLoad</type>
+        <ui_type>10</ui_type>
+        <view/>
+    </sys_script_client>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sys_script_client_b93873ca3b27fe10a707b7d643e45a74</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sys_script_client"&gt;&lt;sys_script_client action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;applies_extended&gt;false&lt;/applies_extended&gt;&lt;condition/&gt;&lt;description/&gt;&lt;field/&gt;&lt;global&gt;true&lt;/global&gt;&lt;isolate_script&gt;true&lt;/isolate_script&gt;&lt;messages/&gt;&lt;name&gt;Test client script&lt;/name&gt;&lt;order/&gt;&lt;script&gt;&lt;![CDATA[function onLoad() {
+    alert("Form Loaded");
+}]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script_client&lt;/sys_class_name&gt;&lt;sys_created_by&gt;fbabatunde&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-03-12 15:53:34&lt;/sys_created_on&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;b93873ca3b27fe10a707b7d643e45a74&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_name&gt;Test client script&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="AlphaCare 360" source="x_1942659_ac360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="AlphaCare 360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_client_b93873ca3b27fe10a707b7d643e45a74&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;fbabatunde&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-03-12 15:54:37&lt;/sys_updated_on&gt;&lt;table&gt;x_1942659_ac360_appointment&lt;/table&gt;&lt;type&gt;onLoad&lt;/type&gt;&lt;ui_type&gt;10&lt;/ui_type&gt;&lt;view/&gt;&lt;/sys_script_client&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>853224300</payload_hash>
+        <record_name>Test client script</record_name>
+        <reverted_from/>
+        <source>e5ec4cdd3babba10a707b7d643e45a8a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-12 15:54:37</sys_created_on>
+        <sys_id>9288bb8a3b27fe10a707b7d643e45a78</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19ce2c1ccd60000001</sys_recorded_at>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-12 15:54:37</sys_updated_on>
+        <type>Client Script</type>
+        <update_guid>5a88bb8aa827fe10594329f19c94f777</update_guid>
+        <update_guid_history>5a88bb8aa827fe10594329f19c94f777:853224300,4348b3caed27fe10c7baec3627027bcb:-2108708700</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-12 15:55:16</sys_created_on>
+        <sys_db_object display_value="" name="sys_script_client">sys_script_client</sys_db_object>
+        <sys_id>6ea16e4c527545949230d77e3059a1a1</sys_id>
+        <sys_metadata>b93873ca3b27fe10a707b7d643e45a74</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Test client script</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent display_value="Appointment">42015f4a3b63fe10a707b7d643e45a31</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sys_script_client_b93873ca3b27fe10a707b7d643e45a74</sys_update_name>
+        <sys_update_version display_value="sys_script_client_b93873ca3b27fe10a707b7d643e45a74">9288bb8a3b27fe10a707b7d643e45a78</sys_update_version>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-12 15:55:16</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

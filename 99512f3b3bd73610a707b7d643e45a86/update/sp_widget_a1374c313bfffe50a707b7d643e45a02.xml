@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope) {
+    var c = this;
+
+    // Toggle state
+    c.showFilters = false;
+
+    // Filters model
+    c.filters = {
+        payment_method: '',
+        status: '',
+        date: ''
+    };
+
+    // Toggle function
+    c.toggleFilters = function() {
+        c.showFilters = !c.showFilters;
+    };
+
+    // Apply filters (Consolidated into one function)
+    c.applyFilters = function() {
+        /*
+		// IMPORTANT: Pass the filters object so server-side 'input' has the data
+        c.server.get({
+            action: 'filter_invoices', // Optional: helps identify the intent on server
+            filters: c.filters
+        }).then(function(response) {
+            // Update the data object with the filtered results from the server
+            c.data.invoices = response.data.invoices;
+            c.showFilters = false;
+            console.log("Filters applied and results updated");
+        });
+		*/
+		// 1. Tell the server to get filtered data for THIS widget if needed
+		c.server.get({
+			filters: c.filters
+		}).then(function(response) {
+			c.showFilters = false;
+			
+			// 2. BROADCAST the filters so the Table Widget can hear them
+			// We use $rootScope to send the data across widgets
+			$scope.$emit('billing.filters.applied', {
+				filters: c.filters
+			});
+		});
+    };
+
+    // Highlight when filters are active
+    c.hasActiveFilters = function() {
+        return !!(c.filters.payment_method || c.filters.status || c.filters.date);
+    };
+
+    // Reset filters
+    c.resetFilters = function() {
+        c.filters = {
+            payment_method: '',
+            status: '',
+            date: ''
+        };
+        c.applyFilters();
+    };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.invoice-filter-widget {
+  margin-bottom: 20px;
+}
+
+/* Header */
+.invoice-filter-widget .filter-header {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 10px;
+}
+
+/* Filter Panel */
+.invoice-filter-widget .filter-bar {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #f8fbff;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  padding: 16px 18px;
+  animation: fadeSlide 0.25s ease;
+}
+
+/* Animation */
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Filter Groups */
+.invoice-filter-widget .filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 160px;
+}
+
+/* Labels */
+.invoice-filter-widget label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+/* Inputs */
+.invoice-filter-widget .form-control {
+  border: 1.5px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+/* Actions */
+.invoice-filter-widget .filter-actions {
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Button hover */
+.invoice-filter-widget .btn-outline:hover {
+  border-color: #3b82f6;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.active-filter {
+  border-color: #3b82f6;
+  background: #eff6ff;
+  color: #1d4ed8;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>billing_list_filter_chips</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Billing List Filter Chips</name>
+        <option_schema/>
+        <public>false</public>
+        <roles>snc_external</roles>
+        <script><![CDATA[(function() {
+    var userSysId = gs.getUserID();
+    data.invoices = [];
+
+    var gr = new GlideRecord('x_1942659_ac360_billing');
+    gr.addQuery('patient', userSysId);
+
+    // Apply filters (only if present)
+    if (input && input.filters) {
+        if (input.filters.payment_method) {
+            gr.addQuery('payment_method', input.filters.payment_method);
+        }
+
+        if (input.filters.status) {
+            gr.addQuery('payment_status', input.filters.status);
+        }
+
+        if (input.filters.date) {
+            gr.addQuery('invoice_date', input.filters.date);
+        }
+    }
+
+    gr.orderByDesc('invoice_date');
+    gr.query();
+
+    while (gr.next()) {
+        // Cast to String to ensure the value is captured, not the reference
+        var status = String(gr.getValue('payment_status') || '');
+        var patientName = String(gr.getDisplayValue('patient') || '');
+
+        data.invoices.push({
+            number: String(gr.getValue('invoice_number') || ''),
+            patient: patientName,
+            appointment: String(gr.getValue('appointment') || ''),
+            amount: parseFloat(gr.getValue('amount')) || 0,
+            payment_method: String(gr.getValue('payment_method') || ''),
+            date: String(gr.getValue('invoice_date') || ''),
+            status: status,
+            status_class: status.toLowerCase().replace(/\s+/g, '-'), // Clean class name for CSS
+            initials: patientName
+                .split(' ')
+                .map(function(n) { return n ? n[0] : ''; })
+                .join('')
+                .toUpperCase()
+        });
+    }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>aakanni</sys_created_by>
+        <sys_created_on>2026-03-23 13:57:28</sys_created_on>
+        <sys_id>a1374c313bfffe50a707b7d643e45a02</sys_id>
+        <sys_mod_count>11</sys_mod_count>
+        <sys_name>Billing List Filter Chips</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_widget_a1374c313bfffe50a707b7d643e45a02</sys_update_name>
+        <sys_updated_by>aakanni</sys_updated_by>
+        <sys_updated_on>2026-03-29 09:12:14</sys_updated_on>
+        <template><![CDATA[<div class="invoice-filter-widget">
+
+  <!-- Filter Toggle Button -->
+  <div class="filter-header">
+<button class="btn btn-outline btn-sm"
+        ng-class="{'active-filter': c.hasActiveFilters()}"
+        ng-click="c.toggleFilters()">
+  {{c.showFilters ? '✖ Close Filters' : ']]>🔍<![CDATA[ Filters'}}
+</button>
+  </div>
+
+  <!-- Filter Panel (Toggle) -->
+  <div class="filter-bar" ng-show="c.showFilters">
+
+    <!-- Payment Method -->
+    <div class="filter-group">
+      <label>Payment Method</label>
+      <select class="form-control"
+              ng-model="c.filters.payment_method"
+              ng-change="c.applyFilters()">
+        <option value="">All</option>
+        <option value="cash">Cash</option>
+        <option value="card">Card</option>
+        <option value="insurance">Insurance</option>
+        <option value="bank_transfer">Bank Transfer</option>
+      </select>
+    </div>
+
+    <!-- Status -->
+    <div class="filter-group">
+      <label>Status</label>
+      <select class="form-control"
+              ng-model="c.filters.status"
+              ng-change="c.applyFilters()">
+        <option value="">All</option>
+        <option value="paid">Paid</option>
+        <option value="pending">Pending</option>
+        <option value="partial">Partially Paid</option>
+      </select>
+    </div>
+
+    <!-- Date -->
+    <div class="filter-group">
+      <label>Invoice Date</label>
+      <input type="date"
+             class="form-control"
+             ng-model="c.filters.date"
+             ng-change="c.applyFilters()" />
+    </div>
+
+    <!-- Reset -->
+    <div class="filter-actions">
+      <button class="btn btn-outline btn-sm"
+              ng-click="c.resetFilters()">
+        Reset
+      </button>
+    </div>
+
+  </div>
+
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>a1374c313bfffe50a707b7d643e45a02</id>
+        <sys_created_by>aakanni</sys_created_by>
+        <sys_created_on>2026-03-27 15:35:58</sys_created_on>
+        <sys_id>9b1449433bb3b690a707b7d643e45af0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>aakanni</sys_updated_by>
+        <sys_updated_on>2026-03-27 15:35:58</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

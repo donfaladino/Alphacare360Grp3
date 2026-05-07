@@ -1,0 +1,1055 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope) {
+  var c = this;
+  c.step = 1;
+  c.allSlots = ['9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM'];
+  c.form = { visitType: '', appointmentDate: '', appointmentTime: '', notes: '' };
+  c.today = new Date().toISOString().split('T')[0];
+  c.filteredProviders = [];
+
+  $scope.$watch('data.providers', function(newVal) {
+    if (newVal && newVal.length > 0) {
+      c.filteredProviders = newVal;
+    }
+  });
+
+  c.selectDoc = function(doc) {
+    c.selectedDoc = doc;
+    c.form.appointmentDate = '';
+    c.form.appointmentTime = '';
+    c.slotsLoaded = false;
+  };
+
+  c.filterProviders = function() {
+    var term = c.searchTerm ? c.searchTerm.toLowerCase() : "";
+    c.filteredProviders = $scope.data.providers.filter(function(p) {
+      return p.provider_name.toLowerCase().includes(term) || p.speciality.toLowerCase().includes(term);
+    });
+  };
+
+  c.checkAvailability = function() {
+    if (!c.form.appointmentDate || !c.selectedDoc.sys_id) return;
+    c.loading = true;
+    c.slotsLoaded = false;
+    
+    // THE FIX: Attach properties directly to data object
+    c.data.action = 'checkAvailability';
+    c.data.providerSysId = c.selectedDoc.sys_id;
+    c.data.appointmentDate = c.form.appointmentDate;
+
+    c.server.update().then(function() {
+      c.loading = false;
+      c.slotsLoaded = true;
+      c.bookedSlots = c.data.slotsBooked || [];
+      c.data.action = undefined; // Reset action
+    });
+  };
+
+  c.selectSlot = function(slot) {
+    if (c.bookedSlots.indexOf(slot) === -1) c.form.appointmentTime = slot;
+  };
+
+  c.goStep = function(n) {
+  c.stepError = "";
+  
+  // Validation and Data Preparation for Step 3 (Review)
+  if (n === 3) {
+    // 1. UPDATED VALIDATION: Added c.form.appointmentType to the check
+    if (!c.form.visitType || !c.form.appointmentType || !c.form.appointmentDate || !c.form.appointmentTime) {
+      c.stepError = "Please complete all required fields.";
+      return;
+    }
+
+    // 2. NEW LOGIC: Find the readable Label for the Summary Page
+    var selectedType = $scope.data.appointmentTypes.find(function(t) {
+      return t.value === c.form.appointmentType;
+    });
+    c.appointmentTypeLabel = selectedType ? selectedType.label : "";
+
+    // 3. EXISTING LOGIC: Keep your original date formatting
+    var d = new Date(c.form.appointmentDate);
+    var day = String(d.getDate()).padStart(2, '0');
+    var month = String(d.getMonth() + 1).padStart(2, '0');
+    var year = d.getFullYear();
+    
+    c.formattedDate = day + "-" + month + "-" + year;
+  }
+  
+  // Actually change the step
+  c.step = n;
+};
+
+  c.submitBooking = function() {
+    c.submitting = true;
+    
+    // THE FIX: Attach properties directly to data object
+    c.data.action = 'bookAppointment';
+    c.data.providerSysId = c.selectedDoc.sys_id;
+    c.data.visitType = c.form.visitType;
+    c.data.appointmentDate = c.form.appointmentDate;
+    c.data.appointmentTime = c.form.appointmentTime;
+    c.data.notes = c.form.notes;
+	c.data.appointmentType = c.form.appointmentType; // Add this line
+
+    c.server.update().then(function() {
+      c.submitting = false;
+      if (c.data.bookingSuccess) {
+        c.step = 4;
+      } else {
+        // Fallback error if system rejects it
+        c.data.errorMsg = c.data.errorMsg || "Booking failed. Please check backend logs.";
+      }
+      c.data.action = undefined; // Reset action
+    });
+  };
+
+  c.resetWizard = function() {
+    location.reload(); 
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* ===== BASE / WIZARD WRAPPER ===== */&#13;
+.ac-wizard-wrap {&#13;
+  max-width: 720px;&#13;
+  margin: 0 auto;&#13;
+  padding: 24px;&#13;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;&#13;
+}&#13;
+&#13;
+/* ===== PATIENT GATE (No Access Screen) ===== */&#13;
+.ac-gate {&#13;
+  text-align: center;&#13;
+  padding: 40px 20px;&#13;
+  background: #fff;&#13;
+  border-radius: 12px;&#13;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);&#13;
+}&#13;
+.ac-gate-title-big {&#13;
+  font-size: 48px;&#13;
+  font-weight: 700;&#13;
+  color: #dc3545;&#13;
+  margin-bottom: 8px;&#13;
+}&#13;
+.ac-gate-title {&#13;
+  font-size: 20px;&#13;
+  color: #1a2e28;&#13;
+  margin-bottom: 12px;&#13;
+}&#13;
+.ac-gate-msg {&#13;
+  font-size: 14px;&#13;
+  color: #5a7a74;&#13;
+  max-width: 480px;&#13;
+  margin: 0 auto 24px;&#13;
+  line-height: 1.6;&#13;
+}&#13;
+.ac-gate-steps {&#13;
+  background: #f8fafa;&#13;
+  border-radius: 10px;&#13;
+  padding: 20px;&#13;
+  max-width: 400px;&#13;
+  margin: 0 auto 24px;&#13;
+  text-align: left;&#13;
+}&#13;
+.ac-gate-steps-title {&#13;
+  font-weight: 600;&#13;
+  margin-bottom: 12px;&#13;
+  color: #1a2e28;&#13;
+}&#13;
+.ac-gate-step {&#13;
+  display: flex;&#13;
+  align-items: flex-start;&#13;
+  gap: 12px;&#13;
+  margin-bottom: 12px;&#13;
+}&#13;
+.ac-gate-step:last-child { margin-bottom: 0; }&#13;
+.ac-gate-num {&#13;
+  width: 24px;&#13;
+  height: 24px;&#13;
+  background: #0d7a6b;&#13;
+  color: #fff;&#13;
+  border-radius: 50%;&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  font-size: 12px;&#13;
+  font-weight: 600;&#13;
+  flex-shrink: 0;&#13;
+}&#13;
+.ac-btn-register {&#13;
+  display: inline-block;&#13;
+  background: #0d7a6b;&#13;
+  color: #fff;&#13;
+  padding: 12px 28px;&#13;
+  border-radius: 8px;&#13;
+  text-decoration: none;&#13;
+  font-weight: 600;&#13;
+  transition: background 0.2s;&#13;
+}&#13;
+.ac-btn-register:hover { background: #096b5e; }&#13;
+&#13;
+/* ===== STEP BAR ===== */&#13;
+.ac-step-bar {&#13;
+  display: flex;&#13;
+  justify-content: center;&#13;
+  gap: 40px;&#13;
+  margin-bottom: 32px;&#13;
+  padding-bottom: 24px;&#13;
+  border-bottom: 1px solid #e2e8e6;&#13;
+}&#13;
+.ac-step {&#13;
+  display: flex;&#13;
+  flex-direction: column;&#13;
+  align-items: center;&#13;
+  gap: 8px;&#13;
+  opacity: 0.4;&#13;
+}&#13;
+.ac-step.active,&#13;
+.ac-step.done {&#13;
+  opacity: 1;&#13;
+}&#13;
+.ac-step-dot {&#13;
+  width: 36px;&#13;
+  height: 36px;&#13;
+  border-radius: 50%;&#13;
+  background: #e2e8e6;&#13;
+  color: #5a7a74;&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  font-weight: 600;&#13;
+  font-size: 14px;&#13;
+  transition: all 0.2s;&#13;
+}&#13;
+.ac-step.active .ac-step-dot {&#13;
+  background: #0d7a6b;&#13;
+  color: #fff;&#13;
+}&#13;
+.ac-step.done .ac-step-dot {&#13;
+  background: #0d7a6b;&#13;
+  color: #fff;&#13;
+}&#13;
+.ac-step-label {&#13;
+  font-size: 13px;&#13;
+  font-weight: 500;&#13;
+  color: #5a7a74;&#13;
+}&#13;
+.ac-step.active .ac-step-label {&#13;
+  color: #0d7a6b;&#13;
+  font-weight: 600;&#13;
+}&#13;
+&#13;
+/* ===== WIZARD CONTENT ===== */&#13;
+.ac-wizard-content {&#13;
+  background: #fff;&#13;
+  border-radius: 12px;&#13;
+  padding: 24px;&#13;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);&#13;
+}&#13;
+.ac-step-hint {&#13;
+  font-size: 14px;&#13;
+  color: #5a7a74;&#13;
+  margin-bottom: 20px;&#13;
+}&#13;
+&#13;
+/* ===== SEARCH &amp; INPUTS ===== */&#13;
+.ac-search-wrap {&#13;
+  margin-bottom: 16px;&#13;
+}&#13;
+.ac-input {&#13;
+  width: 100%;&#13;
+  padding: 12px 16px;&#13;
+  border: 1.5px solid #d0dbd8;&#13;
+  border-radius: 8px;&#13;
+  font-size: 14px;&#13;
+  transition: border-color 0.2s, box-shadow 0.2s;&#13;
+  box-sizing: border-box;&#13;
+}&#13;
+.ac-input:focus {&#13;
+  outline: none;&#13;
+  border-color: #0d7a6b;&#13;
+  box-shadow: 0 0 0 3px rgba(13, 122, 107, 0.1);&#13;
+}&#13;
+.ac-textarea {&#13;
+  min-height: 100px;&#13;
+  resize: vertical;&#13;
+}&#13;
+&#13;
+/* ===== DROPDOWN / DOCTOR LIST ===== */&#13;
+.ac-dropdown-wrap {&#13;
+  margin-bottom: 20px;&#13;
+}&#13;
+.ac-dropdown-list {&#13;
+  border: 1.5px solid #d0dbd8;&#13;
+  border-radius: 10px;&#13;
+  max-height: 280px;&#13;
+  overflow-y: auto;&#13;
+}&#13;
+.ac-dropdown-item {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 14px;&#13;
+  padding: 14px 16px;&#13;
+  cursor: pointer;&#13;
+  border-bottom: 1px solid #eef2f1;&#13;
+  transition: background 0.15s;&#13;
+}&#13;
+.ac-dropdown-item:last-child { border-bottom: none; }&#13;
+.ac-dropdown-item:hover { background: #f5faf9; }&#13;
+.ac-dropdown-item.selected {&#13;
+  background: #e8f5f2;&#13;
+}&#13;
+.ac-dd-avatar {&#13;
+  width: 44px;&#13;
+  height: 44px;&#13;
+  border-radius: 50%;&#13;
+  background: linear-gradient(135deg, #0d7a6b, #14a38b);&#13;
+  color: #fff;&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  font-weight: 600;&#13;
+  font-size: 14px;&#13;
+  flex-shrink: 0;&#13;
+}&#13;
+.ac-dd-info {&#13;
+  flex: 1;&#13;
+}&#13;
+.ac-dd-name {&#13;
+  font-weight: 600;&#13;
+  color: #1a2e28;&#13;
+  margin-bottom: 2px;&#13;
+}&#13;
+.ac-dd-spec {&#13;
+  font-size: 13px;&#13;
+  color: #6a8a84;&#13;
+}&#13;
+.ac-dd-check {&#13;
+  color: #0d7a6b;&#13;
+  font-size: 18px;&#13;
+  font-weight: bold;&#13;
+}&#13;
+.ac-dropdown-empty {&#13;
+  padding: 24px;&#13;
+  text-align: center;&#13;
+  color: #8aaba4;&#13;
+  font-size: 14px;&#13;
+}&#13;
+&#13;
+/* ===== SELECTED DOCTOR BAR ===== */&#13;
+.ac-selected-bar {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 14px;&#13;
+  background: #e8f5f2;&#13;
+  border: 1.5px solid #b8ddd4;&#13;
+  border-radius: 10px;&#13;
+  padding: 14px 18px;&#13;
+  margin-bottom: 20px;&#13;
+}&#13;
+.ac-sel-avatar {&#13;
+  width: 48px;&#13;
+  height: 48px;&#13;
+  border-radius: 50%;&#13;
+  background: linear-gradient(135deg, #0d7a6b, #14a38b);&#13;
+  color: #fff;&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  font-weight: 600;&#13;
+  font-size: 15px;&#13;
+}&#13;
+.ac-sel-name {&#13;
+  font-weight: 600;&#13;
+  color: #1a2e28;&#13;
+}&#13;
+.ac-sel-spec {&#13;
+  font-size: 13px;&#13;
+  color: #5a7a74;&#13;
+}&#13;
+.ac-sel-badge {&#13;
+  margin-left: auto;&#13;
+  background: #0d7a6b;&#13;
+  color: #fff;&#13;
+  padding: 6px 12px;&#13;
+  border-radius: 20px;&#13;
+  font-size: 12px;&#13;
+  font-weight: 600;&#13;
+}&#13;
+&#13;
+/* ===== FORM LAYOUT ===== */&#13;
+.ac-form-row {&#13;
+  display: flex;&#13;
+  gap: 20px;&#13;
+  margin-bottom: 20px;&#13;
+}&#13;
+.ac-form-group {&#13;
+  flex: 1;&#13;
+  margin-bottom: 16px;&#13;
+}&#13;
+.ac-label {&#13;
+  display: block;&#13;
+  font-size: 13px;&#13;
+  font-weight: 600;&#13;
+  color: #1a2e28;&#13;
+  margin-bottom: 8px;&#13;
+}&#13;
+&#13;
+/* ===== TIME SLOTS ===== */&#13;
+.ac-slots-label {&#13;
+  font-size: 13px;&#13;
+  font-weight: 600;&#13;
+  color: #1a2e28;&#13;
+  margin-bottom: 12px;&#13;
+}&#13;
+.ac-time-slots {&#13;
+  display: flex;&#13;
+  flex-wrap: wrap;&#13;
+  gap: 10px;&#13;
+  margin-bottom: 20px;&#13;
+}&#13;
+.ac-time-slot {&#13;
+  padding: 10px 18px;&#13;
+  border: 1.5px solid #d0dbd8;&#13;
+  border-radius: 8px;&#13;
+  font-size: 13px;&#13;
+  font-weight: 500;&#13;
+  cursor: pointer;&#13;
+  transition: all 0.15s;&#13;
+}&#13;
+.ac-time-slot:hover:not(.unavail) {&#13;
+  border-color: #0d7a6b;&#13;
+  background: #f5faf9;&#13;
+}&#13;
+.ac-time-slot.selected {&#13;
+  background: #0d7a6b;&#13;
+  color: #fff;&#13;
+  border-color: #0d7a6b;&#13;
+}&#13;
+.ac-time-slot.unavail {&#13;
+  background: #f0f2f2;&#13;
+  color: #aaa;&#13;
+  cursor: not-allowed;&#13;
+  text-decoration: line-through;&#13;
+}&#13;
+&#13;
+/* ===== LOADING &amp; ERROR ===== */&#13;
+.ac-loading {&#13;
+  padding: 20px;&#13;
+  text-align: center;&#13;
+  color: #5a7a74;&#13;
+  font-size: 14px;&#13;
+}&#13;
+.ac-error {&#13;
+  background: #fdeaea;&#13;
+  color: #c0392b;&#13;
+  padding: 12px 16px;&#13;
+  border-radius: 8px;&#13;
+  font-size: 13px;&#13;
+  margin-bottom: 16px;&#13;
+}&#13;
+&#13;
+/* ===== BUTTONS &amp; FOOTER ===== */&#13;
+.ac-step-footer {&#13;
+  margin-top: 24px;&#13;
+  text-align: right;&#13;
+}&#13;
+.ac-step-footer-2 {&#13;
+  display: flex;&#13;
+  justify-content: space-between;&#13;
+  margin-top: 24px;&#13;
+}&#13;
+.ac-btn-primary {&#13;
+  background: #0d7a6b;&#13;
+  color: #fff;&#13;
+  border: none;&#13;
+  padding: 12px 24px;&#13;
+  border-radius: 8px;&#13;
+  font-size: 14px;&#13;
+  font-weight: 600;&#13;
+  cursor: pointer;&#13;
+  transition: background 0.2s;&#13;
+}&#13;
+.ac-btn-primary:hover:not(:disabled) { background: #096b5e; }&#13;
+.ac-btn-primary:disabled {&#13;
+  background: #b8ddd4;&#13;
+  cursor: not-allowed;&#13;
+}&#13;
+.ac-btn-secondary {&#13;
+  background: #fff;&#13;
+  color: #0d7a6b;&#13;
+  border: 1.5px solid #0d7a6b;&#13;
+  padding: 12px 24px;&#13;
+  border-radius: 8px;&#13;
+  font-size: 14px;&#13;
+  font-weight: 600;&#13;
+  cursor: pointer;&#13;
+  transition: all 0.2s;&#13;
+}&#13;
+.ac-btn-secondary:hover {&#13;
+  background: #f0faf8;&#13;
+}&#13;
+&#13;
+/* ===== SUMMARY BOX (STEP 3) ===== */&#13;
+.ac-summary-box {&#13;
+  background: #f8fafa;&#13;
+  border: 1.5px solid #d0dbd8;&#13;
+  border-radius: 12px;&#13;
+  padding: 24px;&#13;
+  margin-bottom: 20px;&#13;
+}&#13;
+.ac-summary-header {&#13;
+  display: flex;&#13;
+  justify-content: space-between;&#13;
+  align-items: center;&#13;
+  margin-bottom: 20px;&#13;
+}&#13;
+.ac-summary-title {&#13;
+  font-size: 18px;&#13;
+  font-weight: 700;&#13;
+  color: #1a2e28;&#13;
+}&#13;
+.ac-badge-pending {&#13;
+  background: #fff3cd;&#13;
+  color: #856404;&#13;
+  padding: 6px 12px;&#13;
+  border-radius: 20px;&#13;
+  font-size: 12px;&#13;
+  font-weight: 600;&#13;
+}&#13;
+.ac-summary-grid {&#13;
+  display: grid;&#13;
+  grid-template-columns: 1fr 1fr;&#13;
+  gap: 16px;&#13;
+}&#13;
+.ac-sum-label {&#13;
+  font-size: 12px;&#13;
+  color: #8aaba4;&#13;
+  margin-bottom: 4px;&#13;
+}&#13;
+.ac-sum-val {&#13;
+  font-size: 14px;&#13;
+  font-weight: 600;&#13;
+  color: #1a2e28;&#13;
+}&#13;
+&#13;
+/* ===== SUCCESS SCREEN (Your existing CSS) ===== */&#13;
+.ac-success-wrap {&#13;
+  text-align: center;&#13;
+  padding: 20px 0 10px;&#13;
+}&#13;
+.ac-success-icon {&#13;
+  width: 64px;&#13;
+  height: 64px;&#13;
+  border-radius: 50%;&#13;
+  background: #0d7a6b;&#13;
+  color: #fff;&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  font-size: 28px;&#13;
+  margin: 0 auto 16px;&#13;
+}&#13;
+.ac-success-title {&#13;
+  font-size: 24px;&#13;
+  font-weight: 700;&#13;
+  color: #0d7a6b;&#13;
+  margin-bottom: 8px;&#13;
+}&#13;
+.ac-success-sub {&#13;
+  font-size: 14px;&#13;
+  color: #4a6560;&#13;
+  max-width: 440px;&#13;
+  margin: 0 auto 16px;&#13;
+  line-height: 1.6;&#13;
+}&#13;
+.ac-success-ref {&#13;
+  font-size: 18px;&#13;
+  font-weight: 700;&#13;
+  color: #000088;&#13;
+  margin-bottom: 20px;&#13;
+}&#13;
+.ac-success-summary {&#13;
+  background: #f0faf8;&#13;
+  border: 1.5px solid #c8e6e0;&#13;
+  border-radius: 10px;&#13;
+  padding: 16px 24px;&#13;
+  max-width: 440px;&#13;
+  margin: 0 auto 24px;&#13;
+  text-align: left;&#13;
+}&#13;
+.ac-success-row {&#13;
+  display: flex;&#13;
+  justify-content: space-between;&#13;
+  padding: 7px 0;&#13;
+  border-bottom: 1px solid #e2e8e6;&#13;
+}&#13;
+.ac-success-row:last-child { border-bottom: none; }&#13;
+.ac-success-label {&#13;
+  font-size: 13px;&#13;
+  color: #8aaba4;&#13;
+}&#13;
+.ac-success-val {&#13;
+  font-size: 13px;&#13;
+  font-weight: 600;&#13;
+  color: #1a2e28;&#13;
+}&#13;
+.ac-success-actions {&#13;
+  display: flex;&#13;
+  gap: 12px;&#13;
+  justify-content: center;&#13;
+  flex-wrap: wrap;&#13;
+}&#13;
+/* Shared avatar image style */&#13;
+.ac-avatar-img {&#13;
+  width: 100%;&#13;
+  height: 100%;&#13;
+  object-fit: cover;&#13;
+  border-radius: 50%;&#13;
+  display: block;&#13;
+}&#13;
+&#13;
+/* Dropdown initials — hidden when photo loads */&#13;
+.ac-dd-initials {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  width: 100%;&#13;
+  height: 100%;&#13;
+  color: #fff;&#13;
+  font-weight: 600;&#13;
+  font-size: 14px;&#13;
+}&#13;
+.ac-dd-initials--hidden {&#13;
+  display: none;&#13;
+}&#13;
+&#13;
+/* Selected bar initials — hidden when photo loads */&#13;
+.ac-sel-initials {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  width: 100%;&#13;
+  height: 100%;&#13;
+  color: #fff;&#13;
+  font-weight: 600;&#13;
+  font-size: 14px;&#13;
+}&#13;
+.ac-sel-initials--hidden {&#13;
+  display: none;&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>ac-provider-selector</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>AC - Provider Selector</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  /* 1. INITIALIZE DATA & LOAD PATIENT RECORD FIRST */
+  data.hasPatientRecord = false;
+  data.visitTypes = [];
+  data.providers = [];
+  data.slotsBooked = [];
+  data.bookingSuccess = false;
+
+  var patientEmail = gs.getUser().getEmail();
+  var patGr = new GlideRecord('x_1942659_ac360_patient');
+  patGr.addQuery('email_address', patientEmail);
+  patGr.query();
+
+  if (patGr.next()) {
+    data.hasPatientRecord = true;
+    data.patientSysId = patGr.getUniqueValue();
+    data.patientName = patGr.getDisplayValue('patient_name');
+  } else {
+    return;
+  }
+
+  /* 2. SYNC VISIT TYPE */
+  var choiceGr = new GlideRecord('sys_choice');
+  choiceGr.addQuery('name', 'x_1942659_ac360_appointment');
+  choiceGr.addQuery('element', 'visit_type');
+  choiceGr.addQuery('inactive', false);
+  choiceGr.orderBy('sequence');
+  choiceGr.query();
+  while (choiceGr.next()) {
+    data.visitTypes.push({
+      label: choiceGr.getDisplayValue('label'),
+      value: choiceGr.getValue('value')
+    });
+  }
+
+  /* SYNC APPOINTMENT TYPE */
+  data.appointmentTypes = [];
+  var typeChoiceGr = new GlideRecord('sys_choice');
+  typeChoiceGr.addQuery('name', 'x_1942659_ac360_appointment');
+  typeChoiceGr.addQuery('element', 'appointment_type');
+  typeChoiceGr.addQuery('inactive', false);
+  typeChoiceGr.orderBy('sequence');
+  typeChoiceGr.query();
+  while (typeChoiceGr.next()) {
+    data.appointmentTypes.push({
+      label: typeChoiceGr.getDisplayValue('label'),
+      value: typeChoiceGr.getValue('value')
+    });
+  }
+
+  /* 3. BI-DIRECTIONAL AVAILABILITY SYNC */
+  if (input && input.action === 'checkAvailability') {
+    var booked = [];
+    var apptGr = new GlideRecord('x_1942659_ac360_appointment');
+    apptGr.addQuery('assigned_to', input.providerSysId);
+    apptGr.addQuery('appointment_date', input.appointmentDate);
+    apptGr.addQuery('appointment_status', '!=', 'Cancelled');
+    apptGr.query();
+    while (apptGr.next()) {
+      booked.push(apptGr.getValue('appointment_time'));
+    }
+    data.slotsBooked = booked;
+    return;
+  }
+
+  /* 4. BOOK APPOINTMENT */
+  if (input && input.action === 'bookAppointment') {
+    try {
+      var appt = new GlideRecord('x_1942659_ac360_appointment');
+      appt.initialize();
+      appt.setValue('patient', input.patientSysId);
+      appt.setValue('assigned_to', input.providerSysId);
+      appt.setValue('visit_type', input.visitType);
+      appt.setValue('appointment_date', input.appointmentDate);
+      appt.setValue('appointment_time', input.appointmentTime);
+      appt.setValue('appointment_status', 'Scheduled');
+      appt.setValue('consultation_notes', input.notes);
+      appt.setValue('appointment_type', input.appointmentType);
+      var newId = appt.insert();
+      if (newId) {
+        appt.get(newId);
+        data.apptNumber = appt.getValue('number');
+        data.bookingSuccess = true;
+      }
+    } catch (e) {
+      data.errorMsg = "System Error: " + e.message;
+    }
+    return;
+  }
+
+  /* 5. LOAD DOCTORS (Initial Page Load Only) */
+  var provGr = new GlideRecord('x_1942659_ac360_provider');
+  provGr.addQuery('status', 'Active');
+  provGr.orderBy('provider_name');
+  provGr.query();
+  while (provGr.next()) {
+    var userSysId = provGr.getValue('provider_name');
+
+    var photoUrl = null;
+    if (userSysId) {
+      var userGr = new GlideRecord('sys_user');
+      if (userGr.get(userSysId)) {
+        var photoVal = userGr.getValue('photo');
+        if (photoVal) {
+          photoUrl = '/sys_attachment.do?sys_id=' + photoVal;
+        }
+      }
+    }
+
+    data.providers.push({
+      sys_id: provGr.getUniqueValue(),
+      provider_name: provGr.getDisplayValue('provider_name'),
+      speciality: provGr.getDisplayValue('speciality'),
+      photo: photoUrl
+    });
+  }
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-21 13:08:25</sys_created_on>
+        <sys_id>dfa8edc53b7f3e50a707b7d643e45a58</sys_id>
+        <sys_mod_count>63</sys_mod_count>
+        <sys_name>AC - Provider Selector</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_widget_dfa8edc53b7f3e50a707b7d643e45a58</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-04-02 19:18:35</sys_updated_on>
+        <template><![CDATA[<div class="ac-wizard-wrap">
+  <div class="ac-gate" ng-hide="data.hasPatientRecord">
+    <div class="ac-gate-title-big">No Access</div>
+    <h3 class="ac-gate-title">Patient Record Required</h3>
+    <p class="ac-gate-msg">
+      You do not have a registered patient profile. Please complete registration to continue.
+    </p>
+    <a href="?id=profile" class="ac-btn-register">Register as a Patient</a>
+  </div>
+
+  <div ng-show="data.hasPatientRecord">
+    
+    <div class="ac-step-bar" ng-hide="c.step === 4">
+      <div class="ac-step" ng-class="{done: c.step>=1, active: c.step===1}">
+        <div class="ac-step-dot">1</div>
+        <div class="ac-step-label">Select Doctor</div>
+      </div>
+      <div class="ac-step" ng-class="{done: c.step>=2, active: c.step===2}">
+        <div class="ac-step-dot">2</div>
+        <div class="ac-step-label">Choose Date &amp; Time</div>
+      </div>
+      <div class="ac-step" ng-class="{done: c.step>=3, active: c.step===3}">
+        <div class="ac-step-dot">3</div>
+        <div class="ac-step-label">Confirm</div>
+      </div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="ac-wizard-content" ng-show="c.step === 1">
+      <p class="ac-step-hint">Select a healthcare provider to continue</p>
+      <div class="ac-search-wrap">
+        <input class="ac-input"
+               type="text"
+               ng-model="c.searchTerm"
+               placeholder="Search by name or specialty..."
+               ng-change="c.filterProviders()" />
+      </div>
+
+      <div class="ac-dropdown-wrap">
+        <div class="ac-dropdown-list" ng-show="c.filteredProviders.length > 0">
+          <div class="ac-dropdown-item"
+               ng-repeat="doc in c.filteredProviders"
+               ng-class="{selected: c.selectedDoc.sys_id === doc.sys_id}"
+               ng-click="c.selectDoc(doc)">
+<div class="ac-dd-avatar">
+  <img ng-if="doc.photo"
+       ng-src="{{doc.photo}}"
+       alt="{{doc.provider_name}}"
+       class="ac-avatar-img"
+       onerror="this.style.display='none'; this.parentNode.querySelector('.ac-dd-initials').style.display='flex';" />
+  <span class="ac-dd-initials" ng-class="{'ac-dd-initials--hidden': doc.photo}">
+    {{ doc.provider_name | limitTo:2 | uppercase }}
+  </span>
+</div>            <div class="ac-dd-info">
+              <div class="ac-dd-name">Dr. {{ doc.provider_name }}</div>
+              <div class="ac-dd-spec">{{ doc.speciality }}</div>
+            </div>
+            <div class="ac-dd-check" ng-show="c.selectedDoc.sys_id === doc.sys_id">&#10004;</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ac-selected-bar" ng-show="c.selectedDoc.sys_id">
+<div class="ac-sel-avatar">
+  <img ng-if="c.selectedDoc.photo"
+       ng-src="{{c.selectedDoc.photo}}"
+       alt="{{c.selectedDoc.provider_name}}"
+       class="ac-avatar-img"
+       onerror="this.style.display='none'; this.parentNode.querySelector('.ac-sel-initials').style.display='flex';" />
+  <span class="ac-sel-initials" ng-class="{'ac-sel-initials--hidden': c.selectedDoc.photo}">
+    {{ c.selectedDoc.provider_name | limitTo:2 | uppercase }}
+  </span>
+</div>        <div>
+          <div class="ac-sel-name">Dr. {{ c.selectedDoc.provider_name }}</div>
+          <div class="ac-sel-spec">{{ c.selectedDoc.speciality }}</div>
+        </div>
+        <span class="ac-sel-badge">&#10004; Selected</span>
+      </div>
+
+      <div class="ac-step-footer">
+        <button class="ac-btn-primary" ng-disabled="!c.selectedDoc.sys_id" ng-click="c.goStep(2)">
+          Next: Pick Date →
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="ac-wizard-content" ng-show="c.step === 2">
+      <div class="ac-form-row">
+        <div class="ac-form-group">
+          <label class="ac-label">Visit Type *</label>
+          <select class="ac-input" ng-model="c.form.visitType">
+            <option value="">-- Select Visit Type --</option>
+            <option ng-repeat="type in data.visitTypes" value="{{type.value}}">
+              {{type.label}}
+            </option>
+          </select>
+        </div>
+        
+        <div class="ac-form-group">
+  <label class="ac-label">Appointment Type *</label>
+  <select class="ac-input" ng-model="c.form.appointmentType">
+    <option value="">-- Select Type --</option>
+    <option ng-repeat="type in data.appointmentTypes" value="{{type.value}}">
+      {{type.label}}
+    </option>
+  </select>
+</div>
+
+        <div class="ac-form-group">
+          <label class="ac-label">Preferred Date *</label>
+          <input class="ac-input"
+                 type="date"
+                 ng-model="c.form.appointmentDate"
+                 min="{{ c.today }}"
+                 ng-change="c.checkAvailability()" />
+        </div>
+      </div>
+
+      <div ng-show="c.loading" class="ac-loading">Checking availability...</div>
+
+      <div ng-show="c.slotsLoaded">
+        <div class="ac-slots-label">Available Time Slots</div>
+        <div class="ac-time-slots">
+          <div ng-repeat="slot in c.allSlots"
+               class="ac-time-slot"
+               ng-class="{selected: c.form.appointmentTime === slot, unavail: c.bookedSlots.indexOf(slot) > -1}"
+               ng-click="c.selectSlot(slot)">
+            {{ slot }}
+          </div>
+        </div>
+      </div>
+
+      <div class="ac-form-group">
+        <label class="ac-label">Notes</label>
+        <textarea class="ac-input ac-textarea"
+                  ng-model="c.form.notes"
+                  placeholder="Brief description..."></textarea>
+      </div>
+
+      <div class="ac-error" ng-show="c.stepError">{{ c.stepError }}</div>
+
+      <div class="ac-step-footer-2">
+        <button class="ac-btn-secondary" ng-click="c.goStep(1)">← Back</button>
+        <button class="ac-btn-primary" ng-click="c.goStep(3)">Review →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="ac-wizard-content" ng-show="c.step === 3">
+      <div class="ac-summary-box">
+        <div class="ac-summary-header">
+          <div class="ac-summary-title">Appointment Summary</div>
+          <span class="ac-badge-pending">Pending</span>
+        </div>
+
+        <div class="ac-summary-grid">
+          <div><div class="ac-sum-label">Patient</div><div class="ac-sum-val">{{ data.patientName }}</div></div>
+          <div><div class="ac-sum-label">Doctor</div><div class="ac-sum-val">Dr. {{ c.selectedDoc.provider_name }}</div></div>
+          <div><div class="ac-sum-label">Department</div><div class="ac-sum-val">{{ c.selectedDoc.speciality }}</div></div>
+          <div><div class="ac-sum-label">Visit Type</div><div class="ac-sum-val">{{ c.form.visitType }}</div></div>
+          <div><div class="ac-sum-label">Appt Type</div><div class="ac-sum-val">{{ c.appointmentTypeLabel }}</div></div>
+          <div><div class="ac-sum-label">Date</div><div class="ac-sum-val">{{ c.formattedDate }}</div></div>
+          <div><div class="ac-sum-label">Time</div><div class="ac-sum-val">{{ c.form.appointmentTime }}</div></div>
+        </div>
+      </div>
+
+      <div class="ac-step-footer-2">
+        <button class="ac-btn-secondary" ng-click="c.goStep(2)">← Back</button>
+        <button class="ac-btn-primary" ng-click="c.submitBooking()">Confirm Booking</button>
+      </div>
+    </div>
+
+    <!-- ✅ STEP 4 (UPDATED PROFESSIONAL VERSION) -->
+    <div class="ac-wizard-content" ng-show="c.step === 4">
+      <div class="ac-success-wrap">
+        
+        <div class="ac-success-icon">&#10003;</div>
+        
+        <h3 class="ac-success-title">Appointment Confirmed</h3>
+        
+        <p class="ac-success-sub">
+          Your appointment has been successfully scheduled. Please arrive 10 minutes early.
+        </p>
+
+        <div class="ac-success-ref">
+          Booking ID: <strong>{{ data.apptNumber }}</strong>
+        </div>
+
+        <div class="ac-success-summary">
+
+          <div class="ac-success-row">
+            <span class="ac-success-label">Patient</span>
+            <span class="ac-success-val">{{ data.patientName }}</span>
+          </div>
+
+          <div class="ac-success-row">
+            <span class="ac-success-label">Doctor</span>
+            <span class="ac-success-val">Dr. {{ c.selectedDoc.provider_name }}</span>
+          </div>
+
+          <div class="ac-success-row">
+            <span class="ac-success-label">Department</span>
+            <span class="ac-success-val">{{ c.selectedDoc.speciality }}</span>
+          </div>
+
+          <div class="ac-success-row">
+            <span class="ac-success-label">Visit Type</span>
+            <span class="ac-success-val">{{ c.form.visitType }}</span>
+          </div>
+          
+          <div class="ac-success-row">
+    <span class="ac-success-label">Appt Type</span>
+    <span class="ac-success-val">{{ c.appointmentTypeLabel }}</span>
+  </div>
+
+          <div class="ac-success-row">
+            <span class="ac-success-label">Date</span>
+            <span class="ac-success-val">{{ c.formattedDate }}</span>
+          </div>
+
+          <div class="ac-success-row">
+            <span class="ac-success-label">Time</span>
+            <span class="ac-success-val">{{ c.form.appointmentTime }}</span>
+          </div>
+
+          <div class="ac-success-row" ng-show="c.form.notes">
+            <span class="ac-success-label">Notes</span>
+            <span class="ac-success-val">{{ c.form.notes }}</span>
+          </div>
+
+        </div>
+
+        <div class="ac-success-actions">
+
+          <a class="ac-btn-primary" target="_blank"
+             ng-href="https://www.google.com/calendar/render?action=TEMPLATE&text=Medical Appointment - Dr. {{ c.selectedDoc.provider_name }}">
+            Add to Calendar
+          </a>
+
+          <a href="?id=my_appointments" class="ac-btn-secondary">
+            My Appointments
+          </a>
+
+          <button class="ac-btn-secondary" ng-click="c.resetWizard()">
+            Book Another
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>dfa8edc53b7f3e50a707b7d643e45a58</id>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-21 13:08:24</sys_created_on>
+        <sys_id>1fc8e9c53b7f3e50a707b7d643e45a6e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-21 13:08:24</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

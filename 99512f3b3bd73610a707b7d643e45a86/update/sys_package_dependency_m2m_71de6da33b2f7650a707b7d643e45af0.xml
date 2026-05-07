@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_package_dependency_m2m">
+    <sys_package_dependency_m2m action="INSERT_OR_UPDATE">
+        <dependency display_value="External User Self-Registration" source="com.snc.external_user_self_registration">457669a33beb7650a707b7d643e45a0b</dependency>
+        <min_version>1.0.0</min_version>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-16 21:43:54</sys_created_on>
+        <sys_id>71de6da33b2f7650a707b7d643e45af0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-16 21:43:54</sys_updated_on>
+    </sys_package_dependency_m2m>
+</record_update>

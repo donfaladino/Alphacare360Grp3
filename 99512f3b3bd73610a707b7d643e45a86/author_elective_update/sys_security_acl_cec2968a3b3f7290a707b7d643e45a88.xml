@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl">
+    <sys_security_acl action="DELETE">
+        <active>true</active>
+        <admin_overrides>true</admin_overrides>
+        <advanced>true</advanced>
+        <applies_to/>
+        <condition/>
+        <decision_type>allow</decision_type>
+        <description>Allow write for records in x_1942659_ac360_appointment, for users with role x_1942659_ac360.alphacare.doctor, and if the ACL script returns true.</description>
+        <local_or_existing>Local</local_or_existing>
+        <name>x_1942659_ac360_appointment</name>
+        <operation display_value="write">write</operation>
+        <script><![CDATA[answer = false;
+
+if (gs.hasRole('x_1942659_ac360.admin')) {
+  answer = true;
+} else if (gs.hasRole('x_1942659_ac360.alphacare.doctor')) {
+  var provider = new GlideRecord('x_1942659_ac360_provider');
+  provider.addQuery('provider_name', gs.getUserID());
+  provider.query();
+  if (provider.next()) {
+    answer = (current.getValue('assigned_to') == provider.getUniqueValue());
+  }
+}]]></script>
+        <security_attribute/>
+        <sys_class_name>sys_security_acl</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-24 18:46:16</sys_created_on>
+        <sys_id>cec2968a3b3f7290a707b7d643e45a88</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>x_1942659_ac360_appointment</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sys_security_acl_cec2968a3b3f7290a707b7d643e45a88</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-24 20:17:07</sys_updated_on>
+        <type display_value="record">record</type>
+    </sys_security_acl>
+    <sys_es_latest_script action="DELETE">
+        <id>cec2968a3b3f7290a707b7d643e45a88</id>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-24 18:46:12</sys_created_on>
+        <sys_id>f4e2d28a3b3f7290a707b7d643e45a75</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-24 18:46:12</sys_updated_on>
+        <table>sys_security_acl</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sys_security_acl_cec2968a3b3f7290a707b7d643e45a88</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_security_acl"&gt;&lt;sys_security_acl action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;admin_overrides&gt;true&lt;/admin_overrides&gt;&lt;advanced&gt;true&lt;/advanced&gt;&lt;applies_to/&gt;&lt;condition/&gt;&lt;decision_type&gt;allow&lt;/decision_type&gt;&lt;description&gt;Allow write for records in x_1942659_ac360_appointment, for users with role x_1942659_ac360.alphacare.doctor, and if the ACL script returns true.&lt;/description&gt;&lt;local_or_existing&gt;Local&lt;/local_or_existing&gt;&lt;name&gt;x_1942659_ac360_appointment&lt;/name&gt;&lt;operation display_value="write"&gt;write&lt;/operation&gt;&lt;script&gt;&lt;![CDATA[answer = false;
+
+if (gs.hasRole('x_1942659_ac360.admin')) {
+  answer = true;
+} else if (gs.hasRole('x_1942659_ac360.alphacare.doctor')) {
+  var provider = new GlideRecord('x_1942659_ac360_provider');
+  provider.addQuery('provider_name', gs.getUserID());
+  provider.query();
+  if (provider.next()) {
+    answer = (current.getValue('assigned_to') == provider.getUniqueValue());
+  }
+}]]&gt;&lt;/script&gt;&lt;security_attribute/&gt;&lt;sys_class_name&gt;sys_security_acl&lt;/sys_class_name&gt;&lt;sys_created_by&gt;pedet&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-03-24 18:46:16&lt;/sys_created_on&gt;&lt;sys_id&gt;cec2968a3b3f7290a707b7d643e45a88&lt;/sys_id&gt;&lt;sys_mod_count&gt;3&lt;/sys_mod_count&gt;&lt;sys_name&gt;x_1942659_ac360_appointment&lt;/sys_name&gt;&lt;sys_package display_value="AlphaCare 360" source="x_1942659_ac360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="AlphaCare 360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_security_acl_cec2968a3b3f7290a707b7d643e45a88&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;pedet&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-03-24 20:17:07&lt;/sys_updated_on&gt;&lt;type display_value="record"&gt;record&lt;/type&gt;&lt;/sys_security_acl&gt;&lt;sys_es_latest_script action="INSERT_OR_UPDATE"&gt;&lt;id&gt;cec2968a3b3f7290a707b7d643e45a88&lt;/id&gt;&lt;sys_created_by&gt;pedet&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-03-24 18:46:12&lt;/sys_created_on&gt;&lt;sys_id&gt;f4e2d28a3b3f7290a707b7d643e45a75&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_updated_by&gt;pedet&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-03-24 18:46:12&lt;/sys_updated_on&gt;&lt;table&gt;sys_security_acl&lt;/table&gt;&lt;use_es_latest&gt;true&lt;/use_es_latest&gt;&lt;/sys_es_latest_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>1003887636</payload_hash>
+        <record_name>x_1942659_ac360_appointment</record_name>
+        <reverted_from/>
+        <source>707881413bfb3e50a707b7d643e45a69</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-24 20:17:07</sys_created_on>
+        <sys_id>e8b722c23bbf7290a707b7d643e45a18</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d217e6edc0000001</sys_recorded_at>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-24 20:17:07</sys_updated_on>
+        <type>Access Control</type>
+        <update_guid>a0b722c272bf72904aafc4be0b32c818</update_guid>
+        <update_guid_history>a0b722c272bf72904aafc4be0b32c818:1003887636,8067ea822fbf72903cf40ca24778c494:-1653904368,c7651e4e383f7290b72a5a1ce50b6fd3:-1291540195,71e25a8ac83f729093c3a2f253b4e908:-95779707</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-25 21:38:41</sys_created_on>
+        <sys_db_object display_value="" name="sys_security_acl">sys_security_acl</sys_db_object>
+        <sys_id>037453fa400d49959e4dcfbb093ff111</sys_id>
+        <sys_metadata>cec2968a3b3f7290a707b7d643e45a88</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1942659_ac360_appointment</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent display_value="x_1942659_ac360_appointment">1921df4a3b63fe10a707b7d643e45a4d</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sys_security_acl_cec2968a3b3f7290a707b7d643e45a88</sys_update_name>
+        <sys_update_version display_value="sys_security_acl_cec2968a3b3f7290a707b7d643e45a88">e8b722c23bbf7290a707b7d643e45a18</sys_update_version>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-25 21:38:41</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

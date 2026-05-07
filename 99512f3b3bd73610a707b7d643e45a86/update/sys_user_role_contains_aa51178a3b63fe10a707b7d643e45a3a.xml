@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role_contains">
+    <sys_user_role_contains action="INSERT_OR_UPDATE">
+        <contains display_value="alphacare.user" name="alphacare.user">e951e3b73b9b3610a707b7d643e45aee</contains>
+        <role display_value="x_1942659_ac360.alphacare.appointment" name="x_1942659_ac360.alphacare.appointment">6141d38a3b63fe10a707b7d643e45a08</role>
+        <sys_class_name>sys_user_role_contains</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-12 13:03:25</sys_created_on>
+        <sys_id>aa51178a3b63fe10a707b7d643e45a3a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>alphacare.user.x_1942659_ac360.alphacare.appointment</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sys_user_role_contains_aa51178a3b63fe10a707b7d643e45a3a</sys_update_name>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-12 13:03:25</sys_updated_on>
+    </sys_user_role_contains>
+</record_update>

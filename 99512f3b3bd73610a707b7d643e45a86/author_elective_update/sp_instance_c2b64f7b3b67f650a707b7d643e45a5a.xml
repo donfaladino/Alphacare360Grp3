@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_instance">
+    <sp_instance action="DELETE">
+        <active>true</active>
+        <class_name/>
+        <color>default</color>
+        <css/>
+        <glyph/>
+        <id/>
+        <order>2</order>
+        <roles/>
+        <short_description/>
+        <size>md</size>
+        <sp_column display_value="1">4d22dab73b63f650a707b7d643e45a57</sp_column>
+        <sp_widget display_value="SC Catalog Item">3c29786e87133200e0ef0cf888cb0bdf</sp_widget>
+        <sys_class_name>sp_instance</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-17 22:46:20</sys_created_on>
+        <sys_id>c2b64f7b3b67f650a707b7d643e45a5a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_instance_c2b64f7b3b67f650a707b7d643e45a5a</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-17 22:46:20</sys_updated_on>
+        <title/>
+        <url/>
+        <widget_parameters/>
+    </sp_instance>
+    <sys_translated_text action="DELETE" query="documentkey=c2b64f7b3b67f650a707b7d643e45a5a"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sp_instance_c2b64f7b3b67f650a707b7d643e45a5a</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_instance"><sp_instance action="INSERT_OR_UPDATE"><active>true</active><class_name/><color>default</color><css/><glyph/><id/><order>2</order><roles/><short_description/><size>md</size><sp_column display_value="1">4d22dab73b63f650a707b7d643e45a57</sp_column><sp_widget display_value="SC Catalog Item">3c29786e87133200e0ef0cf888cb0bdf</sp_widget><sys_class_name>sp_instance</sys_class_name><sys_created_by>pedet</sys_created_by><sys_created_on>2026-03-17 22:46:20</sys_created_on><sys_id>c2b64f7b3b67f650a707b7d643e45a5a</sys_id><sys_mod_count>0</sys_mod_count><sys_name/><sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package><sys_policy/><sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope><sys_update_name>sp_instance_c2b64f7b3b67f650a707b7d643e45a5a</sys_update_name><sys_updated_by>pedet</sys_updated_by><sys_updated_on>2026-03-17 22:46:20</sys_updated_on><title/><url/><widget_parameters/></sp_instance><sys_translated_text action="delete_multiple" query="documentkey=c2b64f7b3b67f650a707b7d643e45a5a"/></record_update>]]></payload>
+        <payload_hash>-768177207</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>49e4f42f3ba77650a707b7d643e45a8a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-17 22:46:20</sys_created_on>
+        <sys_id>c6b64f7b3b67f650a707b7d643e45a5c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19cfdfa89050000001</sys_recorded_at>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-17 22:46:20</sys_updated_on>
+        <type>Instance</type>
+        <update_guid>cab64f7bf667f65014963ded1824c85b</update_guid>
+        <update_guid_history>cab64f7bf667f65014963ded1824c85b:-768177207</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="">c956dffb3ba7f650a707b7d643e45ae2</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-17 23:54:32</sys_created_on>
+        <sys_db_object display_value="" name="sp_instance">sp_instance</sys_db_object>
+        <sys_id>5a76f146c5724ee09918ed063799ac40</sys_id>
+        <sys_metadata>c2b64f7b3b67f650a707b7d643e45a5a</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sp_instance_c2b64f7b3b67f650a707b7d643e45a5a</sys_update_name>
+        <sys_update_version display_value="sp_instance_c2b64f7b3b67f650a707b7d643e45a5a">c6b64f7b3b67f650a707b7d643e45a5c</sys_update_version>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-17 23:54:32</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

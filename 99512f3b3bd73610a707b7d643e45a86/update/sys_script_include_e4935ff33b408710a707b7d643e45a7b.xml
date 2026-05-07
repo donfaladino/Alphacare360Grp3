@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_1942659_ac360.PDFPaymentReceipt</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>PDFPaymentReceipt</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var PDFPaymentReceipt = Class.create();
+PDFPaymentReceipt.prototype = {
+    initialize: function() {},
+
+    /**
+     * Main entry point to generate and attach the invoice
+     * @param {string} billingSysId - The sys_id of the billing record
+     */
+    generateInvoice: function(billingSysId) {
+        var billingGR = new GlideRecord('x_1942659_ac360_billing');
+        if (!billingGR.get(billingSysId)) {
+            gs.error("PDFPaymentReceipt: Could not find billing record " + billingSysId);
+            return;
+        }
+
+		//Date formatter
+		var date = new Date();
+
+		var day = date.getDate();
+		var month = date.getMonth() + 1;
+		var year = date.getFullYear();
+
+		// This arrangement can be altered based on how we want the date's format to appear.
+		var current_date = `${day}/${month}/${year}`;
+		
+		//Fetching placeholder values from record
+		billingGR.addQuery("sys_id", billingSysId);
+		billingGR.query();
+		while (billingGR.next()) {
+			var patient_name= billingGR.patient.getDisplayValue();
+			var patient_address = billingGR.patient.address.getDisplayValue();
+			var patient_phone = billingGR.patient.phone_number.getDisplayValue();
+			var invoice_number = billingGR.number.getValue();
+			var date_issued = current_date;
+			var appointment_date = billingGR.appointment.appointment_date.getDisplayValue();
+			var issue_raised = billingGR.appointment.consultation_notes.getDisplayValue();
+			var appointment_id = billingGR.appointment.number.getDisplayValue();
+			var doctor_name = billingGR.appointment.assigned_to.getDisplayValue();
+			var amount = billingGR.amount.getValue();
+
+		}
+
+		var html = this._getHTMLTemplate();
+        if (!html) return;
+
+        // Populate placeholders
+        html = html.replace(/{{patient_name}}/g, patient_name);
+		html = html.replace(/{{patient_address}}/g, patient_address);
+		html = html.replace(/{{patient_phone}}/g, patient_phone);
+        html = html.replace(/{{invoice_number}}/g, invoice_number);
+        html = html.replace(/{{amount}}/g, amount);
+		html = html.replace(/{{subtotal_amount}}/g, amount);
+		html = html.replace(/{{total_amount}}/g, amount);
+		html = html.replace(/{{date_issued}}/g, date_issued);
+		html = html.replace(/{{date_of_visit}}/g, appointment_date);
+		html = html.replace(/{{issue_raised}}/g, issue_raised);
+		html = html.replace(/{{appointment_id}}/g, appointment_id);
+		html = html.replace(/{{doctor_name}}/g, doctor_name);
+
+
+        // Generate PDF
+        var pdfAPI = new sn_pdfgeneratorutils.PDFGenerationAPI();
+        var pdfName = "Invoice_" + invoice_number;
+        
+        var result = pdfAPI.convertToPDF(html, 'x_1942659_ac360_billing', billingSysId, pdfName);
+
+        if (result.attachment_id) {
+            gs.info("PDFPaymentReceipt: Invoice generated for " + billingGR.number);
+        } else {
+            gs.error("PDFPaymentReceipt: Failed to generate PDF. Error: " + result.message);
+        }
+    },
+
+    /**
+     * Helper to load the UI Macro content
+     */
+    _getHTMLTemplate: function() {
+        var macroGR = new GlideRecord('sys_ui_macro');
+        if (macroGR.get('name', 'patient_invoice_template')) {
+            var rawXML = macroGR.getValue('xml');
+            var match = rawXML.match(/<!\[CDATA\[([\s\S]*?)\]\]>/);
+            return (match && match[1]) ? match[1].trim() : "";
+        }
+        gs.error("PDFPaymentReceipt: UI Macro 'patient_invoice_template' not found.");
+        return "";
+    },
+
+    type: 'PDFPaymentReceipt'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>aakanni</sys_created_by>
+        <sys_created_on>2026-04-11 21:25:51</sys_created_on>
+        <sys_id>e4935ff33b408710a707b7d643e45a7b</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>PDFPaymentReceipt</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sys_script_include_e4935ff33b408710a707b7d643e45a7b</sys_update_name>
+        <sys_updated_by>aakanni</sys_updated_by>
+        <sys_updated_on>2026-04-12 00:29:45</sys_updated_on>
+    </sys_script_include>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>e4935ff33b408710a707b7d643e45a7b</id>
+        <sys_created_by>aakanni</sys_created_by>
+        <sys_created_on>2026-04-11 21:25:49</sys_created_on>
+        <sys_id>6604ebb33b808710a707b7d643e45ac6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>aakanni</sys_updated_by>
+        <sys_updated_on>2026-04-11 21:25:49</sys_updated_on>
+        <table>sys_script_include</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script_client">
+    <sys_script_client action="DELETE">
+        <active>true</active>
+        <applies_extended>false</applies_extended>
+        <condition/>
+        <description>Populate Consent Text</description>
+        <field/>
+        <global>true</global>
+        <isolate_script>true</isolate_script>
+        <messages/>
+        <name>Populate Consent Text</name>
+        <order/>
+        <script><![CDATA[function onLoad() {
+
+if(!g_form.getValue('consent_text')){
+
+g_form.setValue('consent_text', `
+<div style="font-family: Arial; padding:20px; line-height:1.6">
+
+<h2 style="text-align:center;">ALPHACARE PATIENT CONSENT AND DISCLOSURE FORM</h2>
+
+<h3>Purpose of Consent</h3>
+<p>
+By signing this form, I acknowledge that I am seeking medical consultation and related healthcare services 
+from AlphaCare Hospital through its healthcare management system. I understand that the purpose of this form 
+is to confirm my consent for the hospital and its medical personnel to provide medical evaluation, diagnosis, 
+treatment, and related services.
+</p>
+
+<h3>Consent for Medical Treatment</h3>
+<p>
+I hereby voluntarily consent to receive medical consultation, examination, diagnostic procedures, and 
+treatment from qualified healthcare providers associated with AlphaCare Hospital. I understand that such 
+services may include medical assessments, follow-up consultations, referrals, or other healthcare services 
+deemed necessary by the attending provider.
+</p>
+
+<h3>Use of Medical Information</h3>
+<p>
+I acknowledge that information related to my health, including personal details, medical history, symptoms, 
+diagnoses, treatments, and related records, may be collected, stored, and processed within the AlphaCare 
+healthcare management system for the purpose of delivering healthcare services. I understand that this 
+information will be handled confidentially and used only for legitimate medical, administrative, and 
+billing purposes.
+</p>
+
+<h3>Privacy and Confidentiality</h3>
+<p>
+AlphaCare Hospital is committed to maintaining the confidentiality of my medical information. My personal 
+and medical records will only be accessed by authorized healthcare professionals and administrative staff 
+who require the information in order to provide care, manage appointments, or process billing.
+</p>
+
+<h3>Billing and Financial Responsibility</h3>
+<p>
+I acknowledge that medical services provided may be subject to billing charges. I agree to take responsibility 
+for payments related to consultations, procedures, medications, or other services received unless covered by 
+an applicable insurance provider or healthcare plan.
+</p>
+
+<h3>Right to Ask Questions</h3>
+<p>
+I understand that I have the right to ask questions about the services provided, the nature of the treatment, 
+and any associated risks or alternatives. I confirm that I have had the opportunity to request clarification 
+where necessary.
+</p>
+
+<h3>Voluntary Agreement</h3>
+<p>
+I confirm that I am signing this form voluntarily and that the information I have provided to AlphaCare 
+is accurate to the best of my knowledge.
+</p>
+
+<h3>Consent Confirmation</h3>
+<p>
+By checking the agreement box and submitting this form electronically, I confirm that I have read, 
+understood, and agreed to the terms outlined in this Patient Consent and Disclosure Form.
+</p>
+
+</div>
+`);
+
+}
+
+}]]></script>
+        <sys_class_name>sys_script_client</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-11 06:15:57</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>750a28793ba37e10a707b7d643e45aef</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Populate Consent Text</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sys_script_client_750a28793ba37e10a707b7d643e45aef</sys_update_name>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-11 06:17:17</sys_updated_on>
+        <table>x_1942659_ac360_patient_data_consent</table>
+        <type>onLoad</type>
+        <ui_type>10</ui_type>
+        <view/>
+    </sys_script_client>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sys_script_client_750a28793ba37e10a707b7d643e45aef</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sys_script_client"&gt;&lt;sys_script_client action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;applies_extended&gt;false&lt;/applies_extended&gt;&lt;condition/&gt;&lt;description&gt;Populate Consent Text&lt;/description&gt;&lt;field/&gt;&lt;global&gt;true&lt;/global&gt;&lt;isolate_script&gt;true&lt;/isolate_script&gt;&lt;messages/&gt;&lt;name&gt;Populate Consent Text&lt;/name&gt;&lt;order/&gt;&lt;script&gt;&lt;![CDATA[function onLoad() {
+
+if(!g_form.getValue('consent_text')){
+
+g_form.setValue('consent_text', `
+&lt;div style="font-family: Arial; padding:20px; line-height:1.6"&gt;
+
+&lt;h2 style="text-align:center;"&gt;ALPHACARE PATIENT CONSENT AND DISCLOSURE FORM&lt;/h2&gt;
+
+&lt;h3&gt;Purpose of Consent&lt;/h3&gt;
+&lt;p&gt;
+By signing this form, I acknowledge that I am seeking medical consultation and related healthcare services 
+from AlphaCare Hospital through its healthcare management system. I understand that the purpose of this form 
+is to confirm my consent for the hospital and its medical personnel to provide medical evaluation, diagnosis, 
+treatment, and related services.
+&lt;/p&gt;
+
+&lt;h3&gt;Consent for Medical Treatment&lt;/h3&gt;
+&lt;p&gt;
+I hereby voluntarily consent to receive medical consultation, examination, diagnostic procedures, and 
+treatment from qualified healthcare providers associated with AlphaCare Hospital. I understand that such 
+services may include medical assessments, follow-up consultations, referrals, or other healthcare services 
+deemed necessary by the attending provider.
+&lt;/p&gt;
+
+&lt;h3&gt;Use of Medical Information&lt;/h3&gt;
+&lt;p&gt;
+I acknowledge that information related to my health, including personal details, medical history, symptoms, 
+diagnoses, treatments, and related records, may be collected, stored, and processed within the AlphaCare 
+healthcare management system for the purpose of delivering healthcare services. I understand that this 
+information will be handled confidentially and used only for legitimate medical, administrative, and 
+billing purposes.
+&lt;/p&gt;
+
+&lt;h3&gt;Privacy and Confidentiality&lt;/h3&gt;
+&lt;p&gt;
+AlphaCare Hospital is committed to maintaining the confidentiality of my medical information. My personal 
+and medical records will only be accessed by authorized healthcare professionals and administrative staff 
+who require the information in order to provide care, manage appointments, or process billing.
+&lt;/p&gt;
+
+&lt;h3&gt;Billing and Financial Responsibility&lt;/h3&gt;
+&lt;p&gt;
+I acknowledge that medical services provided may be subject to billing charges. I agree to take responsibility 
+for payments related to consultations, procedures, medications, or other services received unless covered by 
+an applicable insurance provider or healthcare plan.
+&lt;/p&gt;
+
+&lt;h3&gt;Right to Ask Questions&lt;/h3&gt;
+&lt;p&gt;
+I understand that I have the right to ask questions about the services provided, the nature of the treatment, 
+and any associated risks or alternatives. I confirm that I have had the opportunity to request clarification 
+where necessary.
+&lt;/p&gt;
+
+&lt;h3&gt;Voluntary Agreement&lt;/h3&gt;
+&lt;p&gt;
+I confirm that I am signing this form voluntarily and that the information I have provided to AlphaCare 
+is accurate to the best of my knowledge.
+&lt;/p&gt;
+
+&lt;h3&gt;Consent Confirmation&lt;/h3&gt;
+&lt;p&gt;
+By checking the agreement box and submitting this form electronically, I confirm that I have read, 
+understood, and agreed to the terms outlined in this Patient Consent and Disclosure Form.
+&lt;/p&gt;
+
+&lt;/div&gt;
+`);
+
+}
+
+}]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script_client&lt;/sys_class_name&gt;&lt;sys_created_by&gt;fbabatunde&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-03-11 06:15:57&lt;/sys_created_on&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;750a28793ba37e10a707b7d643e45aef&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_name&gt;Populate Consent Text&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="AlphaCare 360" source="x_1942659_ac360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="AlphaCare 360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_client_750a28793ba37e10a707b7d643e45aef&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;fbabatunde&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-03-11 06:17:17&lt;/sys_updated_on&gt;&lt;table&gt;x_1942659_ac360_patient_data_consent&lt;/table&gt;&lt;type&gt;onLoad&lt;/type&gt;&lt;ui_type&gt;10&lt;/ui_type&gt;&lt;view/&gt;&lt;/sys_script_client&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>1844558693</payload_hash>
+        <record_name>Populate Consent Text</record_name>
+        <reverted_from/>
+        <source>e5ec4cdd3babba10a707b7d643e45a8a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-11 06:17:17</sys_created_on>
+        <sys_id>2bcae4b93ba37e10a707b7d643e45ae3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19cdb8adf370000001</sys_recorded_at>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-11 06:17:17</sys_updated_on>
+        <type>Client Script</type>
+        <update_guid>efcae4b9fca37e106b4495b12ba5a9e2</update_guid>
+        <update_guid_history>efcae4b9fca37e106b4495b12ba5a9e2:1844558693,808a60b9b5a37e1072d23a07d2a7bdad:-1985082246</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-12 14:29:47</sys_created_on>
+        <sys_db_object display_value="" name="sys_script_client">sys_script_client</sys_db_object>
+        <sys_id>1c5751709213440ca83ea23f9df6d2a4</sys_id>
+        <sys_metadata>750a28793ba37e10a707b7d643e45aef</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Populate Consent Text</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent display_value="">dccbd0393b637e10a707b7d643e45add</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sys_script_client_750a28793ba37e10a707b7d643e45aef</sys_update_name>
+        <sys_update_version display_value="sys_script_client_750a28793ba37e10a707b7d643e45aef">2bcae4b93ba37e10a707b7d643e45ae3</sys_update_version>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-12 14:29:47</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

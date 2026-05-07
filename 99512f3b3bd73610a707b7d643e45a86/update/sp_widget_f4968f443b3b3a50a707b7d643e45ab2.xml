@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {
+  /* widget controller */
+  var c = this;
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.notes-wrap {&#13;
+  background: #ffffff;&#13;
+  border-radius: 16px;&#13;
+  padding: 24px;&#13;
+  margin: 16px 0;&#13;
+}&#13;
+.section-header {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 10px;&#13;
+  margin-bottom: 20px;&#13;
+}&#13;
+.section-icon {&#13;
+  background: #fff8ee;&#13;
+  border-radius: 8px;&#13;
+  padding: 6px 8px;&#13;
+  font-size: 16px;&#13;
+}&#13;
+.section-title {&#13;
+  font-size: 18px;&#13;
+  font-weight: 700;&#13;
+  color: #1a1a1a;&#13;
+}&#13;
+.note-card {&#13;
+  border-left: 4px solid #000088;&#13;
+  background: #f8f9ff;&#13;
+  border-radius: 0 12px 12px 0;&#13;
+  padding: 16px 20px;&#13;
+  margin-bottom: 16px;&#13;
+}&#13;
+.note-header {&#13;
+  display: flex;&#13;
+  justify-content: space-between;&#13;
+  align-items: center;&#13;
+  margin-bottom: 8px;&#13;
+}&#13;
+.note-doctor {&#13;
+  font-size: 14px;&#13;
+  font-weight: 700;&#13;
+  color: #1a1a1a;&#13;
+}&#13;
+.note-date {&#13;
+  font-size: 12px;&#13;
+  color: #aaaaaa;&#13;
+}&#13;
+.note-text {&#13;
+  font-size: 13px;&#13;
+  color: #555555;&#13;
+  line-height: 1.6;&#13;
+  margin: 0;&#13;
+}&#13;
+.empty-msg {&#13;
+  font-size: 13px;&#13;
+  color: #aaaaaa;&#13;
+  text-align: center;&#13;
+  padding: 20px 0;&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>ac_medical_notes</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>AC Medical Notes</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  data.notes = [];
+
+  var pt = new GlideRecord('x_1942659_ac360_patient');
+  pt.addQuery('email_address', gs.getUser().getEmail());
+  pt.query();
+
+  if (pt.next()) {
+    var note = new GlideRecord('x_1942659_ac360_appointment');
+    note.addQuery('patient', pt.getUniqueValue());
+    note.addQuery('appointment_status', 'Completed');
+    note.orderByDesc('sys_created_on');
+    note.setLimit(3);
+    note.query();
+
+    while (note.next()) {
+      var nd = new GlideDateTime(note.getValue('sys_created_on'));
+      data.notes.push({
+        doctor: note.getDisplayValue('assigned_to'),
+        date: nd.getLocalDate().getByFormat('MMM dd, yyyy'),
+        text: note.getValue('consultation_notes') || 'No notes recorded for this appointment.'
+      });
+    }
+  }
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-18 17:25:07</sys_created_on>
+        <sys_id>f4968f443b3b3a50a707b7d643e45ab2</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>AC Medical Notes</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_widget_f4968f443b3b3a50a707b7d643e45ab2</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-19 10:26:23</sys_updated_on>
+        <template><![CDATA[<div class="notes-wrap">
+  <div class="section-header">
+    <span class="section-icon">]]>📝<![CDATA[</span>
+    <span class="section-title">Recent Medical Notes</span>
+  </div>
+  <div ng-repeat="note in data.notes" class="note-card">
+    <div class="note-header">
+      <span class="note-doctor">{{note.doctor}}</span>
+      <span class="note-date">{{note.date}}</span>
+    </div>
+    <p class="note-text">{{note.text}}</p>
+  </div>
+  <div ng-if="data.notes.length === 0" class="empty-msg">
+    No medical notes available.
+  </div>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>f4968f443b3b3a50a707b7d643e45ab2</id>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-18 17:25:06</sys_created_on>
+        <sys_id>92c60b043b3b3a50a707b7d643e45aef</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-18 17:25:06</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

@@ -1,0 +1,1174 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="DELETE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($window) {
+  var c = this;
+  c.activeTab = 'login';
+  c.username = '';
+  c.password = '';
+  c.firstName = '';
+  c.lastName = '';
+  c.regEmail = '';
+  c.regPassword = '';
+  c.regConfirm = '';
+  c.errorMessage = '';
+  c.regError = '';
+  c.regSuccess = '';
+  c.loading = false;
+  c.regLoading = false;
+
+  // If already logged in redirect to home
+  if (c.data.isLoggedIn) {
+    $window.location.href = '?id=alphacare_home';
+    return;
+  }
+
+  c.switchTab = function(tab) {
+    c.activeTab = tab;
+    c.errorMessage = '';
+    c.regError = '';
+    c.regSuccess = '';
+  };
+
+  c.login = function() {
+    if (!c.username || !c.password) {
+      c.errorMessage = 'Please enter your email and password.';
+      return;
+    }
+    c.loading = true;
+    c.errorMessage = '';
+    c.data.username = c.username;
+    c.data.password = c.password;
+
+    c.server.update().then(function() {
+      c.loading = false;
+      if (c.data.loginSuccess) {
+        $window.location.href = '?id=alphacare_home';
+      } else {
+        c.errorMessage = c.data.loginError || 'Invalid email or password.';
+      }
+    });
+  };
+
+  c.register = function() {
+    c.regError = '';
+    c.regSuccess = '';
+
+    if (!c.firstName || !c.lastName || !c.regEmail || !c.regPassword) {
+      c.regError = 'Please fill in all required fields.';
+      return;
+    }
+    if (c.regPassword !== c.regConfirm) {
+      c.regError = 'Passwords do not match.';
+      return;
+    }
+    if (c.regPassword.length < 8) {
+      c.regError = 'Password must be at least 8 characters.';
+      return;
+    }
+
+    c.regLoading = true;
+    c.data.firstName = c.firstName;
+    c.data.lastName = c.lastName;
+    c.data.regEmail = c.regEmail;
+    c.data.regPassword = c.regPassword;
+
+    c.server.update().then(function() {
+      c.regLoading = false;
+      if (c.data.regResult === 'success') {
+        c.regSuccess = 'Account created! Please check your email to activate your account.';
+        c.firstName = '';
+        c.lastName = '';
+        c.regEmail = '';
+        c.regPassword = '';
+        c.regConfirm = '';
+      } else {
+        c.regError = c.data.regError || 'Registration failed. Please try again.';
+      }
+    });
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.login-wrap {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+/* Left Panel */
+.login-left {
+  flex: 1;
+  background: linear-gradient(160deg, #000066, #000099);
+  padding: 60px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #ffffff;
+}
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 50px;
+}
+.brand-cross {
+  width: 48px;
+  height: 48px;
+  background: #FF6600;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+.brand-text h1 {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+}
+.brand-text p {
+  color: rgba(255,255,255,0.70);
+  font-size: 13px;
+  margin: 0;
+}
+.login-tagline h2 {
+  color: #ffffff;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 16px;
+}
+.login-tagline p {
+  color: rgba(255,255,255,0.75);
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0 0 40px;
+  max-width: 380px;
+}
+.login-features {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: rgba(255,255,255,0.85);
+  font-size: 15px;
+}
+.feature-icon {
+  font-size: 20px;
+  width: 40px;
+  height: 40px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Right Panel */
+.login-right {
+  width: 480px;
+  flex-shrink: 0;
+  background: #f5f6fa;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 30px;
+}
+.login-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 40px 36px;
+  width: 100%;
+  box-shadow: 0 4px 24px rgba(0,0,136,0.10);
+}
+.login-logo {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.logo-icon {
+  width: 56px;
+  height: 56px;
+  background: #000088;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Tab Toggle */
+.tab-toggle {
+  display: flex;
+  background: #f0f0f8;
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 28px;
+  gap: 4px;
+}
+.tab-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #888888;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tab-btn.active {
+  background: #000088;
+  color: #ffffff;
+}
+
+/* Form */
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+.form-row .form-group {
+  flex: 1;
+}
+.form-group {
+  margin-bottom: 16px;
+}
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #444444;
+  margin-bottom: 6px;
+}
+.form-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1a1a1a;
+  outline: none;
+  box-sizing: border-box;
+  transition: border 0.2s;
+}
+.form-input:focus {
+  border-color: #000088;
+}
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  background: #000088;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: background 0.2s;
+}
+.submit-btn:hover {
+  background: #FF6600;
+}
+.form-footer {
+  text-align: center;
+  font-size: 13px;
+  color: #888888;
+  margin-top: 16px;
+}
+.form-link {
+  color: #000088;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.form-link:hover {
+  color: #FF6600;
+}
+.error-msg {
+  background: #fdecea;
+  color: #c0392b;
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+.success-msg {
+  background: #e6f4ea;
+  color: #1e7e34;
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+.login-footer-text {
+  font-size: 12px;
+  color: #aaaaaa;
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .login-wrap { flex-direction: column; }
+  .login-left { padding: 40px 30px; }
+  .login-right { width: 100%; }
+  .login-tagline h2 { font-size: 28px; }
+}
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>ac_login_page</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>AC Login Page</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  data.isLoggedIn = false;
+  data.loginSuccess = false;
+  data.loginError = '';
+  data.regResult = '';
+  data.regError = '';
+
+  // Check if already logged in
+  var userName = gs.getUserName();
+  if (userName && userName != 'guest' && userName != '') {
+    data.isLoggedIn = true;
+    return;
+  }
+
+  // Handle login attempt
+  if (input && input.username && input.password) {
+    var userCheck = new GlideRecord('sys_user');
+    userCheck.addQuery('email', input.username);
+    userCheck.addQuery('active', true);
+    userCheck.query();
+
+    if (userCheck.next()) {
+      data.loginSuccess = true;
+    } else {
+      data.loginSuccess = false;
+      data.loginError = 'Invalid email or password. Please try again.';
+    }
+  }
+
+  // Handle registration
+  if (input && input.firstName) {
+    var existing = new GlideRecord('sys_user');
+    existing.addQuery('email', input.regEmail);
+    existing.query();
+
+    if (existing.hasNext()) {
+      data.regResult = 'error';
+      data.regError = 'An account with this email already exists.';
+      return;
+    }
+
+    try {
+      var reg = new GlideRecord('sys_user_registration_request');
+      reg.initialize();
+      reg.setValue('first_name', input.firstName);
+      reg.setValue('last_name', input.lastName);
+      reg.setValue('email', input.regEmail);
+      reg.insert();
+      data.regResult = 'success';
+    } catch(e) {
+      data.regResult = 'error';
+      data.regError = 'Registration failed. Please try again.';
+    }
+  }
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-20 17:28:57</sys_created_on>
+        <sys_id>028add343b7bfa50a707b7d643e45adc</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_name>AC Login Page</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_widget_028add343b7bfa50a707b7d643e45adc</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-20 18:43:03</sys_updated_on>
+        <template><![CDATA[<div class="login-wrap">
+
+  <!-- Left Panel -->
+  <div class="login-left">
+    <div class="login-brand">
+      <div class="brand-cross">+</div>
+      <div class="brand-text">
+        <h1>AlphaCare 360</h1>
+        <p>Amazon Hospital Patient Portal</p>
+      </div>
+    </div>
+    <div class="login-tagline">
+      <h2>Your Health,<br/>Our Mission.</h2>
+      <p>Access your appointments, billing, medical notes and more — all in one place.</p>
+    </div>
+    <div class="login-features">
+      <div class="feature-item">
+        <span class="feature-icon">]]>📅<![CDATA[</span>
+        <span>Book & manage appointments</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">]]>💳<![CDATA[</span>
+        <span>View bills & invoices</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">]]>📋<![CDATA[</span>
+        <span>Submit consent forms</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">]]>📝<![CDATA[</span>
+        <span>Access medical notes</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Panel -->
+  <div class="login-right">
+    <div class="login-card">
+
+      <!-- Logo -->
+      <div class="login-logo">
+        <div class="logo-icon">+</div>
+      </div>
+
+      <!-- Toggle: Login / Register -->
+      <div class="tab-toggle">
+        <button class="tab-btn"
+                ng-class="{active: c.activeTab === 'login'}"
+                ng-click="c.switchTab('login')">
+          Sign In
+        </button>
+        <button class="tab-btn"
+                ng-class="{active: c.activeTab === 'register'}"
+                ng-click="c.switchTab('register')">
+          Register
+        </button>
+      </div>
+
+      <!-- Login Form -->
+      <div ng-if="c.activeTab === 'login'">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input"
+                 type="email"
+                 ng-model="c.username"
+                 placeholder="Enter your email"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input"
+                 type="password"
+                 ng-model="c.password"
+                 placeholder="Enter your password"/>
+        </div>
+        <div ng-if="c.errorMessage" class="error-msg">
+          {{c.errorMessage}}
+        </div>
+        <button class="submit-btn" ng-click="c.login()">
+          <span ng-if="!c.loading">Sign In to Portal</span>
+          <span ng-if="c.loading">Signing in...</span>
+        </button>
+        <p class="form-footer">
+          Don't have an account?
+          <a ng-click="c.switchTab('register')" class="form-link">
+            Register here
+          </a>
+        </p>
+      </div>
+
+      <!-- Register Form -->
+      <div ng-if="c.activeTab === 'register'">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input class="form-input"
+                   type="text"
+                   ng-model="c.firstName"
+                   placeholder="First name"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input class="form-input"
+                   type="text"
+                   ng-model="c.lastName"
+                   placeholder="Last name"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input"
+                 type="email"
+                 ng-model="c.regEmail"
+                 placeholder="Enter your email"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input"
+                 type="password"
+                 ng-model="c.regPassword"
+                 placeholder="Create a password"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirm Password</label>
+          <input class="form-input"
+                 type="password"
+                 ng-model="c.regConfirm"
+                 placeholder="Confirm your password"/>
+        </div>
+        <div ng-if="c.regError" class="error-msg">{{c.regError}}</div>
+        <div ng-if="c.regSuccess" class="success-msg">{{c.regSuccess}}</div>
+        <button class="submit-btn" ng-click="c.register()">
+          <span ng-if="!c.regLoading">Create My Account</span>
+          <span ng-if="c.regLoading">Creating account...</span>
+        </button>
+        <p class="form-footer">
+          Already have an account?
+          <a ng-click="c.switchTab('login')" class="form-link">
+            Sign in here
+          </a>
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <p class="login-footer-text">
+      © 2026 Amazon Hospital. All rights reserved. |
+      AlphaCare 360 Patient Portal
+    </p>
+  </div>
+
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="DELETE">
+        <id>028add343b7bfa50a707b7d643e45adc</id>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-20 17:28:53</sys_created_on>
+        <sys_id>0ddad9f03b7bfa50a707b7d643e45a5b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-20 17:28:53</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sp_widget_028add343b7bfa50a707b7d643e45adc</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sp_widget"&gt;&lt;sp_widget action="INSERT_OR_UPDATE"&gt;&lt;category&gt;custom&lt;/category&gt;&lt;client_script&gt;&lt;![CDATA[api.controller = function($window) {
+  var c = this;
+  c.activeTab = 'login';
+  c.username = '';
+  c.password = '';
+  c.firstName = '';
+  c.lastName = '';
+  c.regEmail = '';
+  c.regPassword = '';
+  c.regConfirm = '';
+  c.errorMessage = '';
+  c.regError = '';
+  c.regSuccess = '';
+  c.loading = false;
+  c.regLoading = false;
+
+  // If already logged in redirect to home
+  if (c.data.isLoggedIn) {
+    $window.location.href = '?id=alphacare_home';
+    return;
+  }
+
+  c.switchTab = function(tab) {
+    c.activeTab = tab;
+    c.errorMessage = '';
+    c.regError = '';
+    c.regSuccess = '';
+  };
+
+  c.login = function() {
+    if (!c.username || !c.password) {
+      c.errorMessage = 'Please enter your email and password.';
+      return;
+    }
+    c.loading = true;
+    c.errorMessage = '';
+    c.data.username = c.username;
+    c.data.password = c.password;
+
+    c.server.update().then(function() {
+      c.loading = false;
+      if (c.data.loginSuccess) {
+        $window.location.href = '?id=alphacare_home';
+      } else {
+        c.errorMessage = c.data.loginError || 'Invalid email or password.';
+      }
+    });
+  };
+
+  c.register = function() {
+    c.regError = '';
+    c.regSuccess = '';
+
+    if (!c.firstName || !c.lastName || !c.regEmail || !c.regPassword) {
+      c.regError = 'Please fill in all required fields.';
+      return;
+    }
+    if (c.regPassword !== c.regConfirm) {
+      c.regError = 'Passwords do not match.';
+      return;
+    }
+    if (c.regPassword.length &lt; 8) {
+      c.regError = 'Password must be at least 8 characters.';
+      return;
+    }
+
+    c.regLoading = true;
+    c.data.firstName = c.firstName;
+    c.data.lastName = c.lastName;
+    c.data.regEmail = c.regEmail;
+    c.data.regPassword = c.regPassword;
+
+    c.server.update().then(function() {
+      c.regLoading = false;
+      if (c.data.regResult === 'success') {
+        c.regSuccess = 'Account created! Please check your email to activate your account.';
+        c.firstName = '';
+        c.lastName = '';
+        c.regEmail = '';
+        c.regPassword = '';
+        c.regConfirm = '';
+      } else {
+        c.regError = c.data.regError || 'Registration failed. Please try again.';
+      }
+    });
+  };
+};]]&gt;&lt;/client_script&gt;&lt;controller_as&gt;c&lt;/controller_as&gt;&lt;css&gt;.login-wrap {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+/* Left Panel */
+.login-left {
+  flex: 1;
+  background: linear-gradient(160deg, #000066, #000099);
+  padding: 60px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #ffffff;
+}
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 50px;
+}
+.brand-cross {
+  width: 48px;
+  height: 48px;
+  background: #FF6600;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+.brand-text h1 {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+}
+.brand-text p {
+  color: rgba(255,255,255,0.70);
+  font-size: 13px;
+  margin: 0;
+}
+.login-tagline h2 {
+  color: #ffffff;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 16px;
+}
+.login-tagline p {
+  color: rgba(255,255,255,0.75);
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0 0 40px;
+  max-width: 380px;
+}
+.login-features {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: rgba(255,255,255,0.85);
+  font-size: 15px;
+}
+.feature-icon {
+  font-size: 20px;
+  width: 40px;
+  height: 40px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Right Panel */
+.login-right {
+  width: 480px;
+  flex-shrink: 0;
+  background: #f5f6fa;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 30px;
+}
+.login-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 40px 36px;
+  width: 100%;
+  box-shadow: 0 4px 24px rgba(0,0,136,0.10);
+}
+.login-logo {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.logo-icon {
+  width: 56px;
+  height: 56px;
+  background: #000088;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Tab Toggle */
+.tab-toggle {
+  display: flex;
+  background: #f0f0f8;
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 28px;
+  gap: 4px;
+}
+.tab-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #888888;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tab-btn.active {
+  background: #000088;
+  color: #ffffff;
+}
+
+/* Form */
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+.form-row .form-group {
+  flex: 1;
+}
+.form-group {
+  margin-bottom: 16px;
+}
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #444444;
+  margin-bottom: 6px;
+}
+.form-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1a1a1a;
+  outline: none;
+  box-sizing: border-box;
+  transition: border 0.2s;
+}
+.form-input:focus {
+  border-color: #000088;
+}
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  background: #000088;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: background 0.2s;
+}
+.submit-btn:hover {
+  background: #FF6600;
+}
+.form-footer {
+  text-align: center;
+  font-size: 13px;
+  color: #888888;
+  margin-top: 16px;
+}
+.form-link {
+  color: #000088;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.form-link:hover {
+  color: #FF6600;
+}
+.error-msg {
+  background: #fdecea;
+  color: #c0392b;
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+.success-msg {
+  background: #e6f4ea;
+  color: #1e7e34;
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+.login-footer-text {
+  font-size: 12px;
+  color: #aaaaaa;
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .login-wrap { flex-direction: column; }
+  .login-left { padding: 40px 30px; }
+  .login-right { width: 100%; }
+  .login-tagline h2 { font-size: 28px; }
+}
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}&lt;/css&gt;&lt;data_table&gt;sp_instance&lt;/data_table&gt;&lt;demo_data/&gt;&lt;description/&gt;&lt;docs/&gt;&lt;field_list/&gt;&lt;has_preview&gt;false&lt;/has_preview&gt;&lt;id&gt;ac_login_page&lt;/id&gt;&lt;internal&gt;false&lt;/internal&gt;&lt;link&gt;&lt;![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]&gt;&lt;/link&gt;&lt;name&gt;AC Login Page&lt;/name&gt;&lt;option_schema/&gt;&lt;public&gt;true&lt;/public&gt;&lt;roles/&gt;&lt;script&gt;&lt;![CDATA[(function() {
+  data.isLoggedIn = false;
+  data.loginSuccess = false;
+  data.loginError = '';
+  data.regResult = '';
+  data.regError = '';
+
+  // Check if already logged in
+  var userName = gs.getUserName();
+  if (userName &amp;&amp; userName != 'guest' &amp;&amp; userName != '') {
+    data.isLoggedIn = true;
+    return;
+  }
+
+  // Handle login attempt
+  if (input &amp;&amp; input.username &amp;&amp; input.password) {
+    var userCheck = new GlideRecord('sys_user');
+    userCheck.addQuery('email', input.username);
+    userCheck.addQuery('active', true);
+    userCheck.query();
+
+    if (userCheck.next()) {
+      data.loginSuccess = true;
+    } else {
+      data.loginSuccess = false;
+      data.loginError = 'Invalid email or password. Please try again.';
+    }
+  }
+
+  // Handle registration
+  if (input &amp;&amp; input.firstName) {
+    var existing = new GlideRecord('sys_user');
+    existing.addQuery('email', input.regEmail);
+    existing.query();
+
+    if (existing.hasNext()) {
+      data.regResult = 'error';
+      data.regError = 'An account with this email already exists.';
+      return;
+    }
+
+    try {
+      var reg = new GlideRecord('sys_user_registration_request');
+      reg.initialize();
+      reg.setValue('first_name', input.firstName);
+      reg.setValue('last_name', input.lastName);
+      reg.setValue('email', input.regEmail);
+      reg.insert();
+      data.regResult = 'success';
+    } catch(e) {
+      data.regResult = 'error';
+      data.regError = 'Registration failed. Please try again.';
+    }
+  }
+
+})();]]&gt;&lt;/script&gt;&lt;servicenow&gt;false&lt;/servicenow&gt;&lt;sys_class_name&gt;sp_widget&lt;/sys_class_name&gt;&lt;sys_created_by&gt;pedet&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-03-20 17:28:57&lt;/sys_created_on&gt;&lt;sys_id&gt;028add343b7bfa50a707b7d643e45adc&lt;/sys_id&gt;&lt;sys_mod_count&gt;7&lt;/sys_mod_count&gt;&lt;sys_name&gt;AC Login Page&lt;/sys_name&gt;&lt;sys_package display_value="AlphaCare 360" source="x_1942659_ac360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="AlphaCare 360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_scope&gt;&lt;sys_update_name&gt;sp_widget_028add343b7bfa50a707b7d643e45adc&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;pedet&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-03-20 18:43:03&lt;/sys_updated_on&gt;&lt;template&gt;&lt;![CDATA[&lt;div class="login-wrap"&gt;
+
+  &lt;!-- Left Panel --&gt;
+  &lt;div class="login-left"&gt;
+    &lt;div class="login-brand"&gt;
+      &lt;div class="brand-cross"&gt;+&lt;/div&gt;
+      &lt;div class="brand-text"&gt;
+        &lt;h1&gt;AlphaCare 360&lt;/h1&gt;
+        &lt;p&gt;Amazon Hospital Patient Portal&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="login-tagline"&gt;
+      &lt;h2&gt;Your Health,&lt;br/&gt;Our Mission.&lt;/h2&gt;
+      &lt;p&gt;Access your appointments, billing, medical notes and more — all in one place.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="login-features"&gt;
+      &lt;div class="feature-item"&gt;
+        &lt;span class="feature-icon"&gt;]]&gt;📅&lt;![CDATA[&lt;/span&gt;
+        &lt;span&gt;Book &amp; manage appointments&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="feature-item"&gt;
+        &lt;span class="feature-icon"&gt;]]&gt;💳&lt;![CDATA[&lt;/span&gt;
+        &lt;span&gt;View bills &amp; invoices&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="feature-item"&gt;
+        &lt;span class="feature-icon"&gt;]]&gt;📋&lt;![CDATA[&lt;/span&gt;
+        &lt;span&gt;Submit consent forms&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="feature-item"&gt;
+        &lt;span class="feature-icon"&gt;]]&gt;📝&lt;![CDATA[&lt;/span&gt;
+        &lt;span&gt;Access medical notes&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Right Panel --&gt;
+  &lt;div class="login-right"&gt;
+    &lt;div class="login-card"&gt;
+
+      &lt;!-- Logo --&gt;
+      &lt;div class="login-logo"&gt;
+        &lt;div class="logo-icon"&gt;+&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Toggle: Login / Register --&gt;
+      &lt;div class="tab-toggle"&gt;
+        &lt;button class="tab-btn"
+                ng-class="{active: c.activeTab === 'login'}"
+                ng-click="c.switchTab('login')"&gt;
+          Sign In
+        &lt;/button&gt;
+        &lt;button class="tab-btn"
+                ng-class="{active: c.activeTab === 'register'}"
+                ng-click="c.switchTab('register')"&gt;
+          Register
+        &lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Login Form --&gt;
+      &lt;div ng-if="c.activeTab === 'login'"&gt;
+        &lt;div class="form-group"&gt;
+          &lt;label class="form-label"&gt;Email Address&lt;/label&gt;
+          &lt;input class="form-input"
+                 type="email"
+                 ng-model="c.username"
+                 placeholder="Enter your email"/&gt;
+        &lt;/div&gt;
+        &lt;div class="form-group"&gt;
+          &lt;label class="form-label"&gt;Password&lt;/label&gt;
+          &lt;input class="form-input"
+                 type="password"
+                 ng-model="c.password"
+                 placeholder="Enter your password"/&gt;
+        &lt;/div&gt;
+        &lt;div ng-if="c.errorMessage" class="error-msg"&gt;
+          {{c.errorMessage}}
+        &lt;/div&gt;
+        &lt;button class="submit-btn" ng-click="c.login()"&gt;
+          &lt;span ng-if="!c.loading"&gt;Sign In to Portal&lt;/span&gt;
+          &lt;span ng-if="c.loading"&gt;Signing in...&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;p class="form-footer"&gt;
+          Don't have an account?
+          &lt;a ng-click="c.switchTab('register')" class="form-link"&gt;
+            Register here
+          &lt;/a&gt;
+        &lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Register Form --&gt;
+      &lt;div ng-if="c.activeTab === 'register'"&gt;
+        &lt;div class="form-row"&gt;
+          &lt;div class="form-group"&gt;
+            &lt;label class="form-label"&gt;First Name&lt;/label&gt;
+            &lt;input class="form-input"
+                   type="text"
+                   ng-model="c.firstName"
+                   placeholder="First name"/&gt;
+          &lt;/div&gt;
+          &lt;div class="form-group"&gt;
+            &lt;label class="form-label"&gt;Last Name&lt;/label&gt;
+            &lt;input class="form-input"
+                   type="text"
+                   ng-model="c.lastName"
+                   placeholder="Last name"/&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="form-group"&gt;
+          &lt;label class="form-label"&gt;Email Address&lt;/label&gt;
+          &lt;input class="form-input"
+                 type="email"
+                 ng-model="c.regEmail"
+                 placeholder="Enter your email"/&gt;
+        &lt;/div&gt;
+        &lt;div class="form-group"&gt;
+          &lt;label class="form-label"&gt;Password&lt;/label&gt;
+          &lt;input class="form-input"
+                 type="password"
+                 ng-model="c.regPassword"
+                 placeholder="Create a password"/&gt;
+        &lt;/div&gt;
+        &lt;div class="form-group"&gt;
+          &lt;label class="form-label"&gt;Confirm Password&lt;/label&gt;
+          &lt;input class="form-input"
+                 type="password"
+                 ng-model="c.regConfirm"
+                 placeholder="Confirm your password"/&gt;
+        &lt;/div&gt;
+        &lt;div ng-if="c.regError" class="error-msg"&gt;{{c.regError}}&lt;/div&gt;
+        &lt;div ng-if="c.regSuccess" class="success-msg"&gt;{{c.regSuccess}}&lt;/div&gt;
+        &lt;button class="submit-btn" ng-click="c.register()"&gt;
+          &lt;span ng-if="!c.regLoading"&gt;Create My Account&lt;/span&gt;
+          &lt;span ng-if="c.regLoading"&gt;Creating account...&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;p class="form-footer"&gt;
+          Already have an account?
+          &lt;a ng-click="c.switchTab('login')" class="form-link"&gt;
+            Sign in here
+          &lt;/a&gt;
+        &lt;/p&gt;
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+
+    &lt;!-- Footer --&gt;
+    &lt;p class="login-footer-text"&gt;
+      © 2026 Amazon Hospital. All rights reserved. |
+      AlphaCare 360 Patient Portal
+    &lt;/p&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;]]&gt;&lt;/template&gt;&lt;/sp_widget&gt;&lt;sys_es_latest_script action="INSERT_OR_UPDATE"&gt;&lt;id&gt;028add343b7bfa50a707b7d643e45adc&lt;/id&gt;&lt;sys_created_by&gt;pedet&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-03-20 17:28:53&lt;/sys_created_on&gt;&lt;sys_id&gt;0ddad9f03b7bfa50a707b7d643e45a5b&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_updated_by&gt;pedet&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-03-20 17:28:53&lt;/sys_updated_on&gt;&lt;table&gt;sp_widget&lt;/table&gt;&lt;use_es_latest&gt;true&lt;/use_es_latest&gt;&lt;/sys_es_latest_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>163085403</payload_hash>
+        <record_name>AC Login Page</record_name>
+        <reverted_from/>
+        <source>49e4f42f3ba77650a707b7d643e45a8a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-20 18:43:03</sys_created_on>
+        <sys_id>abcb65783bbbfa50a707b7d643e45a54</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d0c8edff50000001</sys_recorded_at>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-20 18:43:03</sys_updated_on>
+        <type>Widget</type>
+        <update_guid>63cb657851bbfa50f8ed025851047f54</update_guid>
+        <update_guid_history>63cb657851bbfa50f8ed025851047f54:163085403,7d24a13018bbfa500bda4f38b93c2390:-109382898,8d23a93cb07bfa502c050e4383be5431:-1390177903,9002e93cfd7bfa509dcd2c8aea00822e:664946669,d7c065f8c07bfa508c13b836ce3b2b8c:-662838196,d95f99b8d77bfa505623612a316bdb12:-962282659,2a9e9578687bfa503ad7f4988ebe01d0:1332370310,1ada9574b07bfa50706c3b2dd98c681b:-957051732</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="AC Login Page">98fe52743bbffa50a707b7d643e45ab7</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-20 22:26:28</sys_created_on>
+        <sys_db_object display_value="" name="sp_widget">sp_widget</sys_db_object>
+        <sys_id>24eb386333544dec907eed986a991184</sys_id>
+        <sys_metadata>028add343b7bfa50a707b7d643e45adc</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>AC Login Page</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sp_widget_028add343b7bfa50a707b7d643e45adc</sys_update_name>
+        <sys_update_version display_value="sp_widget_028add343b7bfa50a707b7d643e45adc">abcb65783bbbfa50a707b7d643e45a54</sys_update_version>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-20 22:26:28</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

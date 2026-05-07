@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_catalog">
+    <sc_cat_item_catalog action="DELETE">
+        <sc_cat_item display_value="AlphaCare Patient Consent">a54e6efb3be3f650a707b7d643e45a99</sc_cat_item>
+        <sc_catalog display_value="AlphaCare 360">7762c3373b67f650a707b7d643e45a82</sc_catalog>
+        <sys_class_name>sc_cat_item_catalog</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-18 00:30:14</sys_created_on>
+        <sys_id>8c8e53b73be7f650a707b7d643e45a69</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>AlphaCare 360.AlphaCare Patient Consent</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sc_cat_item_catalog_8c8e53b73be7f650a707b7d643e45a69</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-18 00:30:14</sys_updated_on>
+    </sc_cat_item_catalog>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sc_cat_item_catalog_8c8e53b73be7f650a707b7d643e45a69</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_catalog"><sc_cat_item_catalog action="INSERT_OR_UPDATE"><sc_cat_item display_value="AlphaCare Patient Consent">a54e6efb3be3f650a707b7d643e45a99</sc_cat_item><sc_catalog display_value="AlphaCare 360">7762c3373b67f650a707b7d643e45a82</sc_catalog><sys_class_name>sc_cat_item_catalog</sys_class_name><sys_created_by>pedet</sys_created_by><sys_created_on>2026-03-18 00:30:14</sys_created_on><sys_id>8c8e53b73be7f650a707b7d643e45a69</sys_id><sys_mod_count>0</sys_mod_count><sys_name>AlphaCare 360.AlphaCare Patient Consent</sys_name><sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package><sys_policy/><sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope><sys_update_name>sc_cat_item_catalog_8c8e53b73be7f650a707b7d643e45a69</sys_update_name><sys_updated_by>pedet</sys_updated_by><sys_updated_on>2026-03-18 00:30:14</sys_updated_on></sc_cat_item_catalog></record_update>]]></payload>
+        <payload_hash>-915170435</payload_hash>
+        <record_name>AlphaCare 360.AlphaCare Patient Consent</record_name>
+        <reverted_from/>
+        <source>49e4f42f3ba77650a707b7d643e45a8a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-18 00:30:14</sys_created_on>
+        <sys_id>008e9bb73be7f650a707b7d643e45a3a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19cfe59a9460000001</sys_recorded_at>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-18 00:30:14</sys_updated_on>
+        <type>Catalog Items Catalog</type>
+        <update_guid>048e9bb7f4e7f6507414798272eb2e39</update_guid>
+        <update_guid_history>048e9bb7f4e7f6507414798272eb2e39:-915170435</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="AlphaCare 360.AlphaCare Patient Consent">38c593583b3f7a50a707b7d643e45ae8</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-19 13:09:01</sys_created_on>
+        <sys_db_object display_value="" name="sc_cat_item_catalog">sc_cat_item_catalog</sys_db_object>
+        <sys_id>04e0480faa0647c1812d35089a87ec61</sys_id>
+        <sys_metadata>8c8e53b73be7f650a707b7d643e45a69</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>AlphaCare 360.AlphaCare Patient Consent</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent display_value="AlphaCare Patient Consent">a54e6efb3be3f650a707b7d643e45a99</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sc_cat_item_catalog_8c8e53b73be7f650a707b7d643e45a69</sys_update_name>
+        <sys_update_version display_value="sc_cat_item_catalog_8c8e53b73be7f650a707b7d643e45a69">008e9bb73be7f650a707b7d643e45a3a</sys_update_version>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-19 13:09:01</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_db_object">
+    <sys_db_object action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <actions_access>false</actions_access>
+        <alter_access>false</alter_access>
+        <caller_access/>
+        <client_scripts_access>false</client_scripts_access>
+        <configuration_access>false</configuration_access>
+        <create_access>false</create_access>
+        <create_access_controls>true</create_access_controls>
+        <delete_access>false</delete_access>
+        <is_extendable>true</is_extendable>
+        <label>Provider</label>
+        <live_feed_enabled>false</live_feed_enabled>
+        <name>x_1942659_ac360_provider</name>
+        <number_ref display_value="DOC">a9e98fce3b23fe10a707b7d643e45aaa</number_ref>
+        <provider_class/>
+        <read_access>true</read_access>
+        <scriptable_table>false</scriptable_table>
+        <super_class/>
+        <sys_class_name>sys_db_object</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-12 12:30:49</sys_created_on>
+        <sys_id>bb7947ce3b23fe10a707b7d643e45a9d</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Provider</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sys_db_object_bb7947ce3b23fe10a707b7d643e45a9d</sys_update_name>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-12 14:18:10</sys_updated_on>
+        <update_access>false</update_access>
+        <user_role display_value="x_1942659_ac360.alphacare.doctor" name="x_1942659_ac360.alphacare.doctor">815a4b023b63fe10a707b7d643e45ab5</user_role>
+        <ws_access>true</ws_access>
+    </sys_db_object>
+</record_update>

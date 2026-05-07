@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {  /* widget controller */  var c = this;};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* Wrapper to prevent CSS bleeding */
+
+.invoice-widget {
+  //font-family: 'DM Sans', sans-serif;
+    /* Primary Blue Shades */
+  --teal-900: #0b2a4f;
+  --teal-800: #0d3d6a;
+  --teal-700: #0f5590;
+  --teal-600: #106db5;
+  --teal-500: #1a84db;
+  --teal-400: #3a9cf0;
+  --teal-300: #6ab6f8;
+  --teal-100: #d0e7ff;
+  --teal-50:  #ebf5ff;
+
+  /* Grayish Blue Shades */
+  --slate-900: #0f182b;
+  --slate-800: #1a2442;
+  --slate-700: #243358;
+  --slate-600: #3a4f7a;
+  --slate-400: #7a93bf;
+  --slate-200: #c8d8ed;
+  --slate-100: #e8f0f8;
+  --slate-50: #f4f8fc;
+
+  /* Accent Colors */
+  --accent-gold: #f0c542;     /* optional warm accent */
+  --accent-red: #e05252;      /* danger/error */
+  --accent-green: #3cb97a;    /* success */
+  --accent-blue: #3b82f6;     /* primary action */
+  --accent-purple: #7b5cf6;   /* secondary action */
+
+  /* Others */
+  --white: #ffffff;
+  --surface: #f0f7ff;  /* light blue surface */
+  --card: #ffffff;
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  /* Shadows (slightly bluish tint) */
+  --shadow-sm: 0 1px 3px rgba(11,42,79,0.07), 0 1px 2px rgba(11,42,79,0.04);
+  --shadow-md: 0 4px 16px rgba(11,42,79,0.10), 0 1px 4px rgba(11,42,79,0.06);
+  --shadow-lg: 0 10px 40px rgba(11,42,79,0.14), 0 4px 12px rgba(11,42,79,0.08);
+  --shadow-xl: 0 24px 64px rgba(11,42,79,0.18);
+
+  /* Transition */
+  --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
+
+}
+
+/* Main card */
+.invoice-widget .invoice-summary {
+  //background: linear-gradient(135deg, #0d3d3a, #116b65);
+  background: linear-gradient(135deg, #0b2a4f, #106db5);
+  border-radius: 18px;
+  padding: 24px 28px;
+  color: #ffffff;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background symbol */
+.invoice-widget .invoice-summary::before {
+  content: '₦';
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 100px;
+  opacity: 0.06;
+  font-weight: 700;
+}
+
+/* Grid layout */
+.invoice-widget .invoice-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* Labels */
+.invoice-widget .inv-stat-label {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #6dd5cb;
+  margin-bottom: 6px;
+}
+
+/* Values */
+.invoice-widget .inv-stat-value {
+  font-size: 26px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Outstanding highlight */
+.invoice-widget .inv-stat-value.outstanding {
+  color: #fbbf24;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .invoice-widget .invoice-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>billing_banner</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Billing Banner</name>
+        <option_schema/>
+        <public>false</public>
+        <roles>snc_external</roles>
+        <script><![CDATA[(function() {
+    var userSysId = gs.getUserID();
+    var patientSysId = '';
+
+    // STEP 1: Find the Patient record for this User
+    var patientGR = new GlideRecord('x_1942659_ac360_patient'); // Replace with your actual Patient table name
+    patientGR.addQuery('patient_name', userSysId); // Replace 'user' with the field name that links to sys_user
+    patientGR.query();
+    
+    if (patientGR.next()) {
+        patientSysId = patientGR.getUniqueValue();
+    }
+
+    // Initialize data
+    data.total = 0;
+    data.paid = 0;
+    data.outstanding = 0;
+
+    // STEP 2: Only query billing if we found a valid patient record
+    if (patientSysId) {
+        var gr = new GlideRecord('x_1942659_ac360_billing');
+        gr.addQuery('patient', patientSysId); 
+        gr.query();
+
+        while (gr.next()) {
+            var amount = parseFloat(gr.getValue('amount')) || 0;
+            var status = gr.getValue('payment_status');
+
+            data.total += amount;
+
+            if (status === 'Paid') {
+                data.paid += amount;
+            } else if (status === 'Pending') {
+                data.outstanding += amount;
+            }
+        }
+    }
+
+    // Formatting logic...
+    function formatCurrency(n) {
+        return "₦" + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+
+    data.totalDisplay = formatCurrency(data.total);
+    data.paidDisplay = formatCurrency(data.paid);
+    data.outstandingDisplay = formatCurrency(data.outstanding);
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>aakanni</sys_created_by>
+        <sys_created_on>2026-03-21 17:52:25</sys_created_on>
+        <sys_id>f7c922093bb37e50a707b7d643e45ae4</sys_id>
+        <sys_mod_count>16</sys_mod_count>
+        <sys_name>Billing Banner</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_widget_f7c922093bb37e50a707b7d643e45ae4</sys_update_name>
+        <sys_updated_by>aakanni</sys_updated_by>
+        <sys_updated_on>2026-03-27 16:50:36</sys_updated_on>
+        <template><![CDATA[<div class="invoice-widget">
+  <div class="invoice-summary">
+    
+    <div class="invoice-summary-grid">
+      
+      <div class="inv-item">
+        <div class="inv-stat-label">Total Invoice</div>
+        <div class="inv-stat-value">{{::c.data.totalDisplay}}</div>
+      </div>
+
+      <div class="inv-item">
+        <div class="inv-stat-label">Paid</div>
+        <div class="inv-stat-value">{{::c.data.paidDisplay}}</div>
+      </div>
+
+      <div class="inv-item">
+        <div class="inv-stat-label">Outstanding</div>
+        <div class="inv-stat-value outstanding">{{::c.data.outstandingDisplay}}</div>
+      </div>
+
+    </div>
+
+  </div>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>f7c922093bb37e50a707b7d643e45ae4</id>
+        <sys_created_by>aakanni</sys_created_by>
+        <sys_created_on>2026-03-27 15:36:19</sys_created_on>
+        <sys_id>e43489433bb3b690a707b7d643e45ac0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>aakanni</sys_updated_by>
+        <sys_updated_on>2026-03-27 15:36:19</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

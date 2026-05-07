@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="m2m_sp_widget_dependency">
+    <m2m_sp_widget_dependency action="DELETE">
+        <sp_dependency display_value="angular-truncate">09e1f1416712220023c82e08f585ef1e</sp_dependency>
+        <sp_widget display_value="Copy of Header Menu">a0a2c2c53bff3e50a707b7d643e45aa1</sp_widget>
+        <sys_class_name>m2m_sp_widget_dependency</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-21 15:01:16</sys_created_on>
+        <sys_id>e0a2c2c53bff3e50a707b7d643e45aa4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>angular-truncate.Copy of Header Menu</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>m2m_sp_widget_dependency_e0a2c2c53bff3e50a707b7d643e45aa4</sys_update_name>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-21 15:01:16</sys_updated_on>
+    </m2m_sp_widget_dependency>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>m2m_sp_widget_dependency_e0a2c2c53bff3e50a707b7d643e45aa4</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="m2m_sp_widget_dependency"><m2m_sp_widget_dependency action="INSERT_OR_UPDATE"><sp_dependency display_value="angular-truncate">09e1f1416712220023c82e08f585ef1e</sp_dependency><sp_widget display_value="Copy of Header Menu">a0a2c2c53bff3e50a707b7d643e45aa1</sp_widget><sys_class_name>m2m_sp_widget_dependency</sys_class_name><sys_created_by>fbabatunde</sys_created_by><sys_created_on>2026-03-21 15:01:16</sys_created_on><sys_id>e0a2c2c53bff3e50a707b7d643e45aa4</sys_id><sys_mod_count>0</sys_mod_count><sys_name>angular-truncate.Copy of Header Menu</sys_name><sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package><sys_policy/><sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope><sys_update_name>m2m_sp_widget_dependency_e0a2c2c53bff3e50a707b7d643e45aa4</sys_update_name><sys_updated_by>fbabatunde</sys_updated_by><sys_updated_on>2026-03-21 15:01:16</sys_updated_on></m2m_sp_widget_dependency></record_update>]]></payload>
+        <payload_hash>-1514461982</payload_hash>
+        <record_name>angular-truncate.Copy of Header Menu</record_name>
+        <reverted_from/>
+        <source>e5ec4cdd3babba10a707b7d643e45a8a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-21 15:01:16</sys_created_on>
+        <sys_id>b0a2ce093bff3e50a707b7d643e45a1a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d10ea31bd0000001</sys_recorded_at>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-21 15:01:16</sys_updated_on>
+        <type>Widget Dependency</type>
+        <update_guid>b4a2ce0902ff3e503bf77f2f8b500f19</update_guid>
+        <update_guid_history>b4a2ce0902ff3e503bf77f2f8b500f19:-1514461982</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="angular-truncate.Copy of Header Menu">70e2f1553b73be50a707b7d643e45a38</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-22 08:30:57</sys_created_on>
+        <sys_db_object display_value="" name="m2m_sp_widget_dependency">m2m_sp_widget_dependency</sys_db_object>
+        <sys_id>0001fd4193b143c780000087121c5799</sys_id>
+        <sys_metadata>e0a2c2c53bff3e50a707b7d643e45aa4</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>angular-truncate.Copy of Header Menu</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>m2m_sp_widget_dependency_e0a2c2c53bff3e50a707b7d643e45aa4</sys_update_name>
+        <sys_update_version display_value="m2m_sp_widget_dependency_e0a2c2c53bff3e50a707b7d643e45aa4">b0a2ce093bff3e50a707b7d643e45a1a</sys_update_version>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-22 08:30:57</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

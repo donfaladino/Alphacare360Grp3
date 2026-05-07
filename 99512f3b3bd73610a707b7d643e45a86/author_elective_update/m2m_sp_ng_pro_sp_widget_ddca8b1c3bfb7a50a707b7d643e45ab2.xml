@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="m2m_sp_ng_pro_sp_widget">
+    <m2m_sp_ng_pro_sp_widget action="DELETE">
+        <sp_angular_provider display_value="scBindHtmlCompile">631d65a287300300e0ef0cf888cb0ba3</sp_angular_provider>
+        <sp_widget display_value="AC Catalog Item">ddcac7d83bfb7a50a707b7d643e45a63</sp_widget>
+        <sys_class_name>m2m_sp_ng_pro_sp_widget</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-19 12:21:00</sys_created_on>
+        <sys_id>ddca8b1c3bfb7a50a707b7d643e45ab2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>scBindHtmlCompile.AC Catalog Item</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>m2m_sp_ng_pro_sp_widget_ddca8b1c3bfb7a50a707b7d643e45ab2</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-19 12:21:00</sys_updated_on>
+    </m2m_sp_ng_pro_sp_widget>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>m2m_sp_ng_pro_sp_widget_ddca8b1c3bfb7a50a707b7d643e45ab2</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="m2m_sp_ng_pro_sp_widget"><m2m_sp_ng_pro_sp_widget action="INSERT_OR_UPDATE"><sp_angular_provider display_value="scBindHtmlCompile">631d65a287300300e0ef0cf888cb0ba3</sp_angular_provider><sp_widget display_value="AC Catalog Item">ddcac7d83bfb7a50a707b7d643e45a63</sp_widget><sys_class_name>m2m_sp_ng_pro_sp_widget</sys_class_name><sys_created_by>pedet</sys_created_by><sys_created_on>2026-03-19 12:21:00</sys_created_on><sys_id>ddca8b1c3bfb7a50a707b7d643e45ab2</sys_id><sys_mod_count>0</sys_mod_count><sys_name>scBindHtmlCompile.AC Catalog Item</sys_name><sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package><sys_policy/><sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope><sys_update_name>m2m_sp_ng_pro_sp_widget_ddca8b1c3bfb7a50a707b7d643e45ab2</sys_update_name><sys_updated_by>pedet</sys_updated_by><sys_updated_on>2026-03-19 12:21:00</sys_updated_on></m2m_sp_ng_pro_sp_widget></record_update>]]></payload>
+        <payload_hash>-1878195476</payload_hash>
+        <record_name>scBindHtmlCompile.AC Catalog Item</record_name>
+        <reverted_from/>
+        <source>49e4f42f3ba77650a707b7d643e45a8a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-19 12:21:00</sys_created_on>
+        <sys_id>11ca8b1c3bfb7a50a707b7d643e45ab5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d060abd6f0000001</sys_recorded_at>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-19 12:21:00</sys_updated_on>
+        <type>Angular Providers</type>
+        <update_guid>15ca8b1c40fb7a50072386445f8198b4</update_guid>
+        <update_guid_history>15ca8b1c40fb7a50072386445f8198b4:-1878195476</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="scBindHtmlCompile.AC Catalog Item">436841203b77ba50a707b7d643e45af4</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-19 21:29:58</sys_created_on>
+        <sys_db_object display_value="" name="m2m_sp_ng_pro_sp_widget">m2m_sp_ng_pro_sp_widget</sys_db_object>
+        <sys_id>2216d8b276234c3193fe50ef9099d0c9</sys_id>
+        <sys_metadata>ddca8b1c3bfb7a50a707b7d643e45ab2</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>scBindHtmlCompile.AC Catalog Item</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>m2m_sp_ng_pro_sp_widget_ddca8b1c3bfb7a50a707b7d643e45ab2</sys_update_name>
+        <sys_update_version display_value="m2m_sp_ng_pro_sp_widget_ddca8b1c3bfb7a50a707b7d643e45ab2">11ca8b1c3bfb7a50a707b7d643e45ab5</sys_update_version>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-19 21:29:58</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

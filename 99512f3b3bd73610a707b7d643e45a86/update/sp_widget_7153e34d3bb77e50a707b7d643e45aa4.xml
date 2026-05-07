@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {  /* widget controller */  var c = this;};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .section-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: #0b2a4f;
+  }
+
+  }
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>billing_header</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Billing Header</name>
+        <option_schema/>
+        <public>false</public>
+        <roles>snc_external</roles>
+        <script><![CDATA[(function() {  /* populate the 'data' object */  /* e.g., data.table = $sp.getValue('table'); */})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>aakanni</sys_created_by>
+        <sys_created_on>2026-03-21 22:03:47</sys_created_on>
+        <sys_id>7153e34d3bb77e50a707b7d643e45aa4</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>Billing Header</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_widget_7153e34d3bb77e50a707b7d643e45aa4</sys_update_name>
+        <sys_updated_by>aakanni</sys_updated_by>
+        <sys_updated_on>2026-03-27 15:36:45</sys_updated_on>
+        <template><![CDATA[<div class="section-header">
+      <div>
+        <div class="section-title">Billing &amp; Invoices</div>
+      </div>
+    </div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>7153e34d3bb77e50a707b7d643e45aa4</id>
+        <sys_created_by>aakanni</sys_created_by>
+        <sys_created_on>2026-03-27 15:36:38</sys_created_on>
+        <sys_id>954445cf3b73b690a707b7d643e45a10</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>aakanni</sys_updated_by>
+        <sys_updated_on>2026-03-27 15:36:38</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

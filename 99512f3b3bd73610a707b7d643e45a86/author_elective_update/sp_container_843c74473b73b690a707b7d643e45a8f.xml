@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_container">
+    <sp_container action="DELETE">
+        <background_color/>
+        <background_image/>
+        <background_style>default</background_style>
+        <bootstrap_alt>false</bootstrap_alt>
+        <class_name/>
+        <container_class_name/>
+        <name>Billing Widgets test - Container 3</name>
+        <order>3</order>
+        <semantic_tag/>
+        <sp_page display_value="billing_widgets_test">2b39f84f3b33b690a707b7d643e45aef</sp_page>
+        <subheader>false</subheader>
+        <sys_class_name>sp_container</sys_class_name>
+        <sys_created_by>aakanni</sys_created_by>
+        <sys_created_on>2026-03-27 15:01:20</sys_created_on>
+        <sys_id>843c74473b73b690a707b7d643e45a8f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Billing Widgets test - Container 3</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_container_843c74473b73b690a707b7d643e45a8f</sys_update_name>
+        <sys_updated_by>aakanni</sys_updated_by>
+        <sys_updated_on>2026-03-27 15:01:20</sys_updated_on>
+        <title/>
+        <width>container</width>
+    </sp_container>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sp_container_843c74473b73b690a707b7d643e45a8f</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_container"><sp_container action="INSERT_OR_UPDATE"><background_color/><background_image/><background_style>default</background_style><bootstrap_alt>false</bootstrap_alt><class_name/><container_class_name/><name>Billing Widgets test - Container 3</name><order>3</order><semantic_tag/><sp_page display_value="billing_widgets_test">2b39f84f3b33b690a707b7d643e45aef</sp_page><subheader>false</subheader><sys_class_name>sp_container</sys_class_name><sys_created_by>aakanni</sys_created_by><sys_created_on>2026-03-27 15:01:20</sys_created_on><sys_id>843c74473b73b690a707b7d643e45a8f</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Billing Widgets test - Container 3</sys_name><sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package><sys_policy/><sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope><sys_update_name>sp_container_843c74473b73b690a707b7d643e45a8f</sys_update_name><sys_updated_by>aakanni</sys_updated_by><sys_updated_on>2026-03-27 15:01:20</sys_updated_on><title/><width>container</width></sp_container></record_update>]]></payload>
+        <payload_hash>1652141391</payload_hash>
+        <record_name>Billing Widgets test - Container 3</record_name>
+        <reverted_from/>
+        <source>7fe167f73b9b3610a707b7d643e45a24</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>aakanni</sys_created_by>
+        <sys_created_on>2026-03-27 15:01:20</sys_created_on>
+        <sys_id>443c74473b73b690a707b7d643e45a91</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d2fd067a20000001</sys_recorded_at>
+        <sys_updated_by>aakanni</sys_updated_by>
+        <sys_updated_on>2026-03-27 15:01:20</sys_updated_on>
+        <type>Container</type>
+        <update_guid>483c7447b373b690bdf1f44afba72990</update_guid>
+        <update_guid_history>483c7447b373b690bdf1f44afba72990:1652141391</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="Billing Widgets test - Container 3">4dfdbc8b3b73b690a707b7d643e45a5c</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>aakanni</sys_created_by>
+        <sys_created_on>2026-03-27 15:09:03</sys_created_on>
+        <sys_db_object display_value="" name="sp_container">sp_container</sys_db_object>
+        <sys_id>6fbcf134e1a643e994fbddda07f73021</sys_id>
+        <sys_metadata>843c74473b73b690a707b7d643e45a8f</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Billing Widgets test - Container 3</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sp_container_843c74473b73b690a707b7d643e45a8f</sys_update_name>
+        <sys_update_version display_value="sp_container_843c74473b73b690a707b7d643e45a8f">443c74473b73b690a707b7d643e45a91</sys_update_version>
+        <sys_updated_by>aakanni</sys_updated_by>
+        <sys_updated_on>2026-03-27 15:09:03</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

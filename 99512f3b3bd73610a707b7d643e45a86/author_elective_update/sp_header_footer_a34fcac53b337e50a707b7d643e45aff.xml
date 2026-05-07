@@ -1,0 +1,1411 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_header_footer">
+    <sp_header_footer action="DELETE">
+        <category>standard</category>
+        <client_script><![CDATA[function link ($scope, spUtil, $rootScope, $timeout, spAriaUtil, spGtd, $window, i18n) {
+	var KEY_ENTER = 13;
+	$scope.collapse = function() {
+		$rootScope.$emit('sp-navbar-collapse');
+	}
+	$scope.loadingIndicator = $rootScope.loadingIndicator;
+	$scope.cartItemCount = 0;
+	$scope.wishlistItemCount = 0;
+	$scope.toursTooltipEnabled = true;
+	$scope.currentTour = spGtd.getCurrentTour();
+	$scope.accessibilityEnabled = spAriaUtil.g_accessibility === "true";
+	$scope.isMobile = spUtil.isMobile();
+	var isCartCountSetAtleastOnce = false;
+	var cancelTooltipPromise;
+	$scope.$on("$sp.service_catalog.cart.count", function($evt, count) {
+		var previousCount = $scope.cartItemCount;
+		$scope.cartItemCount = count;
+		if (previousCount >= $scope.cartItemCount)
+			return;
+		if (!isCartCountSetAtleastOnce) {
+			isCartCountSetAtleastOnce = true;
+			return;
+		}
+		$timeout.cancel(cancelTooltipPromise);
+		$timeout(function() {
+			setCartTooltipVisibility(true);
+		});
+		cancelTooltipPromise = $timeout(function() {
+			setCartTooltipVisibility(false);
+		}, 3000);
+	});
+	$scope.$on("$sp.service_catalog.wishlist.count", function($evt, count) {
+		$scope.wishlistItemCount = count;
+	});
+	$scope.$on('sp_loading_indicator', function(e, value) {
+		$scope.loadingIndicator = value;
+	});
+	function setCartTooltipVisibility(value) {
+		$("#cart-dropdown").tooltip(value ? "show": "hide");
+	};
+	$scope.toggleTours = function() {
+		var action = $scope.toursTooltipEnabled ? 'disable' : 'enable';
+		$scope.toursTooltipEnabled = $scope.toursTooltipEnabled ? false : true;
+		$('[data-toggle-second="tooltip"]').tooltip(action);
+		if(action == 'disable')
+			$('[data-toggle-second="tooltip"]').tooltip('hide');
+		$scope.currentTour = spGtd.getCurrentTour();
+	}
+	$scope.endTour = function() {
+	  spGtd.endTour();
+	}
+	$scope.endTourByKeyDown = function(e) {
+		if(e.which === KEY_ENTER) {
+		  spGtd.endTour();
+		}
+	}
+	$scope.onToursItemBlur = function() {
+		$('[data-toggle-second="tooltip"]').tooltip('enable');
+		$scope.toursTooltipEnabled = true;
+	}
+	// PRB1108244: visibleItems array is used to improve keyboard nav
+	// in menu, refresh it as needed
+	$scope.$watch('data.menu.items', function() {
+		$scope.visibleItems = [];
+		if ($scope.data.menu.items) {
+			for (var i in $scope.data.menu.items) {
+				var item = $scope.data.menu.items[i];
+				if (item.items || (item.scriptedItems && item.scriptedItems.count != 0))
+					$scope.visibleItems.push(item);
+			}
+		}
+	}, true);
+  $scope.$on('sp-tour-ended', function() {
+	  $timeout(function(){$scope.currentTour = null});
+    $timeout(function() {
+		  $('.dropdown-menu a:visible', $('.gtd-dropdown-container')).first().focus();
+	  }, 5);
+  });
+  $scope.$on('sp-menu-update-tours', function(event, tours) {
+    $scope.data.showTours = $scope.data.showTours && !spUtil.isMobile();
+    if ($scope.data.showTours === false) {
+			$scope.data.guidedTours = null;
+			return;
+	}
+    var guidedToursLabel = 'Guided Tours';
+    $scope.data.guidedTours = {
+		label: guidedToursLabel,
+		collection: []
+	};
+    $scope.tooltipTours = tours.length === 1 ? i18n.getMessage('This page currently has 1 tour') : i18n.getMessage('This page currently has {0} tours').withValues([tours.length])
+    if (tours.length > 0) {
+      $scope.data.guidedTours.collection = tours.map(function(t) {
+        return {
+          title:  t.name,
+          id: t.id,
+          clicked: function() {
+            spGtd.launch(t.id);
+          }
+        };
+      });
+    }
+  });
+	// Get list of record watchers
+	var record_watchers = [];
+	if ($scope.data.menu.items) {
+		for(var i in $scope.data.menu.items) {
+			var item = $scope.data.menu.items[i];
+			if (item.type == 'scripted') {
+				if (item.scriptedItems.record_watchers)
+					record_watchers = record_watchers.concat(item.scriptedItems.record_watchers);
+			}
+			if (item.type == 'filtered') {
+				record_watchers.push({'table':item.table,'filter':item.filter});
+			}
+		}
+	}
+	// Init record watchers
+	for (var y in record_watchers){
+		var watcher = record_watchers[y];
+		spUtil.recordWatch($scope, watcher.table, watcher.filter);
+	}
+  $rootScope.$broadcast('sp-header-loaded');
+
+  $scope.isActive = function(pageId) {
+    var params = $window.location.search;
+    var match  = params.match(/[?&]id=([^&]*)/);
+    var current = match ? match[1] : 'alphacare_home';
+    return current === pageId;
+  };
+}]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* ── NAVBAR BASE ── */&#13;
+.ac-navbar {&#13;
+  background-color: #000088 !important;&#13;
+  border: none !important;&#13;
+  border-radius: 0 !important;&#13;
+  margin-bottom: 0 !important;   /* removes gap between navbar and page content */&#13;
+  min-height: 64px;&#13;
+  box-shadow: 0 2px 8px rgba(0,0,136,0.35);&#13;
+}&#13;
+&#13;
+.ac-navbar-inner {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: space-between;&#13;
+  height: 64px;&#13;
+  padding: 0 24px;&#13;
+}&#13;
+&#13;
+/* ── LOGO ── */&#13;
+.ac-logo-wrap {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  float: none !important;&#13;
+}&#13;
+.ac-logo-img {&#13;
+  height: 42px;&#13;
+  width: auto;&#13;
+  display: block;&#13;
+}&#13;
+&#13;
+/* ── CENTRE NAV LINKS ── */&#13;
+.ac-nav-links {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 4px;&#13;
+  flex: 1;&#13;
+  justify-content: center;&#13;
+}&#13;
+.ac-nav-link {&#13;
+  padding: 7px 15px;&#13;
+  border-radius: 6px;&#13;
+  font-size: 14px;&#13;
+  font-weight: 500;&#13;
+  color: rgba(255,255,255,0.78) !important;&#13;
+  text-decoration: none !important;&#13;
+  transition: background 0.18s, color 0.18s;&#13;
+  white-space: nowrap;&#13;
+}&#13;
+.ac-nav-link:hover {&#13;
+  background: rgba(255,255,255,0.13);&#13;
+  color: #ffffff !important;&#13;
+  text-decoration: none !important;&#13;
+}&#13;
+.ac-nav-link.ac-active {&#13;
+  background: rgba(255,255,255,0.2);&#13;
+  color: #ffffff !important;&#13;
+  font-weight: 600;&#13;
+}&#13;
+&#13;
+/* ── RIGHT SIDE (profile / cart / tours — keep original colours working) ── */&#13;
+.ac-right-nav {&#13;
+  display: flex !important;&#13;
+  align-items: center;&#13;
+  float: none !important;&#13;
+  margin: 0 !important;&#13;
+}&#13;
+.ac-right-nav &gt; li &gt; a {&#13;
+  color: rgba(255,255,255,0.78) !important;&#13;
+  font-size: 14px;&#13;
+  padding: 8px 12px;&#13;
+  transition: color 0.18s;&#13;
+}&#13;
+.ac-right-nav &gt; li &gt; a:hover,&#13;
+.ac-right-nav &gt; li &gt; a:focus {&#13;
+  background: rgba(255,255,255,0.13) !important;&#13;
+  color: #ffffff !important;&#13;
+}&#13;
+.ac-right-nav &gt; li.open &gt; a {&#13;
+  background: rgba(255,255,255,0.2) !important;&#13;
+  color: #ffffff !important;&#13;
+}&#13;
+&#13;
+/* ── LOADING INDICATOR ── */&#13;
+.header-loader {&#13;
+  float: left;&#13;
+  width: 24px;&#13;
+  position: relative;&#13;
+  top: 4px;&#13;
+}&#13;
+&#13;
+/* ── DROPDOWN MENUS ── */&#13;
+.ac-right-nav .dropdown-menu {&#13;
+  margin-top: 0;&#13;
+  border-top: 3px solid #000088;&#13;
+}&#13;
+&#13;
+/* ── REMOVE GAP BETWEEN NAVBAR AND PAGE BANNER ── */&#13;
+.navbar-static-top {&#13;
+  margin-bottom: 0 !important;&#13;
+}&#13;
+.navbar + div,&#13;
+.navbar + section,&#13;
+.navbar + sp-row,&#13;
+.navbar + .container,&#13;
+.navbar + .container-fluid {&#13;
+  margin-top: 0 !important;&#13;
+  padding-top: 0 !important;&#13;
+}&#13;
+&#13;
+/* ── CART / WISHLIST / TOURS (original styles kept) ── */&#13;
+.cart-dropdown, .wishlist-menu, .gtd-dropdown-container .empty-dropdown {&#13;
+  width: 350px;&#13;
+  padding: 0;&#13;
+  z-index: 1000;&#13;
+  border-top-left-radius: 4px !important;&#13;
+  border-top-right-radius: 4px !important;&#13;
+}&#13;
+.cart-dropdown ul, .wishlist-menu ul {&#13;
+  max-height: 300px;&#13;
+  overflow: auto;&#13;
+}&#13;
+.cart-dropdown .subtotal,&#13;
+.wishlist-menu .subtotal { display: block; }&#13;
+.cart-dropdown label,&#13;
+.cart-dropdown p,&#13;
+.wishlist-menu label,&#13;
+.wishlist-menu p { padding: 0; margin: 0; }&#13;
+.cart-dropdown .media,&#13;
+.wishlist-menu .media { padding: 0; margin: 0; }&#13;
+.cart-dropdown .media-left &gt; a,&#13;
+.wishlist-menu .media-left &gt; a { display: block; width: 48px; max-width: 48px; }&#13;
+.cart-dropdown .media-body label,&#13;
+.wishlist-menu .media-body label { font-weight: bold; }&#13;
+.cart-dropdown li.media,&#13;
+.wishlist-menu li.media { border-top: 1px solid #cccccc; padding: 8px 16px; }&#13;
+.cart-dropdown .panel,&#13;
+.wishlist-menu .panel { margin: 0; }&#13;
+.cart-dropdown .panel .panel-body,&#13;
+.wishlist-menu .panel .panel-body { padding: 0; }&#13;
+.cart-dropdown .btn-clear { color: #333; background-color: #fff; }&#13;
+.cart-dropdown p.quantity-price { padding-top: 0.5rem; }&#13;
+.cart-dropdown p.quantity-price span { padding-right: 0.5rem; }&#13;
+.item-added-tooltip { width: 184px; font-size: 14px; }&#13;
+.open &gt; .dropdown-menu { padding: 0.5rem 0.2rem !important; }&#13;
+.gtd-dropdown-container .empty-tour-content { text-align: center; margin: 40px 20px; }&#13;
+.gtd-dropdown-container .dropdown-menu li { min-width: 20em; }&#13;
+.gtd-dropdown-container .dropdown-menu li a { cursor: pointer; }&#13;
+.gtd-dropdown-container .label-as-badge { width: 12px; height: 12px; display: inline-block; padding: 0; }&#13;
+.gtd-dropdown-container .badge-container { display: inline-block; width: 12px; }&#13;
+.gtd-dropdown-container .end-tour-menu { width: 300px; background-color: #fff; }&#13;
+.gtd-dropdown-container .end-tour-menu .end-tour-body { display: flex; flex-flow: column; margin: 5px; row-gap: 8px; }&#13;
+.gtd-dropdown-container .end-tour-menu .end-tour-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }&#13;
+&#13;
+/* ── RESPONSIVE ── */&#13;
+@media (max-width: 845px) and (min-width: 768px) {&#13;
+  .header-menu-item ul { right: auto; left: auto; }&#13;
+}&#13;
+@media (max-width: 767px) {&#13;
+  .empty-dropdown, .end-tour-menu { width: auto !important; }&#13;
+  .ac-nav-links { display: none; }&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>babatunde_header</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, elem) {
+		function isMDScreenSize() {
+		return window.matchMedia('(max-width: 992px)').matches;
+	}
+	
+	var KEY = {
+		TAB : 9,
+		ENTER : 13,
+		ESC : 27,
+		SPACE_BAR : 32,
+		LEFT : 37,
+		UP : 38,
+		RIGHT : 39,
+		DOWN : 40
+	}
+
+	$('.navbar').on('keydown','[id="sp-nav-bar"]:visible',function(e) {
+		var mdScreenSize = isMDScreenSize();
+		var target = e.target;
+		if (target.localName == 'a') {
+			var currentMenuItem = $(target).parents('li').first();
+			var parentUL = currentMenuItem.parents('ul').first();
+			
+			var menuItem = currentMenuItem;
+			var targetInSubmenu = !currentMenuItem.is('.header-menu-item');
+			if (targetInSubmenu) {
+				menuItem = $(target).parents('li.header-menu-item').first();
+			}
+			
+			if (mdScreenSize && e.keyCode == KEY.RIGHT) {
+				if ($(target).is('.dropdown-toggle') || $(target).is('[data-toggle="dropdown"]')) { // Target is a main menu item with sub-menu
+					e.preventDefault();
+					e.stopPropagation();
+					currentMenuItem.addClass('open');
+					$('> a:visible', menuItem).attr("aria-expanded", "true");
+					currentMenuItem.find('.dropdown-menu a:visible').first().focus();
+				}
+			} else if (mdScreenSize && e.keyCode == KEY.LEFT) {
+				if (parentUL.is('.dropdown-menu')) { // Target is a sub-menu item
+					parentUL.parents('.header-menu-item').first().removeClass('open').find('> a:visible').first().focus();
+					setAriaExpandedFalse(menuItem);
+				}
+			} else if ((mdScreenSize && e.keyCode == KEY.UP) || (!mdScreenSize && e.keyCode == KEY.LEFT)) {
+				handleFocus(false, e, mdScreenSize, menuItem, currentMenuItem, parentUL, targetInSubmenu);
+			} else if((mdScreenSize && e.keyCode == KEY.DOWN) || (!mdScreenSize && e.keyCode == KEY.RIGHT)) {
+				handleFocus(true, e, mdScreenSize, menuItem, currentMenuItem, parentUL, targetInSubmenu);
+			}
+			if(e.keyCode == KEY.TAB) {
+				if($(target).parents('li').hasClass('open'))
+					$(target).dropdown('toggle');
+				setAriaExpandedFalse(menuItem);
+			}
+		}
+	});
+	
+	function setAriaExpandedFalse(menuItem) {
+			if (menuItem.is('.dropdown'))
+				$('> a:visible', menuItem).attr("aria-expanded", "false");		
+	}
+
+	function handleFocus(next, event, mdScreenSize, menuItem, currentMenuItem, parentUL, targetInSubmenu) {
+		event.preventDefault();
+		
+		if (targetInSubmenu) {
+			var itemsInSubmenu = parentUL.find('li.visible');
+			var firstSubmenuItem = itemsInSubmenu.first();
+			var lastSubmenuItem = itemsInSubmenu.last();
+		}
+		var allMenuItems = $('li.header-menu-item:visible', '.navbar');
+		var firstMenuItem = allMenuItems.first();
+		var lastMenuItem = allMenuItems.last();
+
+		if (!mdScreenSize) {
+			currentMenuItem.removeClass('open');
+			setAriaExpandedFalse(menuItem);
+
+			if (targetInSubmenu)
+				menuItem.removeClass('open');
+		} else {
+			event.stopPropagation();
+			if (!targetInSubmenu) {
+				menuItem.removeClass('open');
+				setAriaExpandedFalse(menuItem);
+			}
+		}
+
+		var indexMenuItem = allMenuItems.index(menuItem);
+		var targetMenuItem = next ? allMenuItems.eq(indexMenuItem + 1) : allMenuItems.eq(indexMenuItem - 1);
+		var menuItemToFocus = targetMenuItem.length ? targetMenuItem : next ? firstMenuItem: lastMenuItem; //enable circular navigation
+
+		if (mdScreenSize && targetInSubmenu) {
+			targetMenuItem = next ? currentMenuItem.nextAll('li:visible').first() : currentMenuItem.prevAll('li:visible').first();
+			menuItemToFocus = targetMenuItem.length ? targetMenuItem : next ? firstSubmenuItem: lastSubmenuItem; //enable circular navigation
+		}
+		menuItemToFocus.find('a').focus();
+	}
+
+	$(elem).on('click', '[data-toggle="dropdown"]', function(e) {
+		var $target = $(e.target);
+		setTimeout(function() {
+			$('.dropdown-menu a:visible', $target.parents('.header-menu-item')).first().focus();
+		}, 0);
+	});
+
+	setTimeout(function(){
+		$('[data-toggle-second="tooltip"]').tooltip();
+		bsDropdownTooltipShim('#cart-dropdown', '#cart-dropdown-wrapper');
+		bsDropdownTooltipShim('#wishlist-menu', "#wishlist-menu-wrapper");
+	});
+	
+	function bsDropdownTooltipShim(tooltipTrigger, dropdownParent) {
+		if ($(dropdownParent).length) {
+			$(tooltipTrigger).tooltip();
+			$(dropdownParent).on('shown.bs.dropdown', function() {
+				$(tooltipTrigger).tooltip('disable');
+				$(tooltipTrigger).tooltip('hide');
+			});
+			$(dropdownParent).on('hidden.bs.dropdown', function() {
+				$(tooltipTrigger).tooltip('enable');
+			});
+		}
+	}
+}]]></link>
+        <name>Babatunde Header</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function(){
+
+  data.menu = {};
+  data.menu.items = [];
+  data.isLoggedIn = gs.isLoggedIn();
+  data.guidedTours = null;
+  data.showWishlist = false;
+  data.userName = gs.getUserDisplayName();
+  data.userInitials = '';
+
+  // Get menu items
+  var menu_id = $sp.getValue('sys_id');
+  data.menu.items = $sp.getMenuItems(menu_id);
+
+  // Guided tours
+  data.showTours = (gs.getProperty('com.snc.guided_tours.sp.enable') === 'true') && data.isLoggedIn;
+  if (data.showTours) {
+    data.guidedTours = {};
+  }
+
+  // Wishlist check
+  var catalogArr = ($sp.getCatalogs().value + "").split(",");
+  for (var i = 0; i < catalogArr.length; i++) {
+    if (new sn_sc.Catalog(catalogArr[i]).isWishlistEnabled()) {
+      data.showWishlist = true;
+    }
+  }
+
+  // Cart and wishlist widgets
+  if (data.isLoggedIn) {
+    if (options.enable_wishlist && data.showWishlist) {
+      data.wishlistWidget = $sp.getWidget("sc_wishlist_cart", {
+        wishlistTemplate: "small_wishlist.html",
+        auto_update_wishlist: options.auto_update_wishlist
+      });
+    }
+    if (options.enable_cart) {
+      if (gs.getProperty("glide.sc.portal.use_cart_v2_header", "false") === "true") {
+        data.cartWidget = $sp.getWidget("sc-shopping-cart-v2", {
+          cartTemplate: "small_shopping_cart_v2.html",
+          auto_update_cart: options.auto_update_cart
+        });
+      } else {
+        data.cartWidget = $sp.getWidget("sc-shopping-cart", {
+          cartTemplate: "small_shopping_cart.html",
+          auto_update_cart: options.auto_update_cart
+        });
+      }
+    }
+  }
+
+  // User initials for avatar
+  var nameParts = data.userName.split(' ');
+  if (nameParts.length >= 2) {
+    data.userInitials = nameParts[0].charAt(0).toUpperCase() +
+                        nameParts[1].charAt(0).toUpperCase();
+  } else {
+    data.userInitials = nameParts[0].charAt(0).toUpperCase();
+  }
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <static>false</static>
+        <sys_class_name>sp_header_footer</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-21 15:56:37</sys_created_on>
+        <sys_id>a34fcac53b337e50a707b7d643e45aff</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>Babatunde Header</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_header_footer_a34fcac53b337e50a707b7d643e45aff</sys_update_name>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-21 16:12:32</sys_updated_on>
+        <template><![CDATA[<nav class="navbar navbar-default navbar-static-top ac-navbar" role="navigation">
+  <div class="container-fluid ac-navbar-inner">
+
+    <!-- LEFT: Logo -->
+    <div class="navbar-header ac-logo-wrap">
+      <a href="?id=alphacare_home">
+        <!-- PASTE YOUR LOGO URL BELOW replacing the src value -->
+        <img src="https://dev364933.service-now.com/87c241eb3be77650a707b7d643e45a7f.iix" class="ac-logo-img" alt="AlphaCare Logo" />
+      </a>
+    </div>
+
+    <!-- CENTRE: Custom Nav Links -->
+    <div class="ac-nav-links">
+      <a class="ac-nav-link"
+         ng-class="{'ac-active': c.isActive('alphacare_home')}"
+         href="?id=alphacare_home">Home</a>
+
+      <a class="ac-nav-link"
+         ng-class="{'ac-active': c.isActive('book_appointment')}"
+         href="?id=book_appointment">Book Appointment</a>
+
+      <a class="ac-nav-link"
+         ng-class="{'ac-active': c.isActive('my_appointments')}"
+         href="?id=my_appointments">My Appointments</a>
+
+      <a class="ac-nav-link"
+         ng-class="{'ac-active': c.isActive('my_bills')}"
+         href="?id=my_bills">My Bills</a>
+    </div>
+
+    <!-- RIGHT: Keep original profile/cart/tours untouched -->
+    <ul class="nav navbar-nav navbar-right ac-right-nav" aria-label="${Header}">
+
+      <!-- Loading indicator (original) -->
+      <div class="header-loader" ng-class="{'invisible': !loadingIndicator}">
+        <div class="hidden-xs hidden-sm sp-loading-indicator la-sm">
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+      </div>
+
+      <!-- Menu items from portal config (original — keeps profile) -->
+      <li ng-repeat="item in visibleItems"
+          ng-class="{dropdown: item.items.length > 0, 'header-menu-item': true}"
+          ng-include="'menuTemplate'">
+      </li>
+
+      <!-- Wishlist (original) -->
+      <li ng-if="options.enable_wishlist && data.isLoggedIn && data.showWishlist"
+          ng-show="!accessibilityEnabled"
+          id="wishlist-menu-wrapper"
+          class="dropdown hidden-xs header-menu-item">
+        <a role="button" href="javascript:void(0)"
+           data-toggle="dropdown"
+           id="wishlist-menu"
+           data-placement="bottom"
+           data-original-title="${Your Wish List currently has} {{wishlistItemCount}} ${items}"
+           aria-label="${Wish List}">
+          <span ng-bind-html="'${Wish List}'" aria-hidden="true"></span>
+          <span ng-if="wishlistItemCount > 0" aria-hidden="true"
+                class="label label-as-badge label-primary sp-navbar-badge-count">
+            {{wishlistItemCount}}
+          </span>
+        </a>
+        <div class="dropdown-menu wishlist-menu custom-drop-down">
+          <sp-widget widget="data.wishlistWidget"></sp-widget>
+        </div>
+      </li>
+      <li ng-if="options.enable_wishlist && data.isLoggedIn && data.showWishlist"
+          class="dropdown"
+          ng-class="{'visible-xs': !accessibilityEnabled}">
+        <a href="?id=sc_wishlist"
+           title="${Your Wish List currently has} {{wishlistItemCount}} ${items}"
+           data-toggle="tooltip"
+           data-placement="bottom"
+           class="toggle-dropdown"
+           role="button"
+           aria-label="${Your Wish List currently has} {{wishlistItemCount}} ${items}">
+          <span ng-bind-html="'${Wish List}'" aria-hidden="true"></span>
+          <span ng-if="wishlistItemCount > 0" aria-hidden="true"
+                class="label label-as-badge label-primary sp-navbar-badge-count">
+            {{wishlistItemCount}}
+          </span>
+        </a>
+      </li>
+
+      <!-- Cart (original) -->
+      <li ng-if="::options.enable_cart && data.isLoggedIn"
+          ng-show="!accessibilityEnabled"
+          id="cart-dropdown-wrapper"
+          class="dropdown hidden-xs header-menu-item">
+        <a href
+           data-toggle="dropdown"
+           id="cart-dropdown"
+           data-placement="bottom"
+           data-original-title="${Your shopping cart currently has} {{cartItemCount}} ${items}"
+           aria-label="${Shopping cart}"
+           role="button">
+          <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+          <span ng-bind-html="'${Cart}'" aria-hidden="true"></span>
+          <span ng-if="cartItemCount > 0" aria-hidden="true"
+                class="label label-as-badge label-primary sp-navbar-badge-count">
+            {{cartItemCount}}
+          </span>
+        </a>
+        <div class="dropdown-menu cart-dropdown custom-drop-down">
+          <sp-widget widget="data.cartWidget"></sp-widget>
+        </div>
+      </li>
+      <li ng-if="::options.enable_cart && data.isLoggedIn"
+          class="header-menu-item"
+          ng-class="::{'visible-xs': !accessibilityEnabled}">
+        <a ng-href="?id=sc_cart"
+           ng-click="collapse()"
+           data-toggle="tooltip"
+           data-placement="bottom"
+           data-original-title="${Your shopping cart currently has} {{cartItemCount}} ${items}"
+           class="toggle-dropdown"
+           aria-label="${Your shopping cart currently has} {{cartItemCount}} ${items}">
+          <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+          <span ng-bind-html="'${Cart}'" aria-hidden="true"></span>
+          <span ng-if="cartItemCount > 0" aria-hidden="true"
+                class="label label-as-badge label-primary sp-navbar-badge-count">
+            {{cartItemCount}}
+          </span>
+        </a>
+      </li>
+
+      <!-- Tours (original) -->
+      <li ng-if="data.isLoggedIn && data.guidedTours && !isMobile"
+          class="dropdown header-menu-item gtd-dropdown-container">
+        <a href
+           data-toggle="dropdown"
+           id="tour-dropdown"
+           data-placement="bottom"
+           data-toggle-second="tooltip"
+           ng-click="toggleTours()"
+           ng-blur="onToursItemBlur()"
+           data-original-title="{{tooltipTours}}"
+           aria-label="{{data.guidedTours.label}}"
+           role="button">
+          <span ng-bind-html="'${Tours}'" aria-hidden="true"></span>
+          <span class='badge-container' ng-if="data.guidedTours.collection.length > 0">
+            <span aria-hidden="true"
+                  class="label label-as-badge label-primary sp-navbar-badge-count">
+              &nbsp;
+            </span>
+          </span>
+        </a>
+        <div ng-if="data.guidedTours.collection.length < 1 && !currentTour"
+             class="dropdown-menu empty-dropdown">
+          <div class="panel ng-scope">
+            <div class="panel-body">
+              <div class="empty-tour-content" role="alert">
+                <h4>${You have no tours on this page}</h4>
+                <p>${Tours appear when your administrator creates them on specific pages}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <ul ng-if="data.guidedTours.collection.length > 0 && !currentTour"
+            class="dropdown-menu" role="menu" aria-label="${Tours}">
+          <li ng-repeat="mi in data.guidedTours.collection"
+              class="ng-scope dropdown-menu-line">
+            <a role="button" href title="{{::mi.title}}"
+               target="{{::mi.target}}" ng-click="mi.clicked()">
+              {{::mi.title | characters:60}}
+            </a>
+          </li>
+        </ul>
+        <div ng-if="currentTour" tabindex="0"
+             class="dropdown-menu end-tour-menu"
+             aria-label="${End Current Tour}: {{currentTour.name}}">
+          <div class="end-tour-body ng-scope">
+            <a type="button" class="btn btn-primary" tabindex="0"
+               ng-click="endTour()"
+               ng-keydown="endTourByKeyDown($event)">${End Tour}</a>
+            <p class="end-tour-name"
+               title="{{currentTour.name}}">${Current Tour}: {{currentTour.name}}</p>
+          </div>
+        </div>
+      </li>
+
+    </ul>
+    <!-- END RIGHT NAV -->
+
+  </div>
+</nav>]]></template>
+    </sp_header_footer>
+    <sys_es_latest_script action="DELETE">
+        <id>a34fcac53b337e50a707b7d643e45aff</id>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-21 15:58:14</sys_created_on>
+        <sys_id>8baf02c53b337e50a707b7d643e45abe</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-21 15:58:14</sys_updated_on>
+        <table>sp_header_footer</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</application>
+        <file_path/>
+        <instance_id>72679807eb977ad4cbbffceacad0cd38</instance_id>
+        <instance_name>dev364933</instance_name>
+        <name>sp_header_footer_a34fcac53b337e50a707b7d643e45aff</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sp_header_footer"&gt;&lt;sp_header_footer action="INSERT_OR_UPDATE"&gt;&lt;category&gt;standard&lt;/category&gt;&lt;client_script&gt;&lt;![CDATA[function link ($scope, spUtil, $rootScope, $timeout, spAriaUtil, spGtd, $window, i18n) {
+	var KEY_ENTER = 13;
+	$scope.collapse = function() {
+		$rootScope.$emit('sp-navbar-collapse');
+	}
+	$scope.loadingIndicator = $rootScope.loadingIndicator;
+	$scope.cartItemCount = 0;
+	$scope.wishlistItemCount = 0;
+	$scope.toursTooltipEnabled = true;
+	$scope.currentTour = spGtd.getCurrentTour();
+	$scope.accessibilityEnabled = spAriaUtil.g_accessibility === "true";
+	$scope.isMobile = spUtil.isMobile();
+	var isCartCountSetAtleastOnce = false;
+	var cancelTooltipPromise;
+	$scope.$on("$sp.service_catalog.cart.count", function($evt, count) {
+		var previousCount = $scope.cartItemCount;
+		$scope.cartItemCount = count;
+		if (previousCount &gt;= $scope.cartItemCount)
+			return;
+		if (!isCartCountSetAtleastOnce) {
+			isCartCountSetAtleastOnce = true;
+			return;
+		}
+		$timeout.cancel(cancelTooltipPromise);
+		$timeout(function() {
+			setCartTooltipVisibility(true);
+		});
+		cancelTooltipPromise = $timeout(function() {
+			setCartTooltipVisibility(false);
+		}, 3000);
+	});
+	$scope.$on("$sp.service_catalog.wishlist.count", function($evt, count) {
+		$scope.wishlistItemCount = count;
+	});
+	$scope.$on('sp_loading_indicator', function(e, value) {
+		$scope.loadingIndicator = value;
+	});
+	function setCartTooltipVisibility(value) {
+		$("#cart-dropdown").tooltip(value ? "show": "hide");
+	};
+	$scope.toggleTours = function() {
+		var action = $scope.toursTooltipEnabled ? 'disable' : 'enable';
+		$scope.toursTooltipEnabled = $scope.toursTooltipEnabled ? false : true;
+		$('[data-toggle-second="tooltip"]').tooltip(action);
+		if(action == 'disable')
+			$('[data-toggle-second="tooltip"]').tooltip('hide');
+		$scope.currentTour = spGtd.getCurrentTour();
+	}
+	$scope.endTour = function() {
+	  spGtd.endTour();
+	}
+	$scope.endTourByKeyDown = function(e) {
+		if(e.which === KEY_ENTER) {
+		  spGtd.endTour();
+		}
+	}
+	$scope.onToursItemBlur = function() {
+		$('[data-toggle-second="tooltip"]').tooltip('enable');
+		$scope.toursTooltipEnabled = true;
+	}
+	// PRB1108244: visibleItems array is used to improve keyboard nav
+	// in menu, refresh it as needed
+	$scope.$watch('data.menu.items', function() {
+		$scope.visibleItems = [];
+		if ($scope.data.menu.items) {
+			for (var i in $scope.data.menu.items) {
+				var item = $scope.data.menu.items[i];
+				if (item.items || (item.scriptedItems &amp;&amp; item.scriptedItems.count != 0))
+					$scope.visibleItems.push(item);
+			}
+		}
+	}, true);
+  $scope.$on('sp-tour-ended', function() {
+	  $timeout(function(){$scope.currentTour = null});
+    $timeout(function() {
+		  $('.dropdown-menu a:visible', $('.gtd-dropdown-container')).first().focus();
+	  }, 5);
+  });
+  $scope.$on('sp-menu-update-tours', function(event, tours) {
+    $scope.data.showTours = $scope.data.showTours &amp;&amp; !spUtil.isMobile();
+    if ($scope.data.showTours === false) {
+			$scope.data.guidedTours = null;
+			return;
+	}
+    var guidedToursLabel = 'Guided Tours';
+    $scope.data.guidedTours = {
+		label: guidedToursLabel,
+		collection: []
+	};
+    $scope.tooltipTours = tours.length === 1 ? i18n.getMessage('This page currently has 1 tour') : i18n.getMessage('This page currently has {0} tours').withValues([tours.length])
+    if (tours.length &gt; 0) {
+      $scope.data.guidedTours.collection = tours.map(function(t) {
+        return {
+          title:  t.name,
+          id: t.id,
+          clicked: function() {
+            spGtd.launch(t.id);
+          }
+        };
+      });
+    }
+  });
+	// Get list of record watchers
+	var record_watchers = [];
+	if ($scope.data.menu.items) {
+		for(var i in $scope.data.menu.items) {
+			var item = $scope.data.menu.items[i];
+			if (item.type == 'scripted') {
+				if (item.scriptedItems.record_watchers)
+					record_watchers = record_watchers.concat(item.scriptedItems.record_watchers);
+			}
+			if (item.type == 'filtered') {
+				record_watchers.push({'table':item.table,'filter':item.filter});
+			}
+		}
+	}
+	// Init record watchers
+	for (var y in record_watchers){
+		var watcher = record_watchers[y];
+		spUtil.recordWatch($scope, watcher.table, watcher.filter);
+	}
+  $rootScope.$broadcast('sp-header-loaded');
+
+  $scope.isActive = function(pageId) {
+    var params = $window.location.search;
+    var match  = params.match(/[?&amp;]id=([^&amp;]*)/);
+    var current = match ? match[1] : 'alphacare_home';
+    return current === pageId;
+  };
+}]]&gt;&lt;/client_script&gt;&lt;controller_as&gt;c&lt;/controller_as&gt;&lt;css&gt;/* ── NAVBAR BASE ── */&amp;#13;
+.ac-navbar {&amp;#13;
+  background-color: #000088 !important;&amp;#13;
+  border: none !important;&amp;#13;
+  border-radius: 0 !important;&amp;#13;
+  margin-bottom: 0 !important;   /* removes gap between navbar and page content */&amp;#13;
+  min-height: 64px;&amp;#13;
+  box-shadow: 0 2px 8px rgba(0,0,136,0.35);&amp;#13;
+}&amp;#13;
+&amp;#13;
+.ac-navbar-inner {&amp;#13;
+  display: flex;&amp;#13;
+  align-items: center;&amp;#13;
+  justify-content: space-between;&amp;#13;
+  height: 64px;&amp;#13;
+  padding: 0 24px;&amp;#13;
+}&amp;#13;
+&amp;#13;
+/* ── LOGO ── */&amp;#13;
+.ac-logo-wrap {&amp;#13;
+  display: flex;&amp;#13;
+  align-items: center;&amp;#13;
+  float: none !important;&amp;#13;
+}&amp;#13;
+.ac-logo-img {&amp;#13;
+  height: 42px;&amp;#13;
+  width: auto;&amp;#13;
+  display: block;&amp;#13;
+}&amp;#13;
+&amp;#13;
+/* ── CENTRE NAV LINKS ── */&amp;#13;
+.ac-nav-links {&amp;#13;
+  display: flex;&amp;#13;
+  align-items: center;&amp;#13;
+  gap: 4px;&amp;#13;
+  flex: 1;&amp;#13;
+  justify-content: center;&amp;#13;
+}&amp;#13;
+.ac-nav-link {&amp;#13;
+  padding: 7px 15px;&amp;#13;
+  border-radius: 6px;&amp;#13;
+  font-size: 14px;&amp;#13;
+  font-weight: 500;&amp;#13;
+  color: rgba(255,255,255,0.78) !important;&amp;#13;
+  text-decoration: none !important;&amp;#13;
+  transition: background 0.18s, color 0.18s;&amp;#13;
+  white-space: nowrap;&amp;#13;
+}&amp;#13;
+.ac-nav-link:hover {&amp;#13;
+  background: rgba(255,255,255,0.13);&amp;#13;
+  color: #ffffff !important;&amp;#13;
+  text-decoration: none !important;&amp;#13;
+}&amp;#13;
+.ac-nav-link.ac-active {&amp;#13;
+  background: rgba(255,255,255,0.2);&amp;#13;
+  color: #ffffff !important;&amp;#13;
+  font-weight: 600;&amp;#13;
+}&amp;#13;
+&amp;#13;
+/* ── RIGHT SIDE (profile / cart / tours — keep original colours working) ── */&amp;#13;
+.ac-right-nav {&amp;#13;
+  display: flex !important;&amp;#13;
+  align-items: center;&amp;#13;
+  float: none !important;&amp;#13;
+  margin: 0 !important;&amp;#13;
+}&amp;#13;
+.ac-right-nav &amp;gt; li &amp;gt; a {&amp;#13;
+  color: rgba(255,255,255,0.78) !important;&amp;#13;
+  font-size: 14px;&amp;#13;
+  padding: 8px 12px;&amp;#13;
+  transition: color 0.18s;&amp;#13;
+}&amp;#13;
+.ac-right-nav &amp;gt; li &amp;gt; a:hover,&amp;#13;
+.ac-right-nav &amp;gt; li &amp;gt; a:focus {&amp;#13;
+  background: rgba(255,255,255,0.13) !important;&amp;#13;
+  color: #ffffff !important;&amp;#13;
+}&amp;#13;
+.ac-right-nav &amp;gt; li.open &amp;gt; a {&amp;#13;
+  background: rgba(255,255,255,0.2) !important;&amp;#13;
+  color: #ffffff !important;&amp;#13;
+}&amp;#13;
+&amp;#13;
+/* ── LOADING INDICATOR ── */&amp;#13;
+.header-loader {&amp;#13;
+  float: left;&amp;#13;
+  width: 24px;&amp;#13;
+  position: relative;&amp;#13;
+  top: 4px;&amp;#13;
+}&amp;#13;
+&amp;#13;
+/* ── DROPDOWN MENUS ── */&amp;#13;
+.ac-right-nav .dropdown-menu {&amp;#13;
+  margin-top: 0;&amp;#13;
+  border-top: 3px solid #000088;&amp;#13;
+}&amp;#13;
+&amp;#13;
+/* ── REMOVE GAP BETWEEN NAVBAR AND PAGE BANNER ── */&amp;#13;
+.navbar-static-top {&amp;#13;
+  margin-bottom: 0 !important;&amp;#13;
+}&amp;#13;
+.navbar + div,&amp;#13;
+.navbar + section,&amp;#13;
+.navbar + sp-row,&amp;#13;
+.navbar + .container,&amp;#13;
+.navbar + .container-fluid {&amp;#13;
+  margin-top: 0 !important;&amp;#13;
+  padding-top: 0 !important;&amp;#13;
+}&amp;#13;
+&amp;#13;
+/* ── CART / WISHLIST / TOURS (original styles kept) ── */&amp;#13;
+.cart-dropdown, .wishlist-menu, .gtd-dropdown-container .empty-dropdown {&amp;#13;
+  width: 350px;&amp;#13;
+  padding: 0;&amp;#13;
+  z-index: 1000;&amp;#13;
+  border-top-left-radius: 4px !important;&amp;#13;
+  border-top-right-radius: 4px !important;&amp;#13;
+}&amp;#13;
+.cart-dropdown ul, .wishlist-menu ul {&amp;#13;
+  max-height: 300px;&amp;#13;
+  overflow: auto;&amp;#13;
+}&amp;#13;
+.cart-dropdown .subtotal,&amp;#13;
+.wishlist-menu .subtotal { display: block; }&amp;#13;
+.cart-dropdown label,&amp;#13;
+.cart-dropdown p,&amp;#13;
+.wishlist-menu label,&amp;#13;
+.wishlist-menu p { padding: 0; margin: 0; }&amp;#13;
+.cart-dropdown .media,&amp;#13;
+.wishlist-menu .media { padding: 0; margin: 0; }&amp;#13;
+.cart-dropdown .media-left &amp;gt; a,&amp;#13;
+.wishlist-menu .media-left &amp;gt; a { display: block; width: 48px; max-width: 48px; }&amp;#13;
+.cart-dropdown .media-body label,&amp;#13;
+.wishlist-menu .media-body label { font-weight: bold; }&amp;#13;
+.cart-dropdown li.media,&amp;#13;
+.wishlist-menu li.media { border-top: 1px solid #cccccc; padding: 8px 16px; }&amp;#13;
+.cart-dropdown .panel,&amp;#13;
+.wishlist-menu .panel { margin: 0; }&amp;#13;
+.cart-dropdown .panel .panel-body,&amp;#13;
+.wishlist-menu .panel .panel-body { padding: 0; }&amp;#13;
+.cart-dropdown .btn-clear { color: #333; background-color: #fff; }&amp;#13;
+.cart-dropdown p.quantity-price { padding-top: 0.5rem; }&amp;#13;
+.cart-dropdown p.quantity-price span { padding-right: 0.5rem; }&amp;#13;
+.item-added-tooltip { width: 184px; font-size: 14px; }&amp;#13;
+.open &amp;gt; .dropdown-menu { padding: 0.5rem 0.2rem !important; }&amp;#13;
+.gtd-dropdown-container .empty-tour-content { text-align: center; margin: 40px 20px; }&amp;#13;
+.gtd-dropdown-container .dropdown-menu li { min-width: 20em; }&amp;#13;
+.gtd-dropdown-container .dropdown-menu li a { cursor: pointer; }&amp;#13;
+.gtd-dropdown-container .label-as-badge { width: 12px; height: 12px; display: inline-block; padding: 0; }&amp;#13;
+.gtd-dropdown-container .badge-container { display: inline-block; width: 12px; }&amp;#13;
+.gtd-dropdown-container .end-tour-menu { width: 300px; background-color: #fff; }&amp;#13;
+.gtd-dropdown-container .end-tour-menu .end-tour-body { display: flex; flex-flow: column; margin: 5px; row-gap: 8px; }&amp;#13;
+.gtd-dropdown-container .end-tour-menu .end-tour-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }&amp;#13;
+&amp;#13;
+/* ── RESPONSIVE ── */&amp;#13;
+@media (max-width: 845px) and (min-width: 768px) {&amp;#13;
+  .header-menu-item ul { right: auto; left: auto; }&amp;#13;
+}&amp;#13;
+@media (max-width: 767px) {&amp;#13;
+  .empty-dropdown, .end-tour-menu { width: auto !important; }&amp;#13;
+  .ac-nav-links { display: none; }&amp;#13;
+}&lt;/css&gt;&lt;data_table&gt;sp_instance&lt;/data_table&gt;&lt;demo_data/&gt;&lt;description/&gt;&lt;docs/&gt;&lt;field_list/&gt;&lt;has_preview&gt;false&lt;/has_preview&gt;&lt;id&gt;babatunde_header&lt;/id&gt;&lt;internal&gt;false&lt;/internal&gt;&lt;link&gt;&lt;![CDATA[function link(scope, elem) {
+		function isMDScreenSize() {
+		return window.matchMedia('(max-width: 992px)').matches;
+	}
+	
+	var KEY = {
+		TAB : 9,
+		ENTER : 13,
+		ESC : 27,
+		SPACE_BAR : 32,
+		LEFT : 37,
+		UP : 38,
+		RIGHT : 39,
+		DOWN : 40
+	}
+
+	$('.navbar').on('keydown','[id="sp-nav-bar"]:visible',function(e) {
+		var mdScreenSize = isMDScreenSize();
+		var target = e.target;
+		if (target.localName == 'a') {
+			var currentMenuItem = $(target).parents('li').first();
+			var parentUL = currentMenuItem.parents('ul').first();
+			
+			var menuItem = currentMenuItem;
+			var targetInSubmenu = !currentMenuItem.is('.header-menu-item');
+			if (targetInSubmenu) {
+				menuItem = $(target).parents('li.header-menu-item').first();
+			}
+			
+			if (mdScreenSize &amp;&amp; e.keyCode == KEY.RIGHT) {
+				if ($(target).is('.dropdown-toggle') || $(target).is('[data-toggle="dropdown"]')) { // Target is a main menu item with sub-menu
+					e.preventDefault();
+					e.stopPropagation();
+					currentMenuItem.addClass('open');
+					$('&gt; a:visible', menuItem).attr("aria-expanded", "true");
+					currentMenuItem.find('.dropdown-menu a:visible').first().focus();
+				}
+			} else if (mdScreenSize &amp;&amp; e.keyCode == KEY.LEFT) {
+				if (parentUL.is('.dropdown-menu')) { // Target is a sub-menu item
+					parentUL.parents('.header-menu-item').first().removeClass('open').find('&gt; a:visible').first().focus();
+					setAriaExpandedFalse(menuItem);
+				}
+			} else if ((mdScreenSize &amp;&amp; e.keyCode == KEY.UP) || (!mdScreenSize &amp;&amp; e.keyCode == KEY.LEFT)) {
+				handleFocus(false, e, mdScreenSize, menuItem, currentMenuItem, parentUL, targetInSubmenu);
+			} else if((mdScreenSize &amp;&amp; e.keyCode == KEY.DOWN) || (!mdScreenSize &amp;&amp; e.keyCode == KEY.RIGHT)) {
+				handleFocus(true, e, mdScreenSize, menuItem, currentMenuItem, parentUL, targetInSubmenu);
+			}
+			if(e.keyCode == KEY.TAB) {
+				if($(target).parents('li').hasClass('open'))
+					$(target).dropdown('toggle');
+				setAriaExpandedFalse(menuItem);
+			}
+		}
+	});
+	
+	function setAriaExpandedFalse(menuItem) {
+			if (menuItem.is('.dropdown'))
+				$('&gt; a:visible', menuItem).attr("aria-expanded", "false");		
+	}
+
+	function handleFocus(next, event, mdScreenSize, menuItem, currentMenuItem, parentUL, targetInSubmenu) {
+		event.preventDefault();
+		
+		if (targetInSubmenu) {
+			var itemsInSubmenu = parentUL.find('li.visible');
+			var firstSubmenuItem = itemsInSubmenu.first();
+			var lastSubmenuItem = itemsInSubmenu.last();
+		}
+		var allMenuItems = $('li.header-menu-item:visible', '.navbar');
+		var firstMenuItem = allMenuItems.first();
+		var lastMenuItem = allMenuItems.last();
+
+		if (!mdScreenSize) {
+			currentMenuItem.removeClass('open');
+			setAriaExpandedFalse(menuItem);
+
+			if (targetInSubmenu)
+				menuItem.removeClass('open');
+		} else {
+			event.stopPropagation();
+			if (!targetInSubmenu) {
+				menuItem.removeClass('open');
+				setAriaExpandedFalse(menuItem);
+			}
+		}
+
+		var indexMenuItem = allMenuItems.index(menuItem);
+		var targetMenuItem = next ? allMenuItems.eq(indexMenuItem + 1) : allMenuItems.eq(indexMenuItem - 1);
+		var menuItemToFocus = targetMenuItem.length ? targetMenuItem : next ? firstMenuItem: lastMenuItem; //enable circular navigation
+
+		if (mdScreenSize &amp;&amp; targetInSubmenu) {
+			targetMenuItem = next ? currentMenuItem.nextAll('li:visible').first() : currentMenuItem.prevAll('li:visible').first();
+			menuItemToFocus = targetMenuItem.length ? targetMenuItem : next ? firstSubmenuItem: lastSubmenuItem; //enable circular navigation
+		}
+		menuItemToFocus.find('a').focus();
+	}
+
+	$(elem).on('click', '[data-toggle="dropdown"]', function(e) {
+		var $target = $(e.target);
+		setTimeout(function() {
+			$('.dropdown-menu a:visible', $target.parents('.header-menu-item')).first().focus();
+		}, 0);
+	});
+
+	setTimeout(function(){
+		$('[data-toggle-second="tooltip"]').tooltip();
+		bsDropdownTooltipShim('#cart-dropdown', '#cart-dropdown-wrapper');
+		bsDropdownTooltipShim('#wishlist-menu', "#wishlist-menu-wrapper");
+	});
+	
+	function bsDropdownTooltipShim(tooltipTrigger, dropdownParent) {
+		if ($(dropdownParent).length) {
+			$(tooltipTrigger).tooltip();
+			$(dropdownParent).on('shown.bs.dropdown', function() {
+				$(tooltipTrigger).tooltip('disable');
+				$(tooltipTrigger).tooltip('hide');
+			});
+			$(dropdownParent).on('hidden.bs.dropdown', function() {
+				$(tooltipTrigger).tooltip('enable');
+			});
+		}
+	}
+}]]&gt;&lt;/link&gt;&lt;name&gt;Babatunde Header&lt;/name&gt;&lt;option_schema/&gt;&lt;public&gt;true&lt;/public&gt;&lt;roles/&gt;&lt;script&gt;&lt;![CDATA[(function(){
+
+  data.menu = {};
+  data.menu.items = [];
+  data.isLoggedIn = gs.isLoggedIn();
+  data.guidedTours = null;
+  data.showWishlist = false;
+  data.userName = gs.getUserDisplayName();
+  data.userInitials = '';
+
+  // Get menu items
+  var menu_id = $sp.getValue('sys_id');
+  data.menu.items = $sp.getMenuItems(menu_id);
+
+  // Guided tours
+  data.showTours = (gs.getProperty('com.snc.guided_tours.sp.enable') === 'true') &amp;&amp; data.isLoggedIn;
+  if (data.showTours) {
+    data.guidedTours = {};
+  }
+
+  // Wishlist check
+  var catalogArr = ($sp.getCatalogs().value + "").split(",");
+  for (var i = 0; i &lt; catalogArr.length; i++) {
+    if (new sn_sc.Catalog(catalogArr[i]).isWishlistEnabled()) {
+      data.showWishlist = true;
+    }
+  }
+
+  // Cart and wishlist widgets
+  if (data.isLoggedIn) {
+    if (options.enable_wishlist &amp;&amp; data.showWishlist) {
+      data.wishlistWidget = $sp.getWidget("sc_wishlist_cart", {
+        wishlistTemplate: "small_wishlist.html",
+        auto_update_wishlist: options.auto_update_wishlist
+      });
+    }
+    if (options.enable_cart) {
+      if (gs.getProperty("glide.sc.portal.use_cart_v2_header", "false") === "true") {
+        data.cartWidget = $sp.getWidget("sc-shopping-cart-v2", {
+          cartTemplate: "small_shopping_cart_v2.html",
+          auto_update_cart: options.auto_update_cart
+        });
+      } else {
+        data.cartWidget = $sp.getWidget("sc-shopping-cart", {
+          cartTemplate: "small_shopping_cart.html",
+          auto_update_cart: options.auto_update_cart
+        });
+      }
+    }
+  }
+
+  // User initials for avatar
+  var nameParts = data.userName.split(' ');
+  if (nameParts.length &gt;= 2) {
+    data.userInitials = nameParts[0].charAt(0).toUpperCase() +
+                        nameParts[1].charAt(0).toUpperCase();
+  } else {
+    data.userInitials = nameParts[0].charAt(0).toUpperCase();
+  }
+
+})();]]&gt;&lt;/script&gt;&lt;servicenow&gt;false&lt;/servicenow&gt;&lt;static&gt;false&lt;/static&gt;&lt;sys_class_name&gt;sp_header_footer&lt;/sys_class_name&gt;&lt;sys_created_by&gt;fbabatunde&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-03-21 15:56:37&lt;/sys_created_on&gt;&lt;sys_id&gt;a34fcac53b337e50a707b7d643e45aff&lt;/sys_id&gt;&lt;sys_mod_count&gt;4&lt;/sys_mod_count&gt;&lt;sys_name&gt;Babatunde Header&lt;/sys_name&gt;&lt;sys_package display_value="AlphaCare 360" source="x_1942659_ac360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="AlphaCare 360"&gt;99512f3b3bd73610a707b7d643e45a86&lt;/sys_scope&gt;&lt;sys_update_name&gt;sp_header_footer_a34fcac53b337e50a707b7d643e45aff&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;fbabatunde&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-03-21 16:12:32&lt;/sys_updated_on&gt;&lt;template&gt;&lt;![CDATA[&lt;nav class="navbar navbar-default navbar-static-top ac-navbar" role="navigation"&gt;
+  &lt;div class="container-fluid ac-navbar-inner"&gt;
+
+    &lt;!-- LEFT: Logo --&gt;
+    &lt;div class="navbar-header ac-logo-wrap"&gt;
+      &lt;a href="?id=alphacare_home"&gt;
+        &lt;!-- PASTE YOUR LOGO URL BELOW replacing the src value --&gt;
+        &lt;img src="https://dev364933.service-now.com/87c241eb3be77650a707b7d643e45a7f.iix" class="ac-logo-img" alt="AlphaCare Logo" /&gt;
+      &lt;/a&gt;
+    &lt;/div&gt;
+
+    &lt;!-- CENTRE: Custom Nav Links --&gt;
+    &lt;div class="ac-nav-links"&gt;
+      &lt;a class="ac-nav-link"
+         ng-class="{'ac-active': c.isActive('alphacare_home')}"
+         href="?id=alphacare_home"&gt;Home&lt;/a&gt;
+
+      &lt;a class="ac-nav-link"
+         ng-class="{'ac-active': c.isActive('book_appointment')}"
+         href="?id=book_appointment"&gt;Book Appointment&lt;/a&gt;
+
+      &lt;a class="ac-nav-link"
+         ng-class="{'ac-active': c.isActive('my_appointments')}"
+         href="?id=my_appointments"&gt;My Appointments&lt;/a&gt;
+
+      &lt;a class="ac-nav-link"
+         ng-class="{'ac-active': c.isActive('my_bills')}"
+         href="?id=my_bills"&gt;My Bills&lt;/a&gt;
+    &lt;/div&gt;
+
+    &lt;!-- RIGHT: Keep original profile/cart/tours untouched --&gt;
+    &lt;ul class="nav navbar-nav navbar-right ac-right-nav" aria-label="${Header}"&gt;
+
+      &lt;!-- Loading indicator (original) --&gt;
+      &lt;div class="header-loader" ng-class="{'invisible': !loadingIndicator}"&gt;
+        &lt;div class="hidden-xs hidden-sm sp-loading-indicator la-sm"&gt;
+          &lt;div&gt;&lt;/div&gt;
+          &lt;div&gt;&lt;/div&gt;
+          &lt;div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Menu items from portal config (original — keeps profile) --&gt;
+      &lt;li ng-repeat="item in visibleItems"
+          ng-class="{dropdown: item.items.length &gt; 0, 'header-menu-item': true}"
+          ng-include="'menuTemplate'"&gt;
+      &lt;/li&gt;
+
+      &lt;!-- Wishlist (original) --&gt;
+      &lt;li ng-if="options.enable_wishlist &amp;&amp; data.isLoggedIn &amp;&amp; data.showWishlist"
+          ng-show="!accessibilityEnabled"
+          id="wishlist-menu-wrapper"
+          class="dropdown hidden-xs header-menu-item"&gt;
+        &lt;a role="button" href="javascript:void(0)"
+           data-toggle="dropdown"
+           id="wishlist-menu"
+           data-placement="bottom"
+           data-original-title="${Your Wish List currently has} {{wishlistItemCount}} ${items}"
+           aria-label="${Wish List}"&gt;
+          &lt;span ng-bind-html="'${Wish List}'" aria-hidden="true"&gt;&lt;/span&gt;
+          &lt;span ng-if="wishlistItemCount &gt; 0" aria-hidden="true"
+                class="label label-as-badge label-primary sp-navbar-badge-count"&gt;
+            {{wishlistItemCount}}
+          &lt;/span&gt;
+        &lt;/a&gt;
+        &lt;div class="dropdown-menu wishlist-menu custom-drop-down"&gt;
+          &lt;sp-widget widget="data.wishlistWidget"&gt;&lt;/sp-widget&gt;
+        &lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li ng-if="options.enable_wishlist &amp;&amp; data.isLoggedIn &amp;&amp; data.showWishlist"
+          class="dropdown"
+          ng-class="{'visible-xs': !accessibilityEnabled}"&gt;
+        &lt;a href="?id=sc_wishlist"
+           title="${Your Wish List currently has} {{wishlistItemCount}} ${items}"
+           data-toggle="tooltip"
+           data-placement="bottom"
+           class="toggle-dropdown"
+           role="button"
+           aria-label="${Your Wish List currently has} {{wishlistItemCount}} ${items}"&gt;
+          &lt;span ng-bind-html="'${Wish List}'" aria-hidden="true"&gt;&lt;/span&gt;
+          &lt;span ng-if="wishlistItemCount &gt; 0" aria-hidden="true"
+                class="label label-as-badge label-primary sp-navbar-badge-count"&gt;
+            {{wishlistItemCount}}
+          &lt;/span&gt;
+        &lt;/a&gt;
+      &lt;/li&gt;
+
+      &lt;!-- Cart (original) --&gt;
+      &lt;li ng-if="::options.enable_cart &amp;&amp; data.isLoggedIn"
+          ng-show="!accessibilityEnabled"
+          id="cart-dropdown-wrapper"
+          class="dropdown hidden-xs header-menu-item"&gt;
+        &lt;a href
+           data-toggle="dropdown"
+           id="cart-dropdown"
+           data-placement="bottom"
+           data-original-title="${Your shopping cart currently has} {{cartItemCount}} ${items}"
+           aria-label="${Shopping cart}"
+           role="button"&gt;
+          &lt;i class="fa fa-shopping-cart" aria-hidden="true"&gt;&lt;/i&gt;
+          &lt;span ng-bind-html="'${Cart}'" aria-hidden="true"&gt;&lt;/span&gt;
+          &lt;span ng-if="cartItemCount &gt; 0" aria-hidden="true"
+                class="label label-as-badge label-primary sp-navbar-badge-count"&gt;
+            {{cartItemCount}}
+          &lt;/span&gt;
+        &lt;/a&gt;
+        &lt;div class="dropdown-menu cart-dropdown custom-drop-down"&gt;
+          &lt;sp-widget widget="data.cartWidget"&gt;&lt;/sp-widget&gt;
+        &lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li ng-if="::options.enable_cart &amp;&amp; data.isLoggedIn"
+          class="header-menu-item"
+          ng-class="::{'visible-xs': !accessibilityEnabled}"&gt;
+        &lt;a ng-href="?id=sc_cart"
+           ng-click="collapse()"
+           data-toggle="tooltip"
+           data-placement="bottom"
+           data-original-title="${Your shopping cart currently has} {{cartItemCount}} ${items}"
+           class="toggle-dropdown"
+           aria-label="${Your shopping cart currently has} {{cartItemCount}} ${items}"&gt;
+          &lt;i class="fa fa-shopping-cart" aria-hidden="true"&gt;&lt;/i&gt;
+          &lt;span ng-bind-html="'${Cart}'" aria-hidden="true"&gt;&lt;/span&gt;
+          &lt;span ng-if="cartItemCount &gt; 0" aria-hidden="true"
+                class="label label-as-badge label-primary sp-navbar-badge-count"&gt;
+            {{cartItemCount}}
+          &lt;/span&gt;
+        &lt;/a&gt;
+      &lt;/li&gt;
+
+      &lt;!-- Tours (original) --&gt;
+      &lt;li ng-if="data.isLoggedIn &amp;&amp; data.guidedTours &amp;&amp; !isMobile"
+          class="dropdown header-menu-item gtd-dropdown-container"&gt;
+        &lt;a href
+           data-toggle="dropdown"
+           id="tour-dropdown"
+           data-placement="bottom"
+           data-toggle-second="tooltip"
+           ng-click="toggleTours()"
+           ng-blur="onToursItemBlur()"
+           data-original-title="{{tooltipTours}}"
+           aria-label="{{data.guidedTours.label}}"
+           role="button"&gt;
+          &lt;span ng-bind-html="'${Tours}'" aria-hidden="true"&gt;&lt;/span&gt;
+          &lt;span class='badge-container' ng-if="data.guidedTours.collection.length &gt; 0"&gt;
+            &lt;span aria-hidden="true"
+                  class="label label-as-badge label-primary sp-navbar-badge-count"&gt;
+              &amp;nbsp;
+            &lt;/span&gt;
+          &lt;/span&gt;
+        &lt;/a&gt;
+        &lt;div ng-if="data.guidedTours.collection.length &lt; 1 &amp;&amp; !currentTour"
+             class="dropdown-menu empty-dropdown"&gt;
+          &lt;div class="panel ng-scope"&gt;
+            &lt;div class="panel-body"&gt;
+              &lt;div class="empty-tour-content" role="alert"&gt;
+                &lt;h4&gt;${You have no tours on this page}&lt;/h4&gt;
+                &lt;p&gt;${Tours appear when your administrator creates them on specific pages}&lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;ul ng-if="data.guidedTours.collection.length &gt; 0 &amp;&amp; !currentTour"
+            class="dropdown-menu" role="menu" aria-label="${Tours}"&gt;
+          &lt;li ng-repeat="mi in data.guidedTours.collection"
+              class="ng-scope dropdown-menu-line"&gt;
+            &lt;a role="button" href title="{{::mi.title}}"
+               target="{{::mi.target}}" ng-click="mi.clicked()"&gt;
+              {{::mi.title | characters:60}}
+            &lt;/a&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;div ng-if="currentTour" tabindex="0"
+             class="dropdown-menu end-tour-menu"
+             aria-label="${End Current Tour}: {{currentTour.name}}"&gt;
+          &lt;div class="end-tour-body ng-scope"&gt;
+            &lt;a type="button" class="btn btn-primary" tabindex="0"
+               ng-click="endTour()"
+               ng-keydown="endTourByKeyDown($event)"&gt;${End Tour}&lt;/a&gt;
+            &lt;p class="end-tour-name"
+               title="{{currentTour.name}}"&gt;${Current Tour}: {{currentTour.name}}&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/li&gt;
+
+    &lt;/ul&gt;
+    &lt;!-- END RIGHT NAV --&gt;
+
+  &lt;/div&gt;
+&lt;/nav&gt;]]&gt;&lt;/template&gt;&lt;/sp_header_footer&gt;&lt;sys_es_latest_script action="INSERT_OR_UPDATE"&gt;&lt;id&gt;a34fcac53b337e50a707b7d643e45aff&lt;/id&gt;&lt;sys_created_by&gt;fbabatunde&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-03-21 15:58:14&lt;/sys_created_on&gt;&lt;sys_id&gt;8baf02c53b337e50a707b7d643e45abe&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_updated_by&gt;fbabatunde&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-03-21 15:58:14&lt;/sys_updated_on&gt;&lt;table&gt;sp_header_footer&lt;/table&gt;&lt;use_es_latest&gt;true&lt;/use_es_latest&gt;&lt;/sys_es_latest_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>1533793472</payload_hash>
+        <record_name>Babatunde Header</record_name>
+        <reverted_from/>
+        <source>e5ec4cdd3babba10a707b7d643e45a8a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-21 16:12:32</sys_created_on>
+        <sys_id>e4f2160d3b337e50a707b7d643e45a8b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d112b70d00000001</sys_recorded_at>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-21 16:12:32</sys_updated_on>
+        <type>Header | Footer</type>
+        <update_guid>acf2160d86337e50ca9eb943bb23918a</update_guid>
+        <update_guid_history>acf2160d86337e50ca9eb943bb23918a:1533793472,90825ec976337e50955c12baca87efba:1399373774,0a12de8924337e50d4c264cf2b6c505e:-1329377965,1baf0ec522337e506846e9b882f3db1c:1050967228,a74f0ec5ee337e50f2d2766fee3b9301:-911480271</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="Babatunde Header">f8e2f1553b73be50a707b7d643e45a40</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>fbabatunde</sys_created_by>
+        <sys_created_on>2026-03-22 08:30:57</sys_created_on>
+        <sys_db_object display_value="" name="sp_header_footer">sp_header_footer</sys_db_object>
+        <sys_id>5cc2ebbc4cbd40b19ca0d07deed571f1</sys_id>
+        <sys_metadata>a34fcac53b337e50a707b7d643e45aff</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Babatunde Header</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_scope_delete display_value="">1fc432b8ce8b4b1abdda11095c9ed344</sys_scope_delete>
+        <sys_update_name>sp_header_footer_a34fcac53b337e50a707b7d643e45aff</sys_update_name>
+        <sys_update_version display_value="sp_header_footer_a34fcac53b337e50a707b7d643e45aff">e4f2160d3b337e50a707b7d643e45a8b</sys_update_version>
+        <sys_updated_by>fbabatunde</sys_updated_by>
+        <sys_updated_on>2026-03-22 08:30:57</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

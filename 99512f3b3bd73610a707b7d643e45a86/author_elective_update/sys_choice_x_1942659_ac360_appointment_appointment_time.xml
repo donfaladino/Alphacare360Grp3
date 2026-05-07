@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_choice action="INSERT_OR_UPDATE" field="appointment_time" table="x_1942659_ac360_appointment" version="3">
+        <sys_choice_set action="INSERT_OR_UPDATE">
+            <element>appointment_time</element>
+            <name>x_1942659_ac360_appointment</name>
+            <sys_class_name>sys_choice_set</sys_class_name>
+            <sys_created_by>fbabatunde</sys_created_by>
+            <sys_created_on>2026-03-29 14:44:53</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>appointment_time</sys_name>
+            <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+            <sys_update_name>sys_choice_x_1942659_ac360_appointment_appointment_time</sys_update_name>
+            <sys_updated_by>fbabatunde</sys_updated_by>
+            <sys_updated_on>2026-03-29 14:44:53</sys_updated_on>
+        </sys_choice_set>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>appointment_time</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>8:00 AM - 9:00 AM</label>
+            <language>en</language>
+            <name>x_1942659_ac360_appointment</name>
+            <sequence>1</sequence>
+            <synonyms/>
+            <sys_created_by>fbabatunde</sys_created_by>
+            <sys_created_on>2026-03-29 14:44:53</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>2</sys_mod_count>
+            <sys_updated_by>fbabatunde</sys_updated_by>
+            <sys_updated_on>2026-03-29 14:47:11</sys_updated_on>
+            <value>8:00 AM - 9:00 AM</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>appointment_time</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>9:00 AM - 10:00 AM</label>
+            <language>en</language>
+            <name>x_1942659_ac360_appointment</name>
+            <sequence>2</sequence>
+            <synonyms/>
+            <sys_created_by>fbabatunde</sys_created_by>
+            <sys_created_on>2026-03-29 14:45:08</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>2</sys_mod_count>
+            <sys_updated_by>fbabatunde</sys_updated_by>
+            <sys_updated_on>2026-03-29 14:47:14</sys_updated_on>
+            <value>9:00 AM - 10:00 AM</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>appointment_time</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>10:00 AM - 11:00 AM</label>
+            <language>en</language>
+            <name>x_1942659_ac360_appointment</name>
+            <sequence>3</sequence>
+            <synonyms/>
+            <sys_created_by>fbabatunde</sys_created_by>
+            <sys_created_on>2026-03-29 14:45:28</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>2</sys_mod_count>
+            <sys_updated_by>fbabatunde</sys_updated_by>
+            <sys_updated_on>2026-03-29 14:47:17</sys_updated_on>
+            <value>10:00 AM - 11:00 AM</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>appointment_time</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>11:00 AM - 12:00 PM</label>
+            <language>en</language>
+            <name>x_1942659_ac360_appointment</name>
+            <sequence>4</sequence>
+            <synonyms/>
+            <sys_created_by>fbabatunde</sys_created_by>
+            <sys_created_on>2026-03-29 14:45:41</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>2</sys_mod_count>
+            <sys_updated_by>fbabatunde</sys_updated_by>
+            <sys_updated_on>2026-03-29 14:47:20</sys_updated_on>
+            <value>11:00 AM - 12:00 PM</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>appointment_time</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>12:00 PM - 1:00 PM</label>
+            <language>en</language>
+            <name>x_1942659_ac360_appointment</name>
+            <sequence>5</sequence>
+            <synonyms/>
+            <sys_created_by>fbabatunde</sys_created_by>
+            <sys_created_on>2026-03-29 14:45:58</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>2</sys_mod_count>
+            <sys_updated_by>fbabatunde</sys_updated_by>
+            <sys_updated_on>2026-03-29 14:47:23</sys_updated_on>
+            <value>12:00 PM - 1:00 PM</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>appointment_time</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>1:00 PM - 2:00 PM</label>
+            <language>en</language>
+            <name>x_1942659_ac360_appointment</name>
+            <sequence>6</sequence>
+            <synonyms/>
+            <sys_created_by>fbabatunde</sys_created_by>
+            <sys_created_on>2026-03-29 14:46:11</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>2</sys_mod_count>
+            <sys_updated_by>fbabatunde</sys_updated_by>
+            <sys_updated_on>2026-03-29 14:47:26</sys_updated_on>
+            <value>1:00 PM - 2:00 PM</value>
+        </sys_choice>
+    </sys_choice>
+</record_update>

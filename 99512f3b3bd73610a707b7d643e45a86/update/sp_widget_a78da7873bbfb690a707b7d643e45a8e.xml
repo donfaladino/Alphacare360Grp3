@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($window) {
+  var c = this;
+
+  c.activeCategory = 'all';
+
+  c.filterCat = function(cat, $event) {
+    c.activeCategory = cat;
+    var pills = document.querySelectorAll('.kb-cat-pill');
+    pills.forEach(function(p) { p.classList.remove('active'); });
+    if ($event && $event.target) {
+      $event.target.classList.add('active');
+    }
+  };
+
+  c.openArticle = function(sysId) {
+    $window.location.href = '?id=ac_kb_article&sys_id=' + sysId;
+  };
+
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.kb-articles {&#13;
+  padding: 2.5rem 2rem 2rem;&#13;
+  background: #f4f6fa;&#13;
+}&#13;
+&#13;
+.kb-section-head {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 8px;&#13;
+  margin-bottom: 0.75rem;&#13;
+}&#13;
+&#13;
+.kb-section-bar {&#13;
+  width: 4px;&#13;
+  height: 18px;&#13;
+  background: #E8873A;&#13;
+  border-radius: 2px;&#13;
+  flex-shrink: 0;&#13;
+}&#13;
+&#13;
+.kb-section-title {&#13;
+  font-size: 12px;&#13;
+  font-weight: 800;&#13;
+  color: #1a1a6e;&#13;
+  text-transform: uppercase;&#13;
+  letter-spacing: 0.07em;&#13;
+}&#13;
+&#13;
+.kb-cat-row {&#13;
+  display: flex;&#13;
+  gap: 6px;&#13;
+  flex-wrap: wrap;&#13;
+  margin-bottom: 1.1rem;&#13;
+}&#13;
+&#13;
+.kb-cat-pill {&#13;
+  font-size: 12px;&#13;
+  padding: 5px 14px;&#13;
+  border-radius: 20px;&#13;
+  border: 1.5px solid #c0c8e8;&#13;
+  background: #fff;&#13;
+  color: #1a1a6e;&#13;
+  cursor: pointer;&#13;
+  font-weight: 600;&#13;
+  transition: all 0.15s;&#13;
+}&#13;
+&#13;
+.kb-cat-pill:hover {&#13;
+  background: #1a1a6e;&#13;
+  color: #fff;&#13;
+  border-color: #1a1a6e;&#13;
+}&#13;
+&#13;
+.kb-cat-pill.active {&#13;
+  background: #1a1a6e;&#13;
+  color: #fff;&#13;
+  border-color: #1a1a6e;&#13;
+}&#13;
+&#13;
+.kb-grid {&#13;
+  display: grid;&#13;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));&#13;
+  gap: 14px;&#13;
+  margin-bottom: 2rem;&#13;
+}&#13;
+&#13;
+.kb-card {&#13;
+  background: #fff;&#13;
+  border-radius: 12px;&#13;
+  border: 1.5px solid #d6ddf5;&#13;
+  padding: 1.1rem;&#13;
+  cursor: pointer;&#13;
+  transition: border-color 0.15s, transform 0.15s;&#13;
+  display: flex;&#13;
+  flex-direction: column;&#13;
+  gap: 10px;&#13;
+}&#13;
+&#13;
+.kb-card:hover {&#13;
+  border-color: #E8873A;&#13;
+  transform: translateY(-2px);&#13;
+}&#13;
+&#13;
+.kb-card-top {&#13;
+  display: flex;&#13;
+  gap: 12px;&#13;
+  align-items: flex-start;&#13;
+}&#13;
+&#13;
+.kb-card-icon {&#13;
+  width: 40px;&#13;
+  height: 40px;&#13;
+  border-radius: 10px;&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  font-size: 18px;&#13;
+  flex-shrink: 0;&#13;
+}&#13;
+&#13;
+.kb-icon-navy { background: #1a1a6e; color: #FAC775; }&#13;
+.kb-icon-orange { background: #E8873A; color: #fff; }&#13;
+.kb-icon-mid { background: #2a3f9e; color: #FAC775; }&#13;
+&#13;
+.kb-card-title {&#13;
+  font-size: 13px;&#13;
+  font-weight: 700;&#13;
+  color: #1a1a6e;&#13;
+  line-height: 1.4;&#13;
+  margin-bottom: 4px;&#13;
+}&#13;
+&#13;
+.kb-card-desc {&#13;
+  font-size: 11px;&#13;
+  color: #6b7280;&#13;
+  line-height: 1.55;&#13;
+}&#13;
+&#13;
+.kb-card-foot {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: space-between;&#13;
+  padding-top: 8px;&#13;
+  border-top: 1px solid #e8ecf8;&#13;
+  margin-top: auto;&#13;
+}&#13;
+&#13;
+.kb-card-tag {&#13;
+  font-size: 10px;&#13;
+  padding: 3px 10px;&#13;
+  border-radius: 20px;&#13;
+  font-weight: 700;&#13;
+}&#13;
+&#13;
+.kb-tag-general { background: #e8ecf8; color: #1a1a6e; }&#13;
+.kb-tag-registration { background: #fff3e6; color: #854F0B; }&#13;
+.kb-tag-appointments { background: #e8f5ee; color: #085041; }&#13;
+&#13;
+.kb-card-arrow {&#13;
+  font-size: 14px;&#13;
+  color: #E8873A;&#13;
+  font-weight: 700;&#13;
+}&#13;
+&#13;
+.kb-empty {&#13;
+  text-align: center;&#13;
+  padding: 2rem;&#13;
+  color: #6b7280;&#13;
+  font-size: 13px;&#13;
+}&#13;
+&#13;
+.kb-contact { ... }&#13;
+.kb-contact-grid { ... }&#13;
+.kb-contact-card { ... }&#13;
+.kb-cc-blue { ... }&#13;
+.kb-cc-orange { ... }&#13;
+.kb-cc-green { ... }&#13;
+.kb-cc-icon { ... }&#13;
+.kb-cc-title { ... }&#13;
+.kb-cc-sub { ... }&#13;
+.kb-cc-blue .kb-cc-sub { color: #2a3f9e; }&#13;
+.kb-cc-orange .kb-cc-sub { color: #854F0B; }&#13;
+.kb-cc-green .kb-cc-sub { color: #0F6E56; }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>ac_kb_articles</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>AC KB Articles</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+
+  var kbSysId = 'e1b8a3433bbfb690a707b7d643e45abb';
+
+  var articleConfig = {
+    'About Amazon Hospital': {
+      category: 'general',
+      tagLabel: 'About us',
+      tagClass: 'kb-tag-general',
+      iconClass: 'kb-card-icon kb-icon-navy',
+      icon: '&#9962;',
+      preview: 'Learn about who we are, our services, location, and what AlphaCare 360 provides.'
+    },
+    'How to register as a new patient': {
+      category: 'registration',
+      tagLabel: 'Registration',
+      tagClass: 'kb-tag-registration',
+      iconClass: 'kb-card-icon kb-icon-orange',
+      icon: '&#128100;',
+      preview: 'Create your portal account and submit your consent form to get your patient record.'
+    },
+    'How to book an appointment': {
+      category: 'appointments',
+      tagLabel: 'Appointments',
+      tagClass: 'kb-tag-appointments',
+      iconClass: 'kb-card-icon kb-icon-mid',
+      icon: '&#128197;',
+      preview: 'Choose your doctor, pick a time slot, and confirm your booking in a few steps.'
+    }
+  };
+
+  var articles = [];
+  var gr = new GlideRecord('kb_knowledge');
+  gr.addQuery('kb_knowledge_base', kbSysId);
+  gr.addQuery('workflow_state', 'published');
+  gr.orderBy('number');
+  gr.query();
+
+  while (gr.next()) {
+    var title = gr.getValue('short_description');
+    var config = articleConfig[title] || {
+      category: 'general',
+      tagLabel: 'General',
+      tagClass: 'kb-tag-general',
+      iconClass: 'kb-card-icon kb-icon-navy',
+      icon: '&#128196;',
+      preview: 'Read this article for more information.'
+    };
+
+    articles.push({
+      sys_id: gr.getValue('sys_id'),
+      short_description: title,
+      preview: config.preview,
+      category: config.category,
+      tagLabel: config.tagLabel,
+      tagClass: config.tagClass,
+      iconClass: config.iconClass,
+      icon: config.icon
+    });
+  }
+
+  data.articles = articles;
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-28 03:57:26</sys_created_on>
+        <sys_id>a78da7873bbfb690a707b7d643e45a8e</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>AC KB Articles</sys_name>
+        <sys_package display_value="AlphaCare 360" source="x_1942659_ac360">99512f3b3bd73610a707b7d643e45a86</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AlphaCare 360">99512f3b3bd73610a707b7d643e45a86</sys_scope>
+        <sys_update_name>sp_widget_a78da7873bbfb690a707b7d643e45a8e</sys_update_name>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-28 10:16:06</sys_updated_on>
+        <template><![CDATA[<div class="kb-articles">
+  <div class="kb-section-head">
+    <div class="kb-section-bar"></div>
+    <div class="kb-section-title">Browse articles</div>
+  </div>
+
+  <div class="kb-cat-row">
+    <div class="kb-cat-pill active" ng-click="c.filterCat('all', $event)">All articles</div>
+    <div class="kb-cat-pill" ng-click="c.filterCat('general', $event)">About us</div>
+    <div class="kb-cat-pill" ng-click="c.filterCat('registration', $event)">Registration</div>
+    <div class="kb-cat-pill" ng-click="c.filterCat('appointments', $event)">Appointments</div>
+  </div>
+
+  <div class="kb-grid">
+    <div class="kb-card"
+         ng-repeat="article in c.data.articles"
+         ng-show="c.activeCategory === 'all' || article.category === c.activeCategory"
+         ng-click="c.openArticle(article.sys_id)">
+      <div class="kb-card-top">
+        <div class="kb-card-icon" ng-class="article.iconClass">
+          <span ng-bind-html="article.icon"></span>
+        </div>
+        <div class="kb-card-meta">
+          <div class="kb-card-title">{{article.short_description}}</div>
+          <div class="kb-card-desc">{{article.preview}}</div>
+        </div>
+      </div>
+      <div class="kb-card-foot">
+        <span class="kb-card-tag" ng-class="article.tagClass">{{article.tagLabel}}</span>
+        <span class="kb-card-arrow">→</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="kb-empty" ng-show="c.data.articles.length === 0">
+    <p>No articles found.</p>
+  </div>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>a78da7873bbfb690a707b7d643e45a8e</id>
+        <sys_created_by>pedet</sys_created_by>
+        <sys_created_on>2026-03-28 03:57:25</sys_created_on>
+        <sys_id>24dd23c73bbfb690a707b7d643e45aef</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>pedet</sys_updated_by>
+        <sys_updated_on>2026-03-28 03:57:25</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>
